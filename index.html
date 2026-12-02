@@ -63,4 +63,5 @@ footer{background:var(--ink);color:var(--c4);text-align:center;padding:38px 0 46
 (function(){var k=new URLSearchParams(location.search).get("k");if(k)location.replace("/gift/?k="+encodeURIComponent(k));
 document.getElementById("sh").onclick=function(){var d={title:"رشد",text:"رشد: بيت علامات هويته اللغة العربية",url:location.origin+"/"};if(navigator.share)navigator.share(d).catch(function(){});else if(navigator.clipboard){navigator.clipboard.writeText(d.url);this.textContent="اتنسخ اللينك"}};
 if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})})();
-</script></body></html>
+</script><script src="rs-fx.js" defer></script>
+</body></html>
