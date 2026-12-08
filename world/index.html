@@ -106,6 +106,7 @@ p{color:#DCE4F7}
 .balloon.pop{animation:pop .4s forwards}
 @keyframes pop{to{transform:scale(1.7);opacity:0}}
 @keyframes rise{from{transform:translateY(0) translateX(0)}50%{transform:translateY(-62vh) translateX(14px)}to{transform:translateY(-125vh) translateX(-10px)}}
+@keyframes riseM{from{transform:translateY(0) translateX(0)}50%{transform:translateY(-15vh) translateX(10px)}to{transform:translateY(-30vh) translateX(-6px)}}
 .grid{display:grid;gap:16px}
 .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
@@ -196,7 +197,8 @@ html.js .rv.in{opacity:1;transform:none}
 .hero-cta{margin-top:18px;gap:8px}.hero-cta .btn{padding:11px 16px;font-size:13.5px}
 .chips{margin-top:14px;gap:6px}.chip{font-size:11px;padding:5px 10px}
 #taskInput,#tgtName,#cntName{flex:1 1 100%}
-.floor{height:13vh}.hud{bottom:8px}#badge{font-size:11px;padding:5px 11px}}
+.floor{height:13vh}.hud{bottom:8px}
+.balloon{bottom:0;width:24px;height:30px;opacity:.72;animation-name:riseM}#badge{font-size:11px;padding:5px 11px}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.balloon{animation:none;display:none}}
 </style>
 </head>
