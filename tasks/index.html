@@ -5,110 +5,215 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>تاسكات الكلية | فنون تطبيقية</title>
 <meta name="description" content="متابعة تاسكات كلية الفنون التطبيقية: مجموعات وتاسكات، وعلامة صح على اللي خلص.">
-<meta name="theme-color" content="#071039">
+<meta name="theme-color" content="#6D28D9">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <style>
 @font-face{font-family:TajB;src:url(/fonts/TajB.otf) format("opentype");font-display:swap}
 @font-face{font-family:TajM;src:url(/fonts/TajM.ttf) format("truetype");font-display:swap}
 :root{
-  --ink:#071039; --c2:#0F2270; --c3:#1A3BB0; --c4:#A3BCF9; --c5:#6B93F0;
-  --bg:#F3F5FC; --card:#FFFFFF; --mut:#5A6890; --line:#E1E7F7; --ok:#0E7C66; --okbg:#E6F5F0;
-  --r:20px; --sh:0 1px 2px rgba(7,16,57,.05),0 8px 24px -12px rgba(7,16,57,.18);
+  --ink:#241436; --mut:#6C6285; --line:#EFE6F7; --card:#FFFFFF;
+  --bg:#FFF8EF;
+  --coral:#FF5D73; --amber:#FFB703; --mint:#22C99B; --sky:#38BDF8; --violet:#8B5CF6; --pink:#F472B6;
+  --ok:#0E9F6E;
+  --r:22px;
+  --sh:0 2px 0 rgba(36,20,54,.06),0 14px 30px -18px rgba(36,20,54,.35);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--ink);
-  font-family:TajM,"Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.7;
-  padding-bottom:calc(110px + env(safe-area-inset-bottom));
+  font-family:TajM,"Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:17px;line-height:1.55;overflow-x:hidden;
 }
-h1,h2,h3,b,button,.badge,.num{font-family:TajB,TajM,sans-serif}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255,183,3,.22), transparent 38%),
+    radial-gradient(circle at 88% 14%, rgba(139,92,246,.18), transparent 40%),
+    radial-gradient(circle at 78% 88%, rgba(34,201,155,.16), transparent 42%),
+    radial-gradient(circle at 18% 82%, rgba(255,93,115,.16), transparent 40%);
+}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+
+/* ===== header ===== */
 header.top{
-  background:radial-gradient(120% 100% at 80% 0%,var(--c3),var(--ink) 72%);
-  color:#EAF0FF;padding:calc(28px + env(safe-area-inset-top)) 0 26px;
-  border-radius:0 0 28px 28px;margin-bottom:18px;
+  position:relative;overflow:hidden;color:#fff;
+  padding:calc(26px + env(safe-area-inset-top)) 0 24px;
+  border-radius:0 0 34px 34px;
+  background:linear-gradient(135deg,#6D28D9 0%,#C026D3 48%,#F97316 100%);
+  box-shadow:0 18px 40px -24px rgba(109,40,217,.9);
+  margin-bottom:18px;
 }
-header.top h1{margin:0;font-size:27px;line-height:1.4;letter-spacing:0}
-header.top p{margin:6px 0 0;color:#B9C8F2;font-size:15px}
-.prog{margin-top:18px}
-.prog .bar{height:9px;border-radius:99px;background:#ffffff26;overflow:hidden}
-.prog .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c4),#fff);transition:width .45s ease}
-.prog .lbl{display:flex;justify-content:space-between;font-size:14px;color:#C8D4F7;margin-top:8px}
-.group{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px 14px 10px;margin-bottom:14px;border:1px solid var(--line)}
-.ghead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+header.top .doodle{position:absolute;pointer-events:none;opacity:.5}
+header.top .d1{top:-14px;inset-inline-start:-10px;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.16)}
+header.top .d2{top:26px;inset-inline-end:16px;width:58px;height:58px;border-radius:16px;background:rgba(255,255,255,.14);transform:rotate(14deg)}
+header.top .d3{bottom:-24px;inset-inline-end:64px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.10)}
+.kicker{
+  display:inline-block;font-size:12.5px;letter-spacing:.2px;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.34);
+  padding:4px 12px;border-radius:99px;margin-bottom:10px;
+}
+header.top h1{margin:0;font-family:TajB,sans-serif;font-size:29px;line-height:1.35}
+header.top h1 .wink{display:inline-block;transform:rotate(-8deg)}
+#subtitle{
+  margin:8px 0 0;color:#F5E9FF;font-size:15.5px;min-height:2.9em;
+  transition:opacity .35s ease;
+}
+#subtitle.fade{opacity:0}
+.prog{margin-top:14px}
+.prog .bar{
+  height:14px;border-radius:99px;background:rgba(255,255,255,.22);
+  border:1.5px solid rgba(255,255,255,.35);overflow:hidden;
+}
+.prog .bar i{
+  display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#FDE68A,#34D399,#38BDF8,#F472B6);
+  background-size:220% 100%;
+  transition:width .5s cubic-bezier(.2,.8,.3,1);
+  animation:slide 6s linear infinite;
+}
+@keyframes slide{0%{background-position:0 0}100%{background-position:220% 0}}
+.prog .lbl{display:flex;justify-content:space-between;font-size:14px;color:#F7EBFF;margin-top:8px;font-family:TajB,sans-serif}
+.hint{margin-top:6px;font-size:13.5px;color:#F0DCFF;opacity:.95}
+
+/* ===== groups ===== */
+.group{
+  position:relative;background:var(--card);border-radius:var(--r);
+  padding:16px 14px 12px;margin-bottom:16px;box-shadow:var(--sh);
+  border:2px solid var(--line);
+}
+.group::before{
+  content:"";position:absolute;inset-inline:14px;top:-2px;height:6px;border-radius:99px;
+  background:var(--accent,#8B5CF6);
+}
+.ghead{display:flex;align-items:center;gap:10px;margin:4px 0 6px}
 .badge{
-  flex:0 0 auto;width:38px;height:38px;border-radius:50%;
-  display:grid;place-items:center;font-size:17px;
-  background:var(--ink);color:#fff;border:2px solid var(--ink);
+  flex:0 0 auto;width:42px;height:42px;border-radius:50%;
+  display:grid;place-items:center;font-family:TajB,sans-serif;font-size:18px;
+  background:var(--accent,#8B5CF6);color:#fff;transform:rotate(-7deg);
+  box-shadow:0 6px 14px -8px rgba(36,20,54,.7);
 }
-.gtitle{flex:1 1 auto;min-width:0;font-size:20px;font-weight:700;word-break:break-word;padding:2px 0;cursor:text}
-.gtitle.empty{color:#AEB9D4;font-weight:400}
-.gcount{flex:0 0 auto;font-size:12.5px;color:var(--mut);background:#F0F4FE;border-radius:99px;padding:3px 10px;white-space:nowrap}
-.tasks{list-style:none;margin:4px 0 0;padding:0}
-.task{display:flex;align-items:flex-start;gap:10px;padding:9px 2px;border-top:1px dashed var(--line)}
+.gtitle{flex:1 1 auto;min-width:0;font-family:TajB,sans-serif;font-size:20px;word-break:break-word;padding:2px 0;cursor:text}
+.gtitle.empty{color:#B3A6C9;font-weight:400;font-family:TajM,sans-serif}
+.gcount{flex:0 0 auto;font-size:12.5px;color:var(--ink);background:var(--tint,#F3EDFB);border-radius:99px;padding:3px 10px;white-space:nowrap;font-family:TajB,sans-serif}
+.tasks{list-style:none;margin:6px 0 0;padding:0}
+.task{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 4px;
+  border-top:2px dashed var(--line);border-radius:10px;
+  transition:background .15s;
+}
 .task:first-child{border-top:0}
+.task:hover{background:#FCF9FF}
 .num{
-  flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:1px;
-  display:grid;place-items:center;font-size:13px;color:var(--c2);
-  background:#EEF2FD;border:1.5px solid #D8E1F8;
+  flex:0 0 auto;width:27px;height:27px;border-radius:9px;margin-top:1px;
+  display:grid;place-items:center;font-size:13px;font-family:TajB,sans-serif;
+  color:var(--accent,#8B5CF6);background:var(--tint,#F3EDFB);
+  border:1.5px solid color-mix(in srgb,var(--accent,#8B5CF6) 28%,#fff);
 }
 .tick{
-  flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:1px;
-  border:2px solid #C3CFEC;background:#fff;cursor:pointer;position:relative;padding:0;
-  transition:background .18s,border-color .18s,transform .12s;
+  flex:0 0 auto;width:30px;height:30px;border-radius:10px;margin-top:0;
+  border:2.5px solid #D8CCE8;background:#fff;cursor:pointer;position:relative;padding:0;
+  transition:background .18s,border-color .18s,transform .14s;
 }
-.tick:active{transform:scale(.9)}
-.tick svg{position:absolute;inset:0;margin:auto;width:16px;height:16px;opacity:0;transform:scale(.6);transition:.18s}
+.tick:active{transform:scale(.88) rotate(-6deg)}
+.tick svg{position:absolute;inset:0;margin:auto;width:18px;height:18px;opacity:0;transform:scale(.5) rotate(-20deg);transition:.2s cubic-bezier(.2,1.6,.4,1)}
 .tick[aria-checked="true"]{background:var(--ok);border-color:var(--ok)}
-.tick[aria-checked="true"] svg{opacity:1;transform:scale(1)}
-.ttext{flex:1 1 auto;min-width:0;font-size:17px;word-break:break-word;padding:1px 0;cursor:text;min-height:28px}
-.ttext.empty{color:#B3BEDA}
-.task.done .ttext{color:#93A0BE;text-decoration:line-through;text-decoration-color:#B9C4DE}
-.task.done .num{opacity:.5}
+.tick[aria-checked="true"] svg{opacity:1;transform:scale(1) rotate(0)}
+.tick.pop{animation:pop .42s cubic-bezier(.2,1.7,.4,1)}
+@keyframes pop{0%{transform:scale(.7) rotate(-12deg)}60%{transform:scale(1.22) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
+.tick.runaway{transition:transform .35s cubic-bezier(.3,1.5,.5,1);transform:translateX(46px) rotate(10deg)}
+.ttext{flex:1 1 auto;min-width:0;font-size:17.5px;word-break:break-word;padding:1px 0;cursor:text;min-height:30px}
+.ttext.empty{color:#B3A6C9}
+.task.done .ttext{color:#9A8FB0;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#C9BCDD}
+.task.done .num{opacity:.45}
 .ico{
-  flex:0 0 auto;border:0;background:transparent;color:#9AA6C6;cursor:pointer;
-  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;padding:0;
+  flex:0 0 auto;border:0;background:transparent;color:#B0A4C6;cursor:pointer;
+  width:32px;height:32px;border-radius:10px;display:grid;place-items:center;padding:0;
 }
-.ico:hover{background:#F2F5FD;color:var(--c3)}
+.ico:hover{background:#F6EFFE;color:var(--accent,#8B5CF6)}
 .ico svg{width:16px;height:16px}
 .addtask{
-  width:100%;margin:6px 0 2px;padding:10px;border:1.5px dashed #C8D3EE;border-radius:12px;
-  background:transparent;color:var(--c3);font-size:15px;cursor:pointer;font-family:TajM,sans-serif;
+  width:100%;margin:8px 0 2px;padding:11px;border:2px dashed #DCCFF0;border-radius:14px;
+  background:transparent;color:var(--accent,#8B5CF6);font-size:15.5px;cursor:pointer;
+  font-family:TajB,sans-serif;transition:.15s;
 }
-.addtask:hover{background:#F7F9FF}
+.addtask:hover{background:#FAF5FF;border-color:var(--accent,#8B5CF6)}
 input.edit{
-  width:100%;font:inherit;color:inherit;background:#F7F9FF;border:1.5px solid var(--c5);
+  width:100%;font:inherit;color:inherit;background:#FBF6FF;border:2px solid var(--violet);
   border-radius:10px;padding:4px 8px;outline:none;
 }
-.empty-note{color:var(--mut);font-size:14px;text-align:center;padding:8px 4px}
+.empty-note{color:var(--mut);font-size:14.5px;text-align:center;padding:14px 8px;background:#fff;border-radius:16px;border:2px dashed #EADDF7;margin:0 0 14px}
 #addGroup{
-  width:100%;margin:6px 0 0;padding:15px;border:0;border-radius:16px;cursor:pointer;
-  background:var(--c3);color:#fff;font-size:17px;font-family:TajB,TajM,sans-serif;
-  box-shadow:0 10px 24px -12px rgba(26,59,176,.8);
+  width:100%;margin:6px 0 0;padding:16px;border:0;border-radius:18px;cursor:pointer;
+  background:linear-gradient(135deg,#8B5CF6,#EC4899);color:#fff;font-size:17.5px;
+  font-family:TajB,sans-serif;box-shadow:0 14px 28px -16px rgba(139,92,246,.95);
 }
-#addGroup:active{transform:translateY(1px)}
-footer{text-align:center;color:#8A97B8;font-size:13px;padding:22px 16px 0}
+#addGroup:active{transform:translateY(2px)}
+footer{text-align:center;color:#9C90B2;font-size:13px;padding:24px 16px 0}
+footer b{color:#7C6E93}
+
+/* ===== quip bubble ===== */
+.quip{
+  position:fixed;top:calc(12px + env(safe-area-inset-top));inset-inline:14px;z-index:60;
+  max-width:430px;margin:0 auto;background:#241436;color:#fff;border-radius:16px;
+  padding:11px 16px;font-size:15px;line-height:1.5;
+  box-shadow:0 16px 34px -14px rgba(36,20,54,.7);
+  opacity:0;pointer-events:none;transform:translateY(-16px) scale(.96);
+  transition:opacity .22s,transform .22s;border:2px solid rgba(255,255,255,.12);
+}
+.quip.on{opacity:1;transform:none}
+.quip b{color:#FDE68A}
+
+/* ===== toast (undo) ===== */
 .toast{
-  position:fixed;inset-inline:16px;bottom:calc(18px + env(safe-area-inset-bottom));
-  max-width:420px;margin:0 auto;background:var(--ink);color:#fff;border-radius:14px;
+  position:fixed;inset-inline:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:55;
+  max-width:420px;margin:0 auto;background:#241436;color:#fff;border-radius:14px;
   padding:12px 16px;font-size:15px;display:flex;align-items:center;gap:12px;
-  box-shadow:0 12px 30px -10px rgba(7,16,57,.5);opacity:0;pointer-events:none;transform:translateY(14px);transition:.25s;z-index:50;
+  box-shadow:0 16px 34px -12px rgba(36,20,54,.6);opacity:0;pointer-events:none;
+  transform:translateY(14px);transition:.25s;
 }
 .toast.on{opacity:1;pointer-events:auto;transform:none}
-.toast button{margin-inline-start:auto;background:transparent;border:0;color:var(--c4);font:inherit;font-family:TajB,sans-serif;cursor:pointer;padding:2px 4px}
-@media (min-width:560px){body{font-size:18px}header.top h1{font-size:31px}}
+.toast button{margin-inline-start:auto;background:transparent;border:0;color:#FDE68A;font:inherit;font-family:TajB,sans-serif;cursor:pointer;padding:2px 4px}
+
+/* ===== party ===== */
+.party{
+  position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:22px;
+  background:rgba(36,20,54,.55);backdrop-filter:blur(3px);
+}
+.party[hidden]{display:none}
+.party .card{
+  position:relative;width:100%;max-width:400px;background:#fff;border-radius:26px;
+  padding:26px 22px 22px;text-align:center;box-shadow:0 30px 60px -20px rgba(36,20,54,.6);
+  animation:cardIn .5s cubic-bezier(.2,1.5,.4,1);
+  border:3px solid #FDE68A;
+}
+@keyframes cardIn{0%{transform:scale(.7) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
+.party .card h2{margin:6px 0 8px;font-family:TajB,sans-serif;font-size:25px;color:#6D28D9}
+.party .card p{margin:0 0 18px;color:#5B4F72;font-size:16px}
+.party .card .big{font-size:44px;line-height:1}
+.party .card button{
+  border:0;border-radius:14px;padding:13px 26px;font-family:TajB,sans-serif;font-size:16px;
+  background:linear-gradient(135deg,#8B5CF6,#EC4899);color:#fff;cursor:pointer;
+}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:69}
+.spark{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:65}
+
+@media (min-width:560px){body{font-size:18px}header.top h1{font-size:33px}.ttext{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <header class="top">
+  <span class="doodle d1"></span><span class="doodle d2"></span><span class="doodle d3"></span>
   <div class="wrap">
-    <h1>تاسكات الكلية</h1>
-    <p>كلية الفنون التطبيقية · كل تاسك قدامه علامة صح لما يخلص</p>
+    <div class="kicker">كلية الفنون التطبيقية · مشروع «هعمله بكرة»</div>
+    <h1>تاسكات الكلية <span class="wink">✌️</span></h1>
+    <p id="subtitle">الموقع مش هيعمل التاسك مكانك، بس على الأقل مش هيضيع في الشنطة.</p>
     <div class="prog">
       <div class="bar"><i id="bar"></i></div>
-      <div class="lbl"><span id="pcount">٠ من ٠</span><span id="ppercent">٠٪</span></div>
+      <div class="lbl"><span id="pcount">خلصت ٠ من ٠</span><span id="ppercent">٠٪</span></div>
+      <div class="hint" id="hint">مفيش تاسكات لسه. ابدأ بمجموعة.</div>
     </div>
   </div>
 </header>
@@ -116,15 +221,94 @@ footer{text-align:center;color:#8A97B8;font-size:13px;padding:22px 16px 0}
 <main class="wrap">
   <div id="groups"></div>
   <button id="addGroup" type="button">+ مجموعة جديدة</button>
-  <footer>البيانات بتتحفظ على الجهاز ده لوحده.</footer>
+  <footer>الحفظ على الجهاز ده لوحده. <b>لو مسحت المتصفح، التاسكات تروح معاه.</b></footer>
 </main>
 
+<div class="quip" id="quip" role="status"><span id="quipMsg"></span></div>
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastAct" hidden>تراجع</button></div>
+<canvas id="confetti" hidden></canvas>
+<div class="party" id="party" hidden>
+  <div class="card">
+    <div class="big" id="partyEmoji">🎉</div>
+    <h2 id="partyTitle">خلصت كله يا وحش</h2>
+    <p id="partyMsg"></p>
+    <button type="button" id="partyBtn">تمام، أرجع للتاسكات</button>
+  </div>
+</div>
 
 <script>
 (function(){
   "use strict";
   var KEY = "aa-college-tasks-v1";
+  var COLORS = ["#8B5CF6","#FF5D73","#22C99B","#38BDF8","#FFB703","#F472B6"];
+  var TINTS  = ["#F3EDFB","#FFECEF","#E4F9F2","#E6F6FE","#FFF6DF","#FEECF5"];
+
+  var SUBS = [
+    "الموقع مش هيعمل التاسك مكانك، بس على الأقل مش هيضيع في الشنطة.",
+    "٦ تاسكات في كل مجموعة. يعني ٦ أسباب تقول «بكرة».",
+    "علّم صح، وشوف الشريط بيطول. زي الطابور بس ده بيتحرك.",
+    "دي الورقة اللي كنت بتلف بيها، بس بقت موقع ومحدش هيعرف إنك كنت ناسيها.",
+    "لو خلّصت كل حاجة، هقولك كلمة حلوة. مش هتصدقها أصلاً.",
+    "كل تاسك هنا كان في دماغك. دلوقتي بقى على شاشة، وده أنضف."
+  ];
+
+  var CHECK = [
+    "خلاص؟ ده كان أسرع من «هعمله بعد الفطار».",
+    "واحد خلص. الباقي بيبصلك بنص عين.",
+    "أهو كده. مش محتاجة عظمة، محتاجة بس تبدأ.",
+    "تاسك أقل، نفس أطول. تمام كده.",
+    "ده اللي كان مكتوب «بكرة» من أسبوعين. أخيراً.",
+    "برافو. بص على الباقي بنظرة مسؤولة بقى.",
+    "خلّصت؟ خد نفس. مش بريك ساعتين، نفس.",
+    "تاسك ورا التاني. زي الطابور في الكلية، بس ده بيتحرك.",
+    "شكلنا هنخلص النهاردة. أو الأسبوع الجاي. المهم بنتحرك.",
+    "واحد تحت الحزام. الكلية مش حاسة بيك، بس أنا حاسس.",
+    "لو كمّلت كده هقول للناس إني ساعدتك. (وهما عارفين إني ماعملتش).",
+    "ده كان في قايمة «هعمله»، ودلوقتي بقى في قايمة «خلص». تحيا القوايم.",
+    "كمّل يا معلم. أنا مش هقوم أساعدك، بس هشجعك بقوة.",
+    "علامة صح. أرخص انتصار في التاريخ، وأحلى واحد."
+  ];
+
+  var UNCHECK = [
+    "رجّعت التاسك؟ طب متقولش لحد.",
+    "ليه يا عم؟ خير؟ أنا شفتك بتعلّم.",
+    "تمام، بس ده بيتحسب عليك في تقريري.",
+    "لا لا، كمّل. أنا بس بسأل.",
+    "الرجوع للخلف حلو في الباركينج بس."
+  ];
+
+  var ALLDONE = [
+    ["١٠٠٪. اقفل اللابتوب واخرج، الشمس لسه موجودة.","🎉"],
+    ["كل التاسكات خلصت. الكلية لسه مش مصدقة، وأنا كمان.","🏆"],
+    ["خلصت كله. دي اللحظة اللي بتقول فيها «كنت فاضي» بثقة.","🥳"],
+    ["مفيش تاسك واحد فاضل. متبصش حواليك، ده مش حلم.","✨"]
+  ];
+
+  var IDLE = [
+    "قاعد من امتى؟ التاسكات مش هتخلّص لوحدها، ومش هتخلّص بالبص.",
+    "لو البص في الشاشة بيخلّص تاسكات، كنا خلصنا من زمان.",
+    "أنا مش زهقان، بس التاسكات بتسأل عليك.",
+    "ابدأ بأسهل واحدة وخلاص. الشجاعة بتيجي بعد أول علامة صح.",
+    "الشاي مش هيفتح التاسكات. أنا جرّبت.",
+    "فاضل شوية. نص ساعة جدية وتخلص، وأنا هسكت."
+  ];
+
+  var HINTS = {
+    zero:"صفر. كل حاجة بتبدأ بصفر، حتى النجاح. الكلام ده مش بيساعد بس حقيقي.",
+    low:"بدأت. أصعب خطوة خلصت، والباقي كلام.",
+    mid:"ربع الطريق. الشريط بيتحرك، شوف بعينك.",
+    half:"نص الطريق. مش وحش خالص، كمّل.",
+    near:"قربت أوي. متبوّظهاش دلوقتي.",
+    full:"١٠٠٪. متكلمنيش، أنا فخور."
+  };
+
+  var lastPick = {};
+  function pick(arr, key){
+    var i = Math.floor(Math.random() * arr.length);
+    if (arr.length > 1 && arr[i] === lastPick[key]) i = (i + 1) % arr.length;
+    lastPick[key] = arr[i];
+    return arr[i];
+  }
 
   function uid(){ return "i" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
   function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
@@ -132,7 +316,7 @@ footer{text-align:center;color:#8A97B8;font-size:13px;padding:22px 16px 0}
   function seed(){
     var counts = [6,6,3];
     return {
-      groups: counts.map(function(c,i){
+      groups: counts.map(function(c){
         var tasks = [];
         for (var k=0;k<c;k++) tasks.push({id:uid(), text:"", done:false});
         return {id:uid(), name:"", tasks:tasks};
@@ -155,6 +339,7 @@ footer{text-align:center;color:#8A97B8;font-size:13px;padding:22px 16px 0}
   var bar = document.getElementById("bar");
   var pcount = document.getElementById("pcount");
   var ppercent = document.getElementById("ppercent");
+  var hintEl = document.getElementById("hint");
 
   function totals(){
     var all=0, done=0;
@@ -168,23 +353,36 @@ footer{text-align:center;color:#8A97B8;font-size:13px;padding:22px 16px 0}
     bar.style.width = pct + "%";
     pcount.textContent = "خلصت " + ar(t.done) + " من " + ar(t.all);
     ppercent.textContent = ar(pct) + "٪";
+    var h;
+    if (!t.all) h = "مفيش تاسكات لسه. ابدأ بمجموعة.";
+    else if (pct === 0) h = HINTS.zero;
+    else if (pct < 25) h = HINTS.low;
+    else if (pct < 50) h = HINTS.mid;
+    else if (pct < 75) h = HINTS.half;
+    else if (pct < 100) h = HINTS.near;
+    else h = HINTS.full;
+    hintEl.textContent = h;
   }
 
   function icon(name){
     if (name === "edit") return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
     if (name === "del") return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
   }
 
   function render(){
     elGroups.innerHTML = "";
     if (!state.groups.length){
-      elGroups.innerHTML = '<p class="empty-note">مفيش مجموعات لسه. اضغط «مجموعة جديدة» تحت.</p>';
+      elGroups.innerHTML = '<p class="empty-note">مفيش مجموعات. الموقع فاضي زي الشنطة قبل التسليم.</p>';
     }
     state.groups.forEach(function(g, gi){
+      var color = COLORS[gi % COLORS.length];
+      var tint = TINTS[gi % TINTS.length];
       var card = document.createElement("section");
       card.className = "group";
       card.dataset.gid = g.id;
+      card.style.setProperty("--accent", color);
+      card.style.setProperty("--tint", tint);
 
       var doneCount = g.tasks.filter(function(t){return t.done;}).length;
 
@@ -192,7 +390,7 @@ footer{text-align:center;color:#8A97B8;font-size:13px;padding:22px 16px 0}
       head.className = "ghead";
       head.innerHTML =
         '<span class="badge">' + ar(gi+1) + '</span>' +
-        '<span class="gtitle' + (g.name ? "" : " empty") + '" data-act="rename" title="اضغط لتغيير الاسم">' + (g.name || "اسم المجموعة") + '</span>' +
+        '<span class="gtitle' + (g.name ? "" : " empty") + '" data-act="rename" title="اضغط تغيّر الاسم">' + (g.name || "اسم المجموعة") + '</span>' +
         '<span class="gcount">' + ar(doneCount) + ' من ' + ar(g.tasks.length) + '</span>' +
         '<button class="ico" data-act="delgroup" title="مسح المجموعة" aria-label="مسح المجموعة">' + icon("del") + '</button>';
       card.appendChild(head);
@@ -205,7 +403,7 @@ footer{text-align:center;color:#8A97B8;font-size:13px;padding:22px 16px 0}
         li.dataset.tid = t.id;
         li.innerHTML =
           '<span class="num">' + ar(ti+1) + '</span>' +
-          '<button class="tick" role="checkbox" aria-checked="' + (t.done?"true":"false") + '" data-act="toggle" aria-label="خلّصت">' + icon("check") + '</button>' +
+          '<button class="tick" role="checkbox" aria-checked="' + (t.done?"true":"false") + '" data-act="toggle" aria-label="خلّصت" title="علّم لو خلصت">' + icon("check") + '</button>' +
           '<span class="ttext' + (t.text ? "" : " empty") + '" data-act="rename">' + (t.text || "اكتب اسم التاسك") + '</span>' +
           '<button class="ico" data-act="deltask" title="مسح التاسك" aria-label="مسح التاسك">' + icon("del") + '</button>';
         ul.appendChild(li);
@@ -227,7 +425,6 @@ footer{text-align:center;color:#8A97B8;font-size:13px;padding:22px 16px 0}
   function findGroup(id){ return state.groups.filter(function(g){return g.id===id;})[0]; }
   function findTask(g, id){ return g.tasks.filter(function(t){return t.id===id;})[0]; }
 
-  // inline rename
   function startEdit(span, value, maxLen, onDone){
     var input = document.createElement("input");
     input.className = "edit";
@@ -251,6 +448,40 @@ footer{text-align:center;color:#8A97B8;font-size:13px;padding:22px 16px 0}
     });
   }
 
+  /* ---------- quip bubble ---------- */
+  var quipEl = document.getElementById("quip");
+  var quipMsg = document.getElementById("quipMsg");
+  var quipTimer = null;
+  function quip(msg){
+    quipMsg.innerHTML = msg;
+    quipEl.classList.add("on");
+    clearTimeout(quipTimer);
+    quipTimer = setTimeout(function(){ quipEl.classList.remove("on"); }, 4200);
+  }
+  quipEl.addEventListener("click", function(){ quipEl.classList.remove("on"); });
+
+  /* ---------- sparks ---------- */
+  var SPARK_COLORS = ["#FF5D73","#FFB703","#22C99B","#38BDF8","#8B5CF6","#F472B6"];
+  function sparks(x, y){
+    for (var i=0;i<9;i++){
+      var s = document.createElement("span");
+      s.className = "spark";
+      var c = SPARK_COLORS[i % SPARK_COLORS.length];
+      s.style.background = c;
+      s.style.left = (x-4) + "px";
+      s.style.top = (y-4) + "px";
+      s.style.borderRadius = (i%3===0) ? "50%" : "2px";
+      document.body.appendChild(s);
+      var dx = (Math.random()-.5)*130, dy = -40 - Math.random()*90;
+      var rot = (Math.random()-.5)*540;
+      s.animate([
+        {transform:"translate(0,0) rotate(0)", opacity:1},
+        {transform:"translate("+dx+"px,"+dy+"px) rotate("+rot+"deg)", opacity:0}
+      ], {duration: 620 + Math.random()*320, easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish = (function(el){ return function(){ el.remove(); }; })(s);
+    }
+  }
+
+  /* ---------- toast ---------- */
   var toastTimer = null, lastDeleted = null;
   function toast(msg, undo){
     var el = document.getElementById("toast");
@@ -271,6 +502,74 @@ footer{text-align:center;color:#8A97B8;font-size:13px;padding:22px 16px 0}
     }
   });
 
+  /* ---------- party ---------- */
+  var partyEl = document.getElementById("party");
+  var canvas = document.getElementById("confetti");
+  var ctx = canvas.getContext("2d");
+  var pieces = [], raf = null, partyUntil = 0;
+  function loop(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(function(p){
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      if (p.y > canvas.height + 30){ p.y = -20; p.x = Math.random()*canvas.width; }
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+    });
+    if (performance.now() < partyUntil) raf = requestAnimationFrame(loop);
+    else { raf = null; ctx.clearRect(0,0,canvas.width,canvas.height); canvas.hidden = true; }
+  }
+  function startConfetti(){
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    canvas.hidden = false;
+    pieces = [];
+    for (var i=0;i<150;i++){
+      pieces.push({
+        x: Math.random()*canvas.width,
+        y: -Math.random()*canvas.height,
+        w: 6 + Math.random()*7,
+        h: 8 + Math.random()*10,
+        vx: (Math.random()-.5)*1.8,
+        vy: 1.6 + Math.random()*3,
+        rot: Math.random()*6.28,
+        vr: (Math.random()-.5)*.28,
+        c: SPARK_COLORS[i % SPARK_COLORS.length]
+      });
+    }
+    partyUntil = performance.now() + 5200;
+    if (!raf) raf = requestAnimationFrame(loop);
+  }
+  function showParty(){
+    var m = pick(ALLDONE, "all");
+    document.getElementById("partyEmoji").textContent = m[1];
+    document.getElementById("partyMsg").textContent = m[0];
+    partyEl.hidden = false;
+    startConfetti();
+  }
+  document.getElementById("partyBtn").addEventListener("click", function(){
+    partyEl.hidden = true;
+    partyUntil = 0;
+    canvas.hidden = true;
+  });
+
+  /* ---------- interactions ---------- */
+  var gagUsed = false;
+  var canHover = window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+  elGroups.addEventListener("pointerover", function(e){
+    if (!canHover || gagUsed) return;
+    var tick = e.target.closest(".tick");
+    if (!tick || tick.getAttribute("aria-checked") === "true") return;
+    if (Math.random() > 0.3) return;
+    gagUsed = true;
+    tick.classList.add("runaway");
+    quip("استنى بس… <b>خليني أفكر</b> في اللي أنا فيه. (مش هربان، بس خد بالك)");
+    setTimeout(function(){ tick.classList.remove("runaway"); }, 1100);
+  });
+
   elGroups.addEventListener("click", function(e){
     var btn = e.target.closest("[data-act]");
     if (!btn) return;
@@ -283,6 +582,7 @@ footer{text-align:center;color:#8A97B8;font-size:13px;padding:22px 16px 0}
       var li = e.target.closest(".task");
       var t = findTask(g, li.dataset.tid);
       if (!t) return;
+      var before = totals();
       t.done = !t.done;
       save();
       li.classList.toggle("done", t.done);
@@ -290,6 +590,18 @@ footer{text-align:center;color:#8A97B8;font-size:13px;padding:22px 16px 0}
       var head = card.querySelector(".gcount");
       head.textContent = ar(g.tasks.filter(function(x){return x.done;}).length) + ' من ' + ar(g.tasks.length);
       updateProgress();
+      var after = totals();
+      if (t.done){
+        btn.classList.remove("pop");
+        void btn.offsetWidth;
+        btn.classList.add("pop");
+        var r = btn.getBoundingClientRect();
+        sparks(r.left + r.width/2, r.top + r.height/2);
+        if (before.done < before.all && after.done === after.all) showParty();
+        else quip(pick(CHECK, "check"));
+      } else {
+        quip(pick(UNCHECK, "uncheck"));
+      }
       return;
     }
 
@@ -308,7 +620,7 @@ footer{text-align:center;color:#8A97B8;font-size:13px;padding:22px 16px 0}
       var removed = g.tasks.splice(idx,1)[0];
       var at = idx;
       save(); render();
-      toast("اتمسح تاسك", { restore: function(){ g.tasks.splice(at,0,removed); } });
+      toast("اتمسح تاسك. رجّعه لو غلطت.", { restore: function(){ g.tasks.splice(at,0,removed); } });
       return;
     }
 
@@ -319,7 +631,7 @@ footer{text-align:center;color:#8A97B8;font-size:13px;padding:22px 16px 0}
       var rg = state.groups.splice(gi,1)[0];
       var gat = gi;
       save(); render();
-      toast("اتمسحت المجموعة", { restore: function(){ state.groups.splice(gat,0,rg); } });
+      toast("اتمسحت المجموعة. الدنيا بقت أهدى.", { restore: function(){ state.groups.splice(gat,0,rg); } });
       return;
     }
 
@@ -343,6 +655,36 @@ footer{text-align:center;color:#8A97B8;font-size:13px;padding:22px 16px 0}
     var title = elGroups.querySelector('.group[data-gid="' + g.id + '"] .gtitle');
     if (title) title.click();
   });
+
+  /* ---------- subtitle rotation ---------- */
+  var subEl = document.getElementById("subtitle");
+  var subI = 0;
+  setInterval(function(){
+    subEl.classList.add("fade");
+    setTimeout(function(){
+      subI = (subI + 1) % SUBS.length;
+      subEl.textContent = SUBS[subI];
+      subEl.classList.remove("fade");
+    }, 360);
+  }, 11000);
+
+  /* ---------- idle teasing ---------- */
+  var nextIdle = Date.now() + 45000;
+  function touched(){ nextIdle = Date.now() + 45000; }
+  ["pointerdown","keydown","wheel","touchstart"].forEach(function(ev){
+    document.addEventListener(ev, touched, {passive:true});
+  });
+  window.addEventListener("scroll", touched, {passive:true});
+  setInterval(function(){
+    if (document.hidden || !partyEl.hidden) return;
+    var ae = document.activeElement;
+    if (ae && ae.tagName === "INPUT") return;
+    var t = totals();
+    if (t.all === 0 || t.done >= t.all) return;
+    if (Date.now() < nextIdle) return;
+    quip(pick(IDLE, "idle"));
+    nextIdle = Date.now() + 80000;
+  }, 6000);
 
   render();
 })();
