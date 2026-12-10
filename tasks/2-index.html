@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تاسكات الكلية | فنون تطبيقية</title>
+<meta name="description" content="متابعة تاسكات كلية الفنون التطبيقية: مجموعات وتاسكات، وعلامة صح على اللي خلص.">
+<meta name="theme-color" content="#071039">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<style>
+@font-face{font-family:TajB;src:url(/fonts/TajB.otf) format("opentype");font-display:swap}
+@font-face{font-family:TajM;src:url(/fonts/TajM.ttf) format("truetype");font-display:swap}
+:root{
+  --ink:#071039; --c2:#0F2270; --c3:#1A3BB0; --c4:#A3BCF9; --c5:#6B93F0;
+  --bg:#F3F5FC; --card:#FFFFFF; --mut:#5A6890; --line:#E1E7F7; --ok:#0E7C66; --okbg:#E6F5F0;
+  --r:20px; --sh:0 1px 2px rgba(7,16,57,.05),0 8px 24px -12px rgba(7,16,57,.18);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:TajM,"Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.7;
+  padding-bottom:calc(110px + env(safe-area-inset-bottom));
+}
+h1,h2,h3,b,button,.badge,.num{font-family:TajB,TajM,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header.top{
+  background:radial-gradient(120% 100% at 80% 0%,var(--c3),var(--ink) 72%);
+  color:#EAF0FF;padding:calc(28px + env(safe-area-inset-top)) 0 26px;
+  border-radius:0 0 28px 28px;margin-bottom:18px;
+}
+header.top h1{margin:0;font-size:27px;line-height:1.4;letter-spacing:0}
+header.top p{margin:6px 0 0;color:#B9C8F2;font-size:15px}
+.prog{margin-top:18px}
+.prog .bar{height:9px;border-radius:99px;background:#ffffff26;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c4),#fff);transition:width .45s ease}
+.prog .lbl{display:flex;justify-content:space-between;font-size:14px;color:#C8D4F7;margin-top:8px}
+.group{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px 14px 10px;margin-bottom:14px;border:1px solid var(--line)}
+.ghead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.badge{
+  flex:0 0 auto;width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;font-size:17px;
+  background:var(--ink);color:#fff;border:2px solid var(--ink);
+}
+.gtitle{flex:1 1 auto;min-width:0;font-size:20px;font-weight:700;word-break:break-word;padding:2px 0;cursor:text}
+.gtitle.empty{color:#AEB9D4;font-weight:400}
+.gcount{flex:0 0 auto;font-size:12.5px;color:var(--mut);background:#F0F4FE;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.tasks{list-style:none;margin:4px 0 0;padding:0}
+.task{display:flex;align-items:flex-start;gap:10px;padding:9px 2px;border-top:1px dashed var(--line)}
+.task:first-child{border-top:0}
+.num{
+  flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:1px;
+  display:grid;place-items:center;font-size:13px;color:var(--c2);
+  background:#EEF2FD;border:1.5px solid #D8E1F8;
+}
+.tick{
+  flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:1px;
+  border:2px solid #C3CFEC;background:#fff;cursor:pointer;position:relative;padding:0;
+  transition:background .18s,border-color .18s,transform .12s;
+}
+.tick:active{transform:scale(.9)}
+.tick svg{position:absolute;inset:0;margin:auto;width:16px;height:16px;opacity:0;transform:scale(.6);transition:.18s}
+.tick[aria-checked="true"]{background:var(--ok);border-color:var(--ok)}
+.tick[aria-checked="true"] svg{opacity:1;transform:scale(1)}
+.ttext{flex:1 1 auto;min-width:0;font-size:17px;word-break:break-word;padding:1px 0;cursor:text;min-height:28px}
+.ttext.empty{color:#B3BEDA}
+.task.done .ttext{color:#93A0BE;text-decoration:line-through;text-decoration-color:#B9C4DE}
+.task.done .num{opacity:.5}
+.ico{
+  flex:0 0 auto;border:0;background:transparent;color:#9AA6C6;cursor:pointer;
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;padding:0;
+}
+.ico:hover{background:#F2F5FD;color:var(--c3)}
+.ico svg{width:16px;height:16px}
+.addtask{
+  width:100%;margin:6px 0 2px;padding:10px;border:1.5px dashed #C8D3EE;border-radius:12px;
+  background:transparent;color:var(--c3);font-size:15px;cursor:pointer;font-family:TajM,sans-serif;
+}
+.addtask:hover{background:#F7F9FF}
+input.edit{
+  width:100%;font:inherit;color:inherit;background:#F7F9FF;border:1.5px solid var(--c5);
+  border-radius:10px;padding:4px 8px;outline:none;
+}
+.empty-note{color:var(--mut);font-size:14px;text-align:center;padding:8px 4px}
+#addGroup{
+  width:100%;margin:6px 0 0;padding:15px;border:0;border-radius:16px;cursor:pointer;
+  background:var(--c3);color:#fff;font-size:17px;font-family:TajB,TajM,sans-serif;
+  box-shadow:0 10px 24px -12px rgba(26,59,176,.8);
+}
+#addGroup:active{transform:translateY(1px)}
+footer{text-align:center;color:#8A97B8;font-size:13px;padding:22px 16px 0}
+.toast{
+  position:fixed;inset-inline:16px;bottom:calc(18px + env(safe-area-inset-bottom));
+  max-width:420px;margin:0 auto;background:var(--ink);color:#fff;border-radius:14px;
+  padding:12px 16px;font-size:15px;display:flex;align-items:center;gap:12px;
+  box-shadow:0 12px 30px -10px rgba(7,16,57,.5);opacity:0;pointer-events:none;transform:translateY(14px);transition:.25s;z-index:50;
+}
+.toast.on{opacity:1;pointer-events:auto;transform:none}
+.toast button{margin-inline-start:auto;background:transparent;border:0;color:var(--c4);font:inherit;font-family:TajB,sans-serif;cursor:pointer;padding:2px 4px}
+@media (min-width:560px){body{font-size:18px}header.top h1{font-size:31px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>تاسكات الكلية</h1>
+    <p>كلية الفنون التطبيقية · كل تاسك قدامه علامة صح لما يخلص</p>
+    <div class="prog">
+      <div class="bar"><i id="bar"></i></div>
+      <div class="lbl"><span id="pcount">٠ من ٠</span><span id="ppercent">٠٪</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="groups"></div>
+  <button id="addGroup" type="button">+ مجموعة جديدة</button>
+  <footer>البيانات بتتحفظ على الجهاز ده لوحده.</footer>
+</main>
+
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastAct" hidden>تراجع</button></div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "aa-college-tasks-v1";
+
+  function uid(){ return "i" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+
+  function seed(){
+    var counts = [6,6,3];
+    return {
+      groups: counts.map(function(c,i){
+        var tasks = [];
+        for (var k=0;k<c;k++) tasks.push({id:uid(), text:"", done:false});
+        return {id:uid(), name:"", tasks:tasks};
+      })
+    };
+  }
+
+  var state;
+  try { state = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){ state = null; }
+  if (!state || !state.groups) state = seed();
+  state.groups.forEach(function(g){
+    if (!g.id) g.id = uid();
+    if (!Array.isArray(g.tasks)) g.tasks = [];
+    g.tasks.forEach(function(t){ if(!t.id) t.id = uid(); });
+  });
+
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+  var elGroups = document.getElementById("groups");
+  var bar = document.getElementById("bar");
+  var pcount = document.getElementById("pcount");
+  var ppercent = document.getElementById("ppercent");
+
+  function totals(){
+    var all=0, done=0;
+    state.groups.forEach(function(g){ g.tasks.forEach(function(t){ all++; if(t.done) done++; }); });
+    return {all:all, done:done};
+  }
+
+  function updateProgress(){
+    var t = totals();
+    var pct = t.all ? Math.round(t.done*100/t.all) : 0;
+    bar.style.width = pct + "%";
+    pcount.textContent = "خلصت " + ar(t.done) + " من " + ar(t.all);
+    ppercent.textContent = ar(pct) + "٪";
+  }
+
+  function icon(name){
+    if (name === "edit") return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+    if (name === "del") return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  }
+
+  function render(){
+    elGroups.innerHTML = "";
+    if (!state.groups.length){
+      elGroups.innerHTML = '<p class="empty-note">مفيش مجموعات لسه. اضغط «مجموعة جديدة» تحت.</p>';
+    }
+    state.groups.forEach(function(g, gi){
+      var card = document.createElement("section");
+      card.className = "group";
+      card.dataset.gid = g.id;
+
+      var doneCount = g.tasks.filter(function(t){return t.done;}).length;
+
+      var head = document.createElement("div");
+      head.className = "ghead";
+      head.innerHTML =
+        '<span class="badge">' + ar(gi+1) + '</span>' +
+        '<span class="gtitle' + (g.name ? "" : " empty") + '" data-act="rename" title="اضغط لتغيير الاسم">' + (g.name || "اسم المجموعة") + '</span>' +
+        '<span class="gcount">' + ar(doneCount) + ' من ' + ar(g.tasks.length) + '</span>' +
+        '<button class="ico" data-act="delgroup" title="مسح المجموعة" aria-label="مسح المجموعة">' + icon("del") + '</button>';
+      card.appendChild(head);
+
+      var ul = document.createElement("ul");
+      ul.className = "tasks";
+      g.tasks.forEach(function(t, ti){
+        var li = document.createElement("li");
+        li.className = "task" + (t.done ? " done" : "");
+        li.dataset.tid = t.id;
+        li.innerHTML =
+          '<span class="num">' + ar(ti+1) + '</span>' +
+          '<button class="tick" role="checkbox" aria-checked="' + (t.done?"true":"false") + '" data-act="toggle" aria-label="خلّصت">' + icon("check") + '</button>' +
+          '<span class="ttext' + (t.text ? "" : " empty") + '" data-act="rename">' + (t.text || "اكتب اسم التاسك") + '</span>' +
+          '<button class="ico" data-act="deltask" title="مسح التاسك" aria-label="مسح التاسك">' + icon("del") + '</button>';
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+
+      var add = document.createElement("button");
+      add.type = "button";
+      add.className = "addtask";
+      add.dataset.act = "addtask";
+      add.textContent = "+ تاسك";
+      card.appendChild(add);
+
+      elGroups.appendChild(card);
+    });
+    updateProgress();
+  }
+
+  function findGroup(id){ return state.groups.filter(function(g){return g.id===id;})[0]; }
+  function findTask(g, id){ return g.tasks.filter(function(t){return t.id===id;})[0]; }
+
+  // inline rename
+  function startEdit(span, value, maxLen, onDone){
+    var input = document.createElement("input");
+    input.className = "edit";
+    input.type = "text";
+    input.value = value || "";
+    input.maxLength = maxLen;
+    input.setAttribute("enterkeyhint","done");
+    span.replaceWith(input);
+    input.focus();
+    input.select();
+    var finished = false;
+    function finish(commit){
+      if (finished) return; finished = true;
+      if (commit) onDone(input.value.trim());
+      render(); save();
+    }
+    input.addEventListener("blur", function(){ finish(true); });
+    input.addEventListener("keydown", function(e){
+      if (e.key === "Enter"){ e.preventDefault(); finish(true); }
+      else if (e.key === "Escape"){ finish(false); }
+    });
+  }
+
+  var toastTimer = null, lastDeleted = null;
+  function toast(msg, undo){
+    var el = document.getElementById("toast");
+    document.getElementById("toastMsg").textContent = msg;
+    var act = document.getElementById("toastAct");
+    lastDeleted = undo || null;
+    act.hidden = !undo;
+    el.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("on"); }, undo ? 5000 : 2200);
+  }
+  document.getElementById("toastAct").addEventListener("click", function(){
+    if (lastDeleted && lastDeleted.restore){
+      lastDeleted.restore();
+      save(); render();
+      lastDeleted = null;
+      document.getElementById("toast").classList.remove("on");
+    }
+  });
+
+  elGroups.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-act]");
+    if (!btn) return;
+    var card = e.target.closest(".group");
+    var g = card && findGroup(card.dataset.gid);
+    if (!g) return;
+    var act = btn.dataset.act;
+
+    if (act === "toggle"){
+      var li = e.target.closest(".task");
+      var t = findTask(g, li.dataset.tid);
+      if (!t) return;
+      t.done = !t.done;
+      save();
+      li.classList.toggle("done", t.done);
+      btn.setAttribute("aria-checked", t.done ? "true" : "false");
+      var head = card.querySelector(".gcount");
+      head.textContent = ar(g.tasks.filter(function(x){return x.done;}).length) + ' من ' + ar(g.tasks.length);
+      updateProgress();
+      return;
+    }
+
+    if (act === "addtask"){
+      g.tasks.push({id:uid(), text:"", done:false});
+      save(); render();
+      var last = elGroups.querySelector('.group[data-gid="' + g.id + '"] .task:last-child .ttext');
+      if (last) last.click();
+      return;
+    }
+
+    if (act === "deltask"){
+      var li2 = e.target.closest(".task");
+      var idx = g.tasks.findIndex(function(x){ return x.id === li2.dataset.tid; });
+      if (idx < 0) return;
+      var removed = g.tasks.splice(idx,1)[0];
+      var at = idx;
+      save(); render();
+      toast("اتمسح تاسك", { restore: function(){ g.tasks.splice(at,0,removed); } });
+      return;
+    }
+
+    if (act === "delgroup"){
+      if (!confirm("تمسح المجموعة وكل التاسكات اللي جواها؟")) return;
+      var gi = state.groups.findIndex(function(x){ return x.id === g.id; });
+      if (gi < 0) return;
+      var rg = state.groups.splice(gi,1)[0];
+      var gat = gi;
+      save(); render();
+      toast("اتمسحت المجموعة", { restore: function(){ state.groups.splice(gat,0,rg); } });
+      return;
+    }
+
+    if (act === "rename"){
+      var target = e.target.closest(".gtitle, .ttext");
+      if (!target) return;
+      if (target.classList.contains("gtitle")){
+        startEdit(target, g.name, 60, function(v){ g.name = v; });
+      } else {
+        var t2 = findTask(g, e.target.closest(".task").dataset.tid);
+        if (!t2) return;
+        startEdit(target, t2.text, 200, function(v){ t2.text = v; });
+      }
+    }
+  });
+
+  document.getElementById("addGroup").addEventListener("click", function(){
+    var g = {id:uid(), name:"", tasks:[]};
+    state.groups.push(g);
+    save(); render();
+    var title = elGroups.querySelector('.group[data-gid="' + g.id + '"] .gtitle');
+    if (title) title.click();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
