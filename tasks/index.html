@@ -460,6 +460,12 @@ html[data-theme="dark"] .task.done .num{color:#8A7DA8}
 html[data-theme="dark"] .mini{background:#241A38;border-color:#3A2C55;color:#B9ABD6}
 html[data-theme="dark"] .mini.p1{background:#3A2F14;border-color:#6B5417;color:#FFD98A}
 html[data-theme="dark"] .mini.p2{background:#3A1620;border-color:#6B2333;color:#FFA9B8}
+
+.togglerow{display:flex;gap:8px;margin:10px 0 0}
+.tg{flex:1 1 0;border:2px solid #EDE3F7;background:#FCF9FF;border-radius:12px;padding:8px 6px;font:inherit;
+  font-size:12.5px;font-family:TajB,sans-serif;color:#3D2C56;cursor:pointer;line-height:1.4}
+.tg.off{opacity:.55}
+html[data-theme="dark"] .tg{background:#241A38;border-color:#3A2C55;color:#D9CDF0}
 </style>
 </head>
 <body>
@@ -626,6 +632,10 @@ html[data-theme="dark"] .mini.p2{background:#3A1620;border-color:#6B2333;color:#
       <div><b id="sbMins">٠</b><span>دقيقة مذاكرة</span></div>
     </div>
     <p class="sheetp" id="sbGroup" style="margin:10px 0 0"></p>
+    <div class="togglerow">
+      <button type="button" class="tg" id="sndBtn">الصوت والاهتزاز</button>
+      <button type="button" class="tg" id="darkBtn">الوضع الليلي</button>
+    </div>
     <h3 style="font-family:TajB,sans-serif;font-size:15.5px;margin:14px 0 0;color:#4B3A66">البادجات <span id="sbCount" style="font-family:TajM,sans-serif;font-size:12px;color:#8B7EA6"></span></h3>
     <div class="bgrid" id="bgrid"></div>
     <div class="quote" id="quoteBox"><span id="quoteTxt"></span><small id="quoteBy"></small></div>
@@ -731,7 +741,13 @@ html[data-theme="dark"] .mini.p2{background:#3A1620;border-color:#6B2333;color:#
     "علّم صح، وشوف الشريط بيطول. زي الطابور بس ده بيتحرك.",
     "دي الورقة اللي كنت بتلف بيها، بس بقت موقع ومحدش هيعرف إنك كنت ناسيها.",
     "لو خلّصت كل حاجة، هقولك كلمة حلوة. مش هتصدقها أصلاً.",
-    "كل تاسك هنا كان في دماغك. دلوقتي بقى على شاشة، وده أنضف."
+    "كل تاسك هنا كان في دماغك. دلوقتي بقى على شاشة، وده أنضف.",
+    "تخيّل إنك خلّصت النهاردة. تخيّل بقى إنك خلّصت من بدري. تخيّل أوي: التسليم قبل التسليم.",
+    "التاسكات مش بتزعل لو نسيتها. هي بس بتستناك، وبتكبر في دماغك.",
+    "خطوة صغيرة النهاردة أحسن من خطة عظيمة بكرة. الخطة العظيمة دي عرفناها.",
+    "لو كل يوم تشيل تاسك، آخر الترم هتبقى فاضي. فاضي حرفياً، ومبسوط.",
+    "الورقة اللي في الشنطة دي مش هتصحح نفسها. للأسف جربنا.",
+    "أنت مش محتاج تلهم نفسك. محتاج بس تفتح الموقع وتضغط."
   ];
   var CHECK = [
     "خلاص؟ ده كان أسرع من «هعمله بعد الفطار».",
@@ -747,7 +763,12 @@ html[data-theme="dark"] .mini.p2{background:#3A1620;border-color:#6B2333;color:#
     "لو كمّلت كده هقول للناس إني ساعدتك. (وهما عارفين إني ماعملتش).",
     "ده كان في قايمة «هعمله»، ودلوقتي بقى في قايمة «خلص». تحيا القوايم.",
     "كمّل يا معلم. أنا مش هقوم أساعدك، بس هشجعك بقوة.",
-    "علامة صح. أرخص انتصار في التاريخ، وأحلى واحد."
+    "علامة صح. أرخص انتصار في التاريخ، وأحلى واحد.",
+    "ده كان في القايمة من الترم اللي فات. أخيراً بقى في التاريخ.",
+    "مش هقولك برافو. هقولك: كمّل.",
+    "كل تاسك بتخلصه بيقلل الكوابيس واحد.",
+    "الدكتور لسه مش حاسس، بس الشريط فوق بيتحرك.",
+    "ده مش إنجاز كبير. بس هو إنجاز. والفرق مش مهم دلوقتي."
   ];
   var UNCHECK = [
     "رجّعت التاسك؟ طب متقولش لحد.",
@@ -1944,9 +1965,21 @@ function paintStats(){
       + '<span class="e">'+b.e+'</span><span class="n">'+esc(b.t)+'</span></div>';
   }).join("");
   newQuote();
+  paintToggles();
 }
 $("statsBtn").addEventListener("click", function(){ paintStats(); openSheet("statsSheet"); });
 $("sbClose").addEventListener("click", function(){ closeSheet("statsSheet"); });
+function paintToggles(){
+  var b=$("sndBtn"), d=$("darkBtn");
+  if (b){ b.textContent = S.sound ? "الصوت والاهتزاز: شغال" : "الصوت والاهتزاز: مقفول"; b.classList.toggle("off", !S.sound); }
+  if (d){ d.textContent = isDark() ? "الوضع الليلي: شغال" : "الوضع الليلي: مقفول"; d.classList.toggle("off", !isDark()); }
+}
+$("sndBtn").addEventListener("click", function(){
+  S.sound=!S.sound; save(); paintToggles();
+  if (S.sound){ blip(760,.1); buzz(12); toast("الصوت والاهتزاز شغالين."); }
+  else toast("قفلت الصوت والاهتزاز.");
+});
+$("darkBtn").addEventListener("click", function(){ $("themeBtn").click(); paintToggles(); });
 $("quoteBtn").addEventListener("click", function(){ newQuote(); paintStats(); openSheet("statsSheet"); toast("قول جديد."); });
 
 /* ---------- reminders sheet ---------- */
@@ -2316,4 +2349,4 @@ if (!S.dragHint){
 </script>
 
 </body>
-</html>
+  </html>
