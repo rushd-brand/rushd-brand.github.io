@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>دفتر رشد — الدفتر والتطبيق</title>
-<meta name="description" content="دفتر رشد: ٢٠٠ صفحة A5، عربي، غير مؤرخ — نسخة رقمية PDF ومعاها تطبيق الدفتر. ١٠٠ جنيه، الطلب على واتساب.">
+<title>رشد — الدفاتر والمنتجات</title>
+<meta name="description" content="منتجات رشد: دفتر رشد PDF ٢٠٠ صفحة مع تطبيق الدفتر، نسخة تابلت، نسخة ٥٢ أسبوع، باك طبع، كتيب أذكار، والباقة الكاملة. الأسعار من ٤٠ جنيه، والطلب على واتساب.">
 <meta name="theme-color" content="#FBF6EE">
 <link rel="preload" href="/fonts/TajB.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="/gift/a/9ad38d9743.otf" as="font" type="font/otf" crossorigin>
@@ -43,7 +43,7 @@ h2{font-size:27px;color:var(--brown);letter-spacing:-.2px}
 .top.on .cta-mini{background:var(--gold);color:#2A1B14}
 .top.on .cta-mini i{background:#2A1B14}
 .cta-mini{display:inline-flex;align-items:center;gap:8px;font-family:Tajarib;font-size:13.5px;color:#F6EEE0;
-  background:var(--brown);border-radius:999px;padding:9px 16px;white-space:nowrap}
+  background:var(--brown);border:1px solid rgba(243,233,217,.2);border-radius:999px;padding:9px 16px;white-space:nowrap}
 .cta-mini i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:block}
 .prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--accent));transition:width .12s linear}
 
@@ -169,6 +169,53 @@ h2{font-size:27px;color:var(--brown);letter-spacing:-.2px}
 .num:hover{background:rgba(178,150,125,.28)}
 .num svg{width:14px;height:14px;stroke:#D7C9B8;fill:none;stroke-width:1.8}
 
+/* ---------- store ---------- */
+.pgrid{display:grid;gap:14px;grid-template-columns:1fr;margin-top:4px}
+.pcard{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+  background:linear-gradient(180deg,#FFFDF9 0%,#F8F0E4 100%);border:1px solid rgba(215,201,184,.55);
+  border-radius:18px;padding:20px 18px 18px;box-shadow:0 28px 48px -36px rgba(0,0,0,.9);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 36px 56px -36px rgba(0,0,0,.95)}
+.pcard h3{font-size:17px;color:var(--brown);letter-spacing:-.1px;line-height:1.45}
+.pcard .pd{font-size:13.5px;color:var(--muted);line-height:1.8;margin:7px 0 0}
+.ptag{display:inline-block;font-family:Tajarib;font-size:11.5px;color:#5B4232;background:rgba(178,150,125,.2);
+  border:1px solid rgba(125,90,68,.26);border-radius:999px;padding:3px 10px;margin:0 0 10px}
+.pfoot{display:grid;gap:12px}
+.pprice{display:flex;align-items:baseline;gap:7px;color:var(--brown)}
+.pprice b{font-family:Tajarib;font-weight:400;font-size:34px;line-height:.95;letter-spacing:-.5px}
+.pprice span{font-size:12.5px;color:var(--muted)}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;
+  font-family:Tajarib;font-size:15px;color:#2E1F18;background:linear-gradient(160deg,#F6E9D6,#E4D0B4);
+  border-radius:12px;padding:13px 16px;
+  box-shadow:0 16px 28px -20px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.65) inset;
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),filter .22s}
+.pbtn:hover{transform:translateY(-2px);box-shadow:0 20px 32px -20px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.7) inset}
+.pbtn:active{transform:translateY(0) scale(.995)}
+.pbtn svg{width:17px;height:17px;fill:currentColor;flex:0 0 17px}
+.paywrap{max-width:620px;margin:26px auto 0}
+
+/* ---------- how ---------- */
+.how{background:linear-gradient(180deg,#FBF6EE 0%,#F6EEE2 100%);border-top:1px solid var(--line)}
+.steps{display:grid;gap:12px;counter-reset:st}
+.step{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  padding:16px 16px 16px 18px;display:flex;gap:14px;align-items:flex-start;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.step:hover{transform:translateY(-2px);box-shadow:0 20px 34px -30px rgba(36,24,18,.6);border-color:var(--sand)}
+.step .n{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  font-family:Tajarib;font-size:16px;color:#F3E9D9;background:linear-gradient(160deg,#3A2820,#241812);
+  box-shadow:0 12px 20px -16px rgba(36,24,18,.95)}
+.step h3{font-size:15.5px;color:var(--brown);margin:0 0 3px}
+.step p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.8}
+
+@media(min-width:720px){
+  .pgrid{grid-template-columns:1fr 1fr;gap:16px}
+  .steps{grid-template-columns:1fr 1fr;gap:14px}
+  .paywrap{margin-top:30px}
+}
+@media(min-width:960px){
+  .pgrid{grid-template-columns:repeat(3,1fr)}
+}
+
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:30px 0 46px;text-align:center;color:var(--muted);font-size:12.5px}
 footer img{width:42px;margin:0 auto 10px}
@@ -208,7 +255,7 @@ footer .tg{font-family:Tajarib;color:var(--brown2);font-size:13.5px;margin-botto
       <img src="img/logo.png" alt="رشد" width="44" height="20">
       <b>دفتر رشد</b>
     </a>
-    <a class="cta-mini" href="#order"><i></i> اطلبه — ١٠٠ ج</a>
+    <a class="cta-mini" href="#store"><i></i> المنتجات والأسعار</a>
   </div>
   <div class="prog" id="prog"></div>
 </div></div>
@@ -229,7 +276,7 @@ footer .tg{font-family:Tajarib;color:var(--brown2);font-size:13.5px;margin-botto
         </a>
         <div class="price-inline"><b>١٠٠</b><small>جنيه · الدفتر والتطبيق</small></div>
       </div>
-      <p style="margin:18px 0 0"><a class="ghost" href="#inside">شوف اللي جواه ↓</a></p>
+      <p style="margin:18px 0 0"><a class="ghost" href="#inside">شوف اللي جواه ↓</a><a class="ghost" href="#store" style="margin-inline-start:16px">كل المنتجات ↓</a></p>
     </div>
     <div class="cover-wrap">
       <div class="cover-halo" aria-hidden="true"></div>
@@ -345,27 +392,109 @@ footer .tg{font-family:Tajarib;color:var(--brown2);font-size:13.5px;margin-botto
   </div>
 </section>
 
-<section class="order" id="order">
+<section class="order" id="store">
   <div class="wrap">
-    <p class="kicker rv">الطلب</p>
-    <h2 class="rv" style="--i:1">اطلبه على واتساب</h2>
-    <p class="sub rv" style="--i:2">رسالة واحدة وخلاص. تبعتلنا، نحولك طريقة الدفع، وبيوصلك الدفتر والتطبيق.</p>
-    <div class="buy rv" style="--i:3">
-      <div class="bigprice"><b>١٠٠</b><span>جنيه</span></div>
-      <p class="what">الدفتر PDF + تطبيق الدفتر</p>
-      <ul class="inc">
-        <li><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span>٢٠٠ صفحة A5، عربي، غير مؤرخ، PDF جاهز للطبع أو للتابلت.</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span>تطبيق الدفتر: بتدخل بكود النوتة، وتلاقي مهامك وعاداتك وتقدّمك.</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span>تحديثات التطبيق بعد كده.</span></li>
-      </ul>
-      <a class="btn" id="buy-order" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B1%D8%B4%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AF%D9%81%D8%AA%D8%B1%20%D8%B1%D8%B4%D8%AF%20%E2%80%94%20%D9%A1%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%20%28%D8%A7%D9%84%D8%AF%D9%81%D8%AA%D8%B1%20PDF%20%2B%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%A7%D9%84%D8%AF%D9%81%D8%AA%D8%B1%29." target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 016.4 12.8l-.3.4.7 2.5-2.6-.7-.4.2A8 8 0 1112 4zm-2.9 4.2c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.2 3.8 2.1.8 2.5.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3l-1.9-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.7-.7-1.2-1.5-1.4-1.8-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-2c-.2-.4-.4-.4-.6-.4z"/></svg>
-        اطلب دلوقتي
-      </a>
-      <p class="hint">هتفتح محادثة واتساب على 0101090427 برسالة فيها اسم المنتج والسعر.</p>
-      <div class="pay">
+    <p class="kicker rv">المتجر</p>
+    <h2 class="rv" style="--i:1">ستة منتجات، وكل واحد بسعره</h2>
+    <p class="sub rv" style="--i:2">كل منتج ليه زرار واتساب لوحده، والرسالة جاهزة باسم المنتج وسعره. تختار، تبعت، وخلاص.</p>
+    <div class="pgrid">
+    <article class="pcard rv">
+      <div>
+        <span class="ptag">الدفتر الأساسي</span>
+        <h3>دفتر رشد — PDF كامل</h3>
+        <p class="pd">٢٠٠ صفحة A5، عربي، غير مؤرخ. تطبعه أو تكتب عليه على التابلت، ومعاه تطبيق الدفتر.</p>
+      </div>
+      <div class="pfoot">
+        <div class="pprice"><b>١٠٠</b><span>جنيه</span></div>
+        <a class="pbtn" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B1%D8%B4%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AF%D9%81%D8%AA%D8%B1%20%D8%B1%D8%B4%D8%AF%20%E2%80%94%20%D9%A1%D9%A0%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%20%28%D8%A7%D9%84%D8%AF%D9%81%D8%AA%D8%B1%20PDF%20%2B%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%A7%D9%84%D8%AF%D9%81%D8%AA%D8%B1%29." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 016.4 12.8l-.3.4.7 2.5-2.6-.7-.4.2A8 8 0 1112 4zm-2.9 4.2c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.2 3.8 2.1.8 2.5.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3l-1.9-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.7-.7-1.2-1.5-1.4-1.8-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-2c-.2-.4-.4-.4-.6-.4z"/></svg> اطلبه على واتساب</a>
+      </div>
+    </article>
+    <article class="pcard rv" style="--i:1">
+      <div>
+        <span class="ptag">للتابلت</span>
+        <h3>نسخة التابلت</h3>
+        <p class="pd">نفس الدفتر، بس بلينكات داخلية من الفهرس تفتح الصفحة على طول. تتكتب في GoodNotes.</p>
+      </div>
+      <div class="pfoot">
+        <div class="pprice"><b>١٥٠</b><span>جنيه</span></div>
+        <a class="pbtn" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B1%D8%B4%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D8%A8%D9%84%D8%AA%20%E2%80%94%20%D9%A1%D9%A5%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87%20%28%D9%86%D9%81%D8%B3%20%D8%A7%D9%84%D8%AF%D9%81%D8%AA%D8%B1%20%D8%A8%D9%84%D9%8A%D9%86%D9%83%D8%A7%D8%AA%20%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9%20%D8%AA%D8%AA%D9%83%D8%AA%D8%A8%20%D9%81%D9%8A%20GoodNotes%29." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 016.4 12.8l-.3.4.7 2.5-2.6-.7-.4.2A8 8 0 1112 4zm-2.9 4.2c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.2 3.8 2.1.8 2.5.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3l-1.9-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.7-.7-1.2-1.5-1.4-1.8-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-2c-.2-.4-.4-.4-.6-.4z"/></svg> اطلبه على واتساب</a>
+      </div>
+    </article>
+    <article class="pcard rv" style="--i:2">
+      <div>
+        <span class="ptag">من غير الشرح</span>
+        <h3>نسخة ٥٢ أسبوع</h3>
+        <p class="pd">أسبوع في صفحة، من غير صفحات الشرح. تدخل في الموضوع على طول.</p>
+      </div>
+      <div class="pfoot">
+        <div class="pprice"><b>٧٥</b><span>جنيه</span></div>
+        <a class="pbtn" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B1%D8%B4%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%86%D8%B3%D8%AE%D8%A9%20%D9%A5%D9%A2%20%D8%A3%D8%B3%D8%A8%D9%88%D8%B9%20%E2%80%94%20%D9%A7%D9%A5%20%D8%AC%D9%86%D9%8A%D9%87%20%28%D9%85%D9%86%20%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B4%D8%B1%D8%AD%D8%8C%20%D8%A3%D8%B3%D8%A8%D9%88%D8%B9%20%D9%81%D9%8A%20%D8%B5%D9%81%D8%AD%D8%A9%29." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 016.4 12.8l-.3.4.7 2.5-2.6-.7-.4.2A8 8 0 1112 4zm-2.9 4.2c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.2 3.8 2.1.8 2.5.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3l-1.9-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.7-.7-1.2-1.5-1.4-1.8-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-2c-.2-.4-.4-.4-.6-.4z"/></svg> اطلبه على واتساب</a>
+      </div>
+    </article>
+    <article class="pcard rv" style="--i:3">
+      <div>
+        <span class="ptag">للمطبعة</span>
+        <h3>باك الطبع</h3>
+        <p class="pd">ملفات A5 جاهزة للمطبعة، ومعاها ملف الغلاف.</p>
+      </div>
+      <div class="pfoot">
+        <div class="pprice"><b>١٢٥</b><span>جنيه</span></div>
+        <a class="pbtn" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B1%D8%B4%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%83%20%D8%A7%D9%84%D8%B7%D8%A8%D8%B9%20%E2%80%94%20%D9%A1%D9%A2%D9%A5%20%D8%AC%D9%86%D9%8A%D9%87%20%28%D9%85%D9%84%D9%81%D8%A7%D8%AA%20A5%20%D8%AC%D8%A7%D9%87%D8%B2%D8%A9%20%D9%84%D9%84%D9%85%D8%B7%D8%A8%D8%B9%D8%A9%20%2B%20%D8%A7%D9%84%D8%BA%D9%84%D8%A7%D9%81%29." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 016.4 12.8l-.3.4.7 2.5-2.6-.7-.4.2A8 8 0 1112 4zm-2.9 4.2c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.2 3.8 2.1.8 2.5.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3l-1.9-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.7-.7-1.2-1.5-1.4-1.8-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-2c-.2-.4-.4-.4-.6-.4z"/></svg> اطلبه على واتساب</a>
+      </div>
+    </article>
+    <article class="pcard rv" style="--i:4">
+      <div>
+        <span class="ptag">إضافة صغيرة</span>
+        <h3>كتيب الأذكار + بوك مارك + كارت الاسم</h3>
+        <p class="pd">كتيب أذكار صغير، مع بوك مارك، وكارت باسمك.</p>
+      </div>
+      <div class="pfoot">
+        <div class="pprice"><b>٤٠</b><span>جنيه</span></div>
+        <a class="pbtn" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B1%D8%B4%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%83%D8%AA%D9%8A%D8%A8%20%D8%A7%D9%84%D8%A3%D8%B0%D9%83%D8%A7%D8%B1%20%2B%20%D8%A8%D9%88%D9%83%20%D9%85%D8%A7%D8%B1%D9%83%20%2B%20%D9%83%D8%A7%D8%B1%D8%AA%20%D8%A7%D9%84%D8%A7%D8%B3%D9%85%20%E2%80%94%20%D9%A4%D9%A0%20%D8%AC%D9%86%D9%8A%D9%87." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 016.4 12.8l-.3.4.7 2.5-2.6-.7-.4.2A8 8 0 1112 4zm-2.9 4.2c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.2 3.8 2.1.8 2.5.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3l-1.9-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.7-.7-1.2-1.5-1.4-1.8-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-2c-.2-.4-.4-.4-.6-.4z"/></svg> اطلبه على واتساب</a>
+      </div>
+    </article>
+    <article class="pcard rv" style="--i:5">
+      <div>
+        <span class="ptag">كل حاجة مع بعض</span>
+        <h3>الباقة الكاملة</h3>
+        <p class="pd">كل المنتجات اللي فوق، ومعاها كود تطبيق الدفتر.</p>
+      </div>
+      <div class="pfoot">
+        <div class="pprice"><b>٢٩٩</b><span>جنيه</span></div>
+        <a class="pbtn" href="https://wa.me/201101090427?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B1%D8%B4%D8%AF%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9%20%E2%80%94%20%D9%A2%D9%A9%D9%A9%20%D8%AC%D9%86%D9%8A%D9%87%20%28%D9%83%D9%84%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%A7%D9%84%D9%84%D9%8A%20%D9%81%D9%88%D9%82%20%2B%20%D9%83%D9%88%D8%AF%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%A7%D9%84%D8%AF%D9%81%D8%AA%D8%B1%29." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 016.4 12.8l-.3.4.7 2.5-2.6-.7-.4.2A8 8 0 1112 4zm-2.9 4.2c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.2 3.8 2.1.8 2.5.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3l-1.9-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.7-.7-1.2-1.5-1.4-1.8-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-2c-.2-.4-.4-.4-.6-.4z"/></svg> اطلبه على واتساب</a>
+      </div>
+    </article>
+    </div>
+    <div class="paywrap rv">
+      <div class="pay" style="border-top:0;padding-top:0">
         <p class="lbl">الدفع</p>
-        <p class="payline">الدفع: تحويل على محفظة الموبايل <button class="num" id="copy" type="button" aria-label="انسخ رقم المحفظة">01101090427<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5h10"/></svg></button> — وبعد التحويل ابعت سكرين شوت على واتساب، وبيوصلك الدفتر والتطبيق.</p>
+        <p class="payline">الدفع: تحويل على محفظة الموبايل <button class="num" id="copy" type="button" aria-label="انسخ رقم المحفظة">01101090427<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5h10"/></svg></button> — وبعد التحويل ابعت سكرين شوت على واتساب، ويوصلك الدفتر والتطبيق.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <p class="kicker rv">الطريقة</p>
+    <h2 class="rv" style="--i:1">بتشتري إزاي</h2>
+    <p class="sub rv" style="--i:2">أربع خطوات من أول ما تختار لحد ما الملف يوصلك.</p>
+    <div class="steps">
+      <div class="step rv">
+        <div class="n">1</div>
+        <div><h3>تختار المنتج</h3><p>تدوس على زرار واتساب اللي تحت المنتج، هتفتح محادثة برسالة فيها اسم المنتج وسعره. ابعتها.</p></div>
+      </div>
+      <div class="step rv" style="--i:1">
+        <div class="n">2</div>
+        <div><h3>تحوّل على المحفظة</h3><p>تحوّل المبلغ على رقم المحفظة اللي فوق في المتجر. الرقم قابل للنسخ بضغطة.</p></div>
+      </div>
+      <div class="step rv" style="--i:2">
+        <div class="n">3</div>
+        <div><h3>تبعت سكرين شوت التحويل</h3><p>نفس محادثة واتساب، تبعت فيها صورة التحويل بس. مش محتاج تكتب أي حاجة تانية.</p></div>
+      </div>
+      <div class="step rv" style="--i:3">
+        <div class="n">4</div>
+        <div><h3>يوصلك الملف في نفس اليوم</h3><p>الملف بيوصلك على واتساب، وكود التطبيق كمان لو المنتج اللي اخترته فيه التطبيق.</p></div>
       </div>
     </div>
   </div>
@@ -415,15 +544,8 @@ footer .tg{font-family:Tajarib;color:var(--brown2);font-size:13.5px;margin-botto
   }
 
   /* buy buttons: show feedback then let the link open */
-  [document.getElementById('buy-hero'), document.getElementById('buy-order')].forEach(function(a){
-    if(!a) return;
-    a.addEventListener('click', function(){
-      if(a.getAttribute('href').indexOf('wa.me') === -1){
-        document.getElementById('order').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
-        return;
-      }
-      toast('بنفتح واتساب…');
-    });
+  [].slice.call(document.querySelectorAll('a[href*="wa.me"]')).forEach(function(a){
+    a.addEventListener('click', function(){ toast('بنفتح واتساب…'); });
   });
 
   /* copy wallet number */
