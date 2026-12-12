@@ -1,7 +1,7 @@
 /* tasks v3 — الشكل الجديد + الشات + رشدي. ملف مستقل، بيتحمّل من index.html */
 (function(){
 "use strict";
-var CSS = "/* ================= v3: الشكل الجديد + الشات ================= */\nbody{font-size:16px;line-height:1.62;letter-spacing:.1px}\n.wrap{max-width:680px;padding:0 16px}\n.tbt h1{font-size:21px;letter-spacing:-.4px}\n.tbt p{font-size:12px;opacity:.85}\n.topbar{padding:calc(env(safe-area-inset-top) + 10px) 0 6px}\n\n/* بطاقات أعمق */\n.hero,.todayCard,.group,.card,.report,.castCard,.fcStrip{\n  border-radius:26px;\n  box-shadow:0 1px 0 rgba(34,19,54,.04), 0 2px 6px -2px rgba(34,19,54,.06), 0 22px 40px -28px rgba(34,19,54,.55);\n  border:1px solid color-mix(in srgb,var(--ink) 7%,transparent);\n}\n[data-theme=\"dark\"] .hero,[data-theme=\"dark\"] .todayCard,[data-theme=\"dark\"] .group,[data-theme=\"dark\"] .card,[data-theme=\"dark\"] .castCard{\n  border-color:rgba(255,255,255,.07);box-shadow:0 1px 0 rgba(0,0,0,.5),0 24px 46px -30px rgba(0,0,0,.9);\n}\n.hero{padding:20px 18px 18px;background:\n  radial-gradient(120% 120% at 100% 0%, color-mix(in srgb,var(--violet) 10%,transparent), transparent 55%),\n  var(--card);}\n.ringWrap{width:112px;height:112px}\n.ring{width:112px;height:112px}\n.ringTxt .pc{font-size:30px;letter-spacing:-1.5px}\n.ringTxt .pl{font-size:10.5px;letter-spacing:.6px;text-transform:none;opacity:.8}\n.pill{padding:6px 11px;font-size:12px;background:color-mix(in srgb,var(--ink) 3%,var(--card));border-color:transparent}\n.pill b{font-size:14px}\n.heroBar{height:10px;margin-top:14px}\n.heroBar i{box-shadow:0 0 18px -4px color-mix(in srgb,var(--violet) 70%,transparent)}\n\n/* عناوين الأقسام */\n.shead{margin:20px 4px 10px}\n.shead h2{font-size:18.5px;letter-spacing:-.3px}\n.shead .link{font-size:12.5px;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--violet) 10%,transparent)}\n\n/* الشريط السفلي العايم */\n.tabbar{\n  left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));\n  border-radius:24px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);\n  background:color-mix(in srgb,var(--card) 88%,transparent);\n  box-shadow:0 18px 40px -22px rgba(20,10,35,.6);\n  padding:7px 8px;\n}\n.tab{border-radius:18px;padding:7px 0;gap:3px;transition:background .25s,color .2s,transform .2s}\n.tab.on{background:color-mix(in srgb,var(--violet) 12%,var(--card));color:var(--ink)}\n.tab.on::after{display:none}\n.tab svg{width:22px;height:22px}\n.tab span{font-size:10.5px}\n.view{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 34px)}\n\n/* صفوف التاسكات */\n.titem{padding:13px 14px}\n.titem .tt{font-size:15.5px;line-height:1.45}\n.tick{width:29px;height:29px;border-radius:10px}\n.tick svg{width:16px;height:16px}\n.task{padding:12px 8px}\n.ttext{font-size:15.5px}\n.ghead{padding:15px 14px 11px}\n.gicon{width:42px;height:42px;border-radius:14px;font-size:21px}\n.gtitle{font-size:16.5px}\n.gbar{padding:0 14px 12px}\n.addtask{padding:11px;font-size:14px}\n.btn{border-radius:16px;padding:12px 18px;font-size:14.5px}\n.card{padding:16px}\n.card h3{font-size:16px;margin-bottom:12px}\n.emptyNote{font-size:14.5px;padding:22px 16px}\n\n/* الشخصيات */\n.castGrid{grid-template-columns:1fr 1fr;gap:12px}\n.castCard{padding:14px 12px 12px}\n.castCard .big{width:96px;height:96px;margin-bottom:10px}\n.castCard h3{font-size:16px}\n.castCard .role{font-size:11.5px}\n.castCard .qbtn{font-size:12.5px;padding:8px 14px}\n.chip .cav{width:56px;height:56px}\n.chip span{font-size:10.5px}\n.bubble{border-radius:22px 22px 22px 8px;padding:14px 16px}\n.bmsg{font-size:15.5px}\n.bubble .bav{width:46px;height:46px}\n\n/* ============ الشات ============ */\n.chatScreen{\n  position:fixed;inset:0;z-index:88;display:none;flex-direction:column;\n  background:\n    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb,var(--violet) 12%,transparent), transparent 60%),\n    var(--bg);\n}\n.chatScreen.on{display:flex;animation:chatIn .28s cubic-bezier(.2,.9,.3,1)}\n@keyframes chatIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}\n.chatTop{\n  display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 14px 10px;\n  border-bottom:1px solid var(--line);\n  background:color-mix(in srgb,var(--card) 88%,transparent);\n  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);\n}\n.chatTop .cav{width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid var(--line);flex:0 0 auto;background:var(--card2)}\n.chatTop .cav svg,.chatTop .cav img{width:100%;height:100%;display:block;object-fit:cover}\n.chatTop .who{flex:1;min-width:0}\n.chatTop .who b{display:block;font-family:TajB,sans-serif;font-size:15px}\n.chatTop .who span{font-size:11.5px;color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.chatTop .x{width:34px;height:34px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:15px;color:var(--mut)}\n.chatLog{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:9px}\n.cmsg{max-width:84%;padding:10px 13px;border-radius:18px;font-size:14.5px;line-height:1.55;position:relative;animation:msgIn .3s cubic-bezier(.2,1.2,.4,1) both}\n@keyframes msgIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}\n.cmsg.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-end-start-radius:6px;box-shadow:var(--sh2)}\n.cmsg.me{align-self:flex-end;background:linear-gradient(150deg,var(--violet),color-mix(in srgb,var(--violet) 70%,var(--coral)));color:#fff;border-end-end-radius:6px;box-shadow:0 10px 22px -14px rgba(139,92,246,.9)}\n.cmsg .tm{display:block;font-size:9.5px;opacity:.55;margin-top:4px;text-align:end}\n.chatDay{align-self:center;font-size:10.5px;color:var(--mut);background:var(--card2);border:1px solid var(--line);padding:3px 10px;border-radius:999px;margin:4px 0}\n.typingBubble{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;border-end-start-radius:6px;padding:12px 14px;display:flex;gap:5px}\n.typingBubble i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:tdot 1s infinite}\n.typingBubble i:nth-child(2){animation-delay:.15s}\n.typingBubble i:nth-child(3){animation-delay:.3s}\n.chatChips{display:flex;gap:6px;overflow-x:auto;padding:8px 14px 4px;scrollbar-width:none}\n.chatChips::-webkit-scrollbar{display:none}\n.chatChips button{\n  white-space:nowrap;font-size:12.5px;padding:8px 13px;border-radius:999px;\n  background:var(--card);border:1px solid var(--line);box-shadow:var(--sh2);color:var(--ink2);\n}\n.chatChips button:active{transform:scale(.96)}\n.chatBar{display:flex;gap:8px;padding:8px 14px calc(12px + env(safe-area-inset-bottom));align-items:flex-end;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}\n.chatBar textarea{\n  flex:1;resize:none;max-height:110px;min-height:46px;padding:12px 14px;border-radius:20px;\n  border:1px solid var(--line);background:var(--card);font-size:15px;outline:none;line-height:1.4;\n}\n.chatBar textarea:focus{border-color:color-mix(in srgb,var(--violet) 50%,transparent)}\n.chatBar .send{\n  width:46px;height:46px;border-radius:16px;flex:0 0 auto;display:grid;place-items:center;\n  background:linear-gradient(150deg,var(--violet),var(--coral));color:#fff;\n  box-shadow:0 10px 20px -12px rgba(139,92,246,.95);transition:transform .16s;\n}\n.chatBar .send:active{transform:scale(.92)}\n.chatBar .send svg{width:20px;height:20px}\n.cav img,.big img,.iav img,.fav img,.partyCast img{width:100%;height:100%;display:block;object-fit:cover}\n.castHint{font-size:12px;color:var(--mut);margin:2px 4px 10px;text-align:center}\n.tab .badge2{background:var(--coral)}\n@media (max-width:360px){.tbt h1{font-size:19px}.ringWrap,.ring{width:100px;height:100px}}\n\n/* ================= v4: حركة وحياة ================= */\n/* ---------- ممثلين SVG متحركين ---------- */\n.actorWrap{position:relative;display:block;width:100%;height:100%}\n.actorWrap svg{display:block;width:100%;height:100%;overflow:visible}\n.actorWrap .a-head{transform-origin:50px 64px;animation:breath 4.2s ease-in-out infinite}\n.actorWrap .a-body{transform-origin:50px 100px;animation:breathBody 4.2s ease-in-out infinite}\n.actorWrap .a-armL{transform-origin:34px 80px;animation:armSway 5.6s ease-in-out infinite}\n.actorWrap .a-armR{transform-origin:66px 80px;animation:armSway 6.4s ease-in-out infinite reverse}\n.actorWrap .a-lid{transform-box:fill-box;transform-origin:center;transform:scaleY(0);animation:blink 5.4s infinite}\n.actorWrap .a-eye{transform-box:fill-box;transform-origin:center}\n.actorWrap .a-mouth .mOpen{opacity:0;transform-box:fill-box;transform-origin:center top}\n.actorWrap.talk .a-mouth .mLine{opacity:0}\n.actorWrap.talk .a-mouth .mOpen{opacity:1;animation:jaw .24s ease-in-out infinite alternate}\n.actorWrap.talk .a-head{animation:talkNod .7s ease-in-out infinite}\n.actorWrap.talk .a-brow{animation:browUp .7s ease-in-out infinite}\n.actorWrap.wave .a-armR{animation:wave .55s ease-in-out 4}\n.actorWrap.enter{animation:popIn .55s cubic-bezier(.2,1.5,.4,1) both}\n.actorWrap.hit{animation:hit .45s cubic-bezier(.2,1.6,.4,1)}\n.actorWrap.mood-happy .a-mouth .mLine{stroke-dasharray:none}\n.actorWrap.mood-sleep .a-lid{transform:scaleY(1);animation:none}\n.actorWrap.mood-bored .a-head{animation:bored 6s ease-in-out infinite}\n.actorWrap.mood-angry .a-brow{transform:rotate(12deg)}\n@keyframes breath{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-1.4px) rotate(-1.2deg)}}\n@keyframes breathBody{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.015)}}\n@keyframes armSway{0%,100%{transform:rotate(0)}50%{transform:rotate(3.5deg)}}\n@keyframes blink{0%,92%,100%{transform:scaleY(0)}94%,97%{transform:scaleY(1)}}\n@keyframes jaw{from{transform:scaleY(.55)}to{transform:scaleY(1.15)}}\n@keyframes talkNod{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(1.8deg) translateY(-1px)}}\n@keyframes browUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2px)}}\n@keyframes wave{0%,100%{transform:rotate(0)}40%{transform:rotate(-34deg)}70%{transform:rotate(-18deg)}}\n@keyframes bored{0%,100%{transform:rotate(-4deg) translateY(1px)}50%{transform:rotate(-2deg) translateY(2px)}}\n@keyframes popIn{from{opacity:0;transform:translateY(18px) scale(.82)}to{opacity:1;transform:none}}\n@keyframes hit{0%{transform:scale(1)}40%{transform:scale(1.14) rotate(-3deg)}100%{transform:scale(1)}}\n\n/* ---------- المسرح ---------- */\n.scene{\n  position:relative;margin:4px 0 12px;max-width:100%;border-radius:26px;overflow:hidden;\n  border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);\n  box-shadow:0 24px 50px -34px rgba(34,19,54,.7);\n  background:\n    radial-gradient(80% 60% at 50% 0%, color-mix(in srgb,var(--amber) 16%,transparent), transparent 70%),\n    linear-gradient(180deg, color-mix(in srgb,var(--violet) 8%,var(--card)), var(--card) 62%);\n  min-height:268px;\n}\n.sceneFloor{\n  position:absolute;left:0;right:0;bottom:0;height:74px;\n  background:linear-gradient(180deg, color-mix(in srgb,var(--ink) 4%,transparent), color-mix(in srgb,var(--ink) 10%,transparent));\n  border-top:1px solid color-mix(in srgb,var(--ink) 7%,transparent);\n}\n.sceneRow{\n  position:relative;display:flex;align-items:flex-end;justify-content:center;gap:0;\n  padding:92px 6px 34px;max-width:100%;overflow:hidden;transition:transform .5s cubic-bezier(.2,.9,.3,1);transform-origin:50% 100%;\n}\n.sceneSlot{width:50px;flex:0 0 auto;position:relative;transition:transform .45s cubic-bezier(.2,1.3,.4,1),filter .3s,opacity .3s;filter:saturate(.55) brightness(.94);opacity:.72}\n.sceneSlot .actorWrap{height:62px}\n.sceneSlot.on{filter:none;opacity:1;transform:translateY(-6px) scale(1.12)}\n.sceneSlot.dim{opacity:.45;transform:translateY(2px) scale(.94)}\n.sceneSlot span.nm{display:block;text-align:center;font-size:9.5px;color:var(--mut);font-family:TajB,sans-serif;margin-top:2px;white-space:nowrap}\n.sceneBubble{\n  position:absolute;left:12px;right:12px;top:10px;min-height:66px;\n  background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);\n  border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:10px 13px;\n  box-shadow:0 16px 30px -22px rgba(20,10,35,.6);\n  font-size:14px;line-height:1.5;opacity:0;transform:translateY(-6px) scale(.97);\n  transition:opacity .25s,transform .25s;pointer-events:none;\n}\n.sceneBubble.show{opacity:1;transform:none}\n.sceneBubble b{font-family:TajB,sans-serif;font-size:12px;display:block;margin-bottom:2px;color:var(--ink2)}\n.sceneBubble .tick3{display:inline-flex;gap:3px;padding:4px 0}\n.sceneBubble .tick3 i{width:5px;height:5px;border-radius:50%;background:var(--mut);animation:tdot 1s infinite}\n.sceneBubble .tick3 i:nth-child(2){animation-delay:.15s}\n.sceneBubble .tick3 i:nth-child(3){animation-delay:.3s}\n.sceneCtl{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:3}\n.sceneCtl button{\n  font-size:11.5px;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--card) 88%,transparent);\n  border:1px solid var(--line);color:var(--mut);backdrop-filter:blur(6px);\n}\n.sceneCtl button:active{transform:scale(.95)}\n.sceneCtl button[hidden]{display:none}\n\n/* ---------- موشن ---------- */\n.view.on{animation:viewIn .32s cubic-bezier(.2,.9,.3,1) both}\n@keyframes viewIn{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}\n.rippleFx{position:fixed;border-radius:50%;pointer-events:none;z-index:99;background:radial-gradient(circle,rgba(139,92,246,.35),transparent 70%);animation:rip .6s ease-out forwards}\n@keyframes rip{from{transform:scale(.2);opacity:.9}to{transform:scale(2.6);opacity:0}}\n.sheetIn{transform-origin:50% 100%}\n.parallax{will-change:transform}\n.titem{will-change:transform}\n\n#v-today{overflow-x:clip}\n.wrap{overflow-x:clip}\n";
+var CSS = "/* ================= v3: الشكل الجديد + الشات ================= */\nbody{font-size:16px;line-height:1.62;letter-spacing:.1px}\n.wrap{max-width:680px;padding:0 16px}\n.tbt h1{font-size:21px;letter-spacing:-.4px}\n.tbt p{font-size:12px;opacity:.85}\n.topbar{padding:calc(env(safe-area-inset-top) + 10px) 0 6px}\n\n/* بطاقات أعمق */\n.hero,.todayCard,.group,.card,.report,.castCard,.fcStrip{\n  border-radius:26px;\n  box-shadow:0 1px 0 rgba(34,19,54,.04), 0 2px 6px -2px rgba(34,19,54,.06), 0 22px 40px -28px rgba(34,19,54,.55);\n  border:1px solid color-mix(in srgb,var(--ink) 7%,transparent);\n}\n[data-theme=\"dark\"] .hero,[data-theme=\"dark\"] .todayCard,[data-theme=\"dark\"] .group,[data-theme=\"dark\"] .card,[data-theme=\"dark\"] .castCard{\n  border-color:rgba(255,255,255,.07);box-shadow:0 1px 0 rgba(0,0,0,.5),0 24px 46px -30px rgba(0,0,0,.9);\n}\n.hero{padding:20px 18px 18px;background:\n  radial-gradient(120% 120% at 100% 0%, color-mix(in srgb,var(--violet) 10%,transparent), transparent 55%),\n  var(--card);}\n.ringWrap{width:112px;height:112px}\n.ring{width:112px;height:112px}\n.ringTxt .pc{font-size:30px;letter-spacing:-1.5px}\n.ringTxt .pl{font-size:10.5px;letter-spacing:.6px;text-transform:none;opacity:.8}\n.pill{padding:6px 11px;font-size:12px;background:color-mix(in srgb,var(--ink) 3%,var(--card));border-color:transparent}\n.pill b{font-size:14px}\n.heroBar{height:10px;margin-top:14px}\n.heroBar i{box-shadow:0 0 18px -4px color-mix(in srgb,var(--violet) 70%,transparent)}\n\n/* عناوين الأقسام */\n.shead{margin:20px 4px 10px}\n.shead h2{font-size:18.5px;letter-spacing:-.3px}\n.shead .link{font-size:12.5px;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--violet) 10%,transparent)}\n\n/* الشريط السفلي العايم */\n.tabbar{\n  left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));\n  border-radius:24px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);\n  background:color-mix(in srgb,var(--card) 88%,transparent);\n  box-shadow:0 18px 40px -22px rgba(20,10,35,.6);\n  padding:7px 8px;\n}\n.tab{border-radius:18px;padding:7px 0;gap:3px;transition:background .25s,color .2s,transform .2s}\n.tab.on{background:color-mix(in srgb,var(--violet) 12%,var(--card));color:var(--ink)}\n.tab.on::after{display:none}\n.tab svg{width:22px;height:22px}\n.tab span{font-size:10.5px}\n.view{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 34px)}\n\n/* صفوف التاسكات */\n.titem{padding:13px 14px}\n.titem .tt{font-size:15.5px;line-height:1.45}\n.tick{width:29px;height:29px;border-radius:10px}\n.tick svg{width:16px;height:16px}\n.task{padding:12px 8px}\n.ttext{font-size:15.5px}\n.ghead{padding:15px 14px 11px}\n.gicon{width:42px;height:42px;border-radius:14px;font-size:21px}\n.gtitle{font-size:16.5px}\n.gbar{padding:0 14px 12px}\n.addtask{padding:11px;font-size:14px}\n.btn{border-radius:16px;padding:12px 18px;font-size:14.5px}\n.card{padding:16px}\n.card h3{font-size:16px;margin-bottom:12px}\n.emptyNote{font-size:14.5px;padding:22px 16px}\n\n/* الشخصيات */\n.castGrid{grid-template-columns:1fr 1fr;gap:12px}\n.castCard{padding:14px 12px 12px}\n.castCard .big{width:96px;height:96px;margin-bottom:10px}\n.castCard h3{font-size:16px}\n.castCard .role{font-size:11.5px}\n.castCard .qbtn{font-size:12.5px;padding:8px 14px}\n.chip .cav{width:56px;height:56px}\n.chip span{font-size:10.5px}\n.bubble{border-radius:22px 22px 22px 8px;padding:14px 16px}\n.bmsg{font-size:15.5px}\n.bubble .bav{width:46px;height:46px}\n\n/* ============ الشات ============ */\n.chatScreen{\n  position:fixed;inset:0;z-index:88;display:none;flex-direction:column;\n  background:\n    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb,var(--violet) 12%,transparent), transparent 60%),\n    var(--bg);\n}\n.chatScreen.on{display:flex;animation:chatIn .28s cubic-bezier(.2,.9,.3,1)}\n@keyframes chatIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}\n.chatTop{\n  display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 14px 10px;\n  border-bottom:1px solid var(--line);\n  background:color-mix(in srgb,var(--card) 88%,transparent);\n  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);\n}\n.chatTop .cav{width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid var(--line);flex:0 0 auto;background:var(--card2)}\n.chatTop .cav svg,.chatTop .cav img{width:100%;height:100%;display:block;object-fit:cover}\n.chatTop .who{flex:1;min-width:0}\n.chatTop .who b{display:block;font-family:TajB,sans-serif;font-size:15px}\n.chatTop .who span{font-size:11.5px;color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.chatTop .x{width:34px;height:34px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:15px;color:var(--mut)}\n.chatLog{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:9px}\n.cmsg{max-width:84%;padding:10px 13px;border-radius:18px;font-size:14.5px;line-height:1.55;position:relative;animation:msgIn .3s cubic-bezier(.2,1.2,.4,1) both}\n@keyframes msgIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}\n.cmsg.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-end-start-radius:6px;box-shadow:var(--sh2)}\n.cmsg.me{align-self:flex-end;background:linear-gradient(150deg,var(--violet),color-mix(in srgb,var(--violet) 70%,var(--coral)));color:#fff;border-end-end-radius:6px;box-shadow:0 10px 22px -14px rgba(139,92,246,.9)}\n.cmsg .tm{display:block;font-size:9.5px;opacity:.55;margin-top:4px;text-align:end}\n.chatDay{align-self:center;font-size:10.5px;color:var(--mut);background:var(--card2);border:1px solid var(--line);padding:3px 10px;border-radius:999px;margin:4px 0}\n.typingBubble{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;border-end-start-radius:6px;padding:12px 14px;display:flex;gap:5px}\n.typingBubble i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:tdot 1s infinite}\n.typingBubble i:nth-child(2){animation-delay:.15s}\n.typingBubble i:nth-child(3){animation-delay:.3s}\n.chatChips{display:flex;gap:6px;overflow-x:auto;padding:8px 14px 4px;scrollbar-width:none}\n.chatChips::-webkit-scrollbar{display:none}\n.chatChips button{\n  white-space:nowrap;font-size:12.5px;padding:8px 13px;border-radius:999px;\n  background:var(--card);border:1px solid var(--line);box-shadow:var(--sh2);color:var(--ink2);\n}\n.chatChips button:active{transform:scale(.96)}\n.chatBar{display:flex;gap:8px;padding:8px 14px calc(12px + env(safe-area-inset-bottom));align-items:flex-end;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}\n.chatBar textarea{\n  flex:1;resize:none;max-height:110px;min-height:46px;padding:12px 14px;border-radius:20px;\n  border:1px solid var(--line);background:var(--card);font-size:15px;outline:none;line-height:1.4;\n}\n.chatBar textarea:focus{border-color:color-mix(in srgb,var(--violet) 50%,transparent)}\n.chatBar .send{\n  width:46px;height:46px;border-radius:16px;flex:0 0 auto;display:grid;place-items:center;\n  background:linear-gradient(150deg,var(--violet),var(--coral));color:#fff;\n  box-shadow:0 10px 20px -12px rgba(139,92,246,.95);transition:transform .16s;\n}\n.chatBar .send:active{transform:scale(.92)}\n.chatBar .send svg{width:20px;height:20px}\n.cav img,.big img,.iav img,.fav img,.partyCast img{width:100%;height:100%;display:block;object-fit:cover}\n.castHint{font-size:12px;color:var(--mut);margin:2px 4px 10px;text-align:center}\n.tab .badge2{background:var(--coral)}\n@media (max-width:360px){.tbt h1{font-size:19px}.ringWrap,.ring{width:100px;height:100px}}\n\n/* ================= v4: حركة وحياة ================= */\n/* ---------- ممثلين SVG متحركين ---------- */\n.actorWrap{position:relative;display:block;width:100%;height:100%}\n.actorWrap svg{display:block;width:100%;height:100%;overflow:visible}\n.actorWrap .a-head{transform-origin:50px 64px;animation:breath 4.2s ease-in-out infinite}\n.actorWrap .a-body{transform-origin:50px 100px;animation:breathBody 4.2s ease-in-out infinite}\n.actorWrap .a-armL{transform-origin:34px 80px;animation:armSway 5.6s ease-in-out infinite}\n.actorWrap .a-armR{transform-origin:66px 80px;animation:armSway 6.4s ease-in-out infinite reverse}\n.actorWrap .a-lid{transform-box:fill-box;transform-origin:center;transform:scaleY(0);animation:blink 5.4s infinite}\n.actorWrap .a-eye{transform-box:fill-box;transform-origin:center}\n.actorWrap .a-mouth .mOpen{opacity:0;transform-box:fill-box;transform-origin:center top}\n.actorWrap.talk .a-mouth .mLine{opacity:0}\n.actorWrap.talk .a-mouth .mOpen{opacity:1;animation:jaw .24s ease-in-out infinite alternate}\n.actorWrap.talk .a-head{animation:talkNod .7s ease-in-out infinite}\n.actorWrap.talk .a-brow{animation:browUp .7s ease-in-out infinite}\n.actorWrap.wave .a-armR{animation:wave .55s ease-in-out 4}\n.actorWrap.enter{animation:popIn .55s cubic-bezier(.2,1.5,.4,1) both}\n.actorWrap.hit{animation:hit .45s cubic-bezier(.2,1.6,.4,1)}\n.actorWrap.mood-happy .a-mouth .mLine{stroke-dasharray:none}\n.actorWrap.mood-sleep .a-lid{transform:scaleY(1);animation:none}\n.actorWrap.mood-bored .a-head{animation:bored 6s ease-in-out infinite}\n.actorWrap.mood-angry .a-brow{transform:rotate(12deg)}\n@keyframes breath{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-1.4px) rotate(-1.2deg)}}\n@keyframes breathBody{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.015)}}\n@keyframes armSway{0%,100%{transform:rotate(0)}50%{transform:rotate(3.5deg)}}\n@keyframes blink{0%,92%,100%{transform:scaleY(0)}94%,97%{transform:scaleY(1)}}\n@keyframes jaw{from{transform:scaleY(.55)}to{transform:scaleY(1.15)}}\n@keyframes talkNod{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(1.8deg) translateY(-1px)}}\n@keyframes browUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2px)}}\n@keyframes wave{0%,100%{transform:rotate(0)}40%{transform:rotate(-34deg)}70%{transform:rotate(-18deg)}}\n@keyframes bored{0%,100%{transform:rotate(-4deg) translateY(1px)}50%{transform:rotate(-2deg) translateY(2px)}}\n@keyframes popIn{from{opacity:0;transform:translateY(18px) scale(.82)}to{opacity:1;transform:none}}\n@keyframes hit{0%{transform:scale(1)}40%{transform:scale(1.14) rotate(-3deg)}100%{transform:scale(1)}}\n\n/* ---------- المسرح ---------- */\n.scene{\n  position:relative;margin:4px 0 12px;max-width:100%;border-radius:26px;overflow:hidden;\n  border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);\n  box-shadow:0 24px 50px -34px rgba(34,19,54,.7);\n  background:\n    radial-gradient(80% 60% at 50% 0%, color-mix(in srgb,var(--amber) 16%,transparent), transparent 70%),\n    linear-gradient(180deg, color-mix(in srgb,var(--violet) 8%,var(--card)), var(--card) 62%);\n  min-height:268px;\n}\n.sceneFloor{\n  position:absolute;left:0;right:0;bottom:0;height:74px;\n  background:linear-gradient(180deg, color-mix(in srgb,var(--ink) 4%,transparent), color-mix(in srgb,var(--ink) 10%,transparent));\n  border-top:1px solid color-mix(in srgb,var(--ink) 7%,transparent);\n}\n.sceneRow{\n  position:relative;display:flex;align-items:flex-end;justify-content:center;gap:0;\n  padding:92px 6px 34px;max-width:100%;overflow:hidden;transition:transform .5s cubic-bezier(.2,.9,.3,1);transform-origin:50% 100%;\n}\n.sceneSlot{width:50px;flex:0 0 auto;position:relative;transition:transform .45s cubic-bezier(.2,1.3,.4,1),filter .3s,opacity .3s;filter:saturate(.55) brightness(.94);opacity:.72}\n.sceneSlot .actorWrap{height:62px}\n.sceneSlot.on{filter:none;opacity:1;transform:translateY(-6px) scale(1.12)}\n.sceneSlot.dim{opacity:.45;transform:translateY(2px) scale(.94)}\n.sceneSlot span.nm{display:block;text-align:center;font-size:9.5px;color:var(--mut);font-family:TajB,sans-serif;margin-top:2px;white-space:nowrap}\n.sceneBubble{\n  position:absolute;left:12px;right:12px;top:10px;min-height:66px;\n  background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);\n  border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:10px 13px;\n  box-shadow:0 16px 30px -22px rgba(20,10,35,.6);\n  font-size:14px;line-height:1.5;opacity:0;transform:translateY(-6px) scale(.97);\n  transition:opacity .25s,transform .25s;pointer-events:none;\n}\n.sceneBubble.show{opacity:1;transform:none}\n.sceneBubble b{font-family:TajB,sans-serif;font-size:12px;display:block;margin-bottom:2px;color:var(--ink2)}\n.sceneBubble .tick3{display:inline-flex;gap:3px;padding:4px 0}\n.sceneBubble .tick3 i{width:5px;height:5px;border-radius:50%;background:var(--mut);animation:tdot 1s infinite}\n.sceneBubble .tick3 i:nth-child(2){animation-delay:.15s}\n.sceneBubble .tick3 i:nth-child(3){animation-delay:.3s}\n.sceneCtl{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:3}\n.sceneCtl button{\n  font-size:11.5px;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--card) 88%,transparent);\n  border:1px solid var(--line);color:var(--mut);backdrop-filter:blur(6px);\n}\n.sceneCtl button:active{transform:scale(.95)}\n.sceneCtl button[hidden]{display:none}\n\n/* ---------- موشن ---------- */\n.view.on{animation:viewIn .32s cubic-bezier(.2,.9,.3,1) both}\n@keyframes viewIn{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}\n.rippleFx{position:fixed;border-radius:50%;pointer-events:none;z-index:99;background:radial-gradient(circle,rgba(139,92,246,.35),transparent 70%);animation:rip .6s ease-out forwards}\n@keyframes rip{from{transform:scale(.2);opacity:.9}to{transform:scale(2.6);opacity:0}}\n.sheetIn{transform-origin:50% 100%}\n.parallax{will-change:transform}\n.titem{will-change:transform}\n\n#v-today{overflow-x:clip}\n.wrap{overflow-x:clip}\n\n/* ================= v5: تقدّم + ملاحظات ================= */\n.mini.prog{color:var(--violet);border-color:color-mix(in srgb,var(--violet) 30%,transparent);background:color-mix(in srgb,var(--violet) 10%,var(--card));gap:5px}\n.pbar{display:inline-block;width:34px;height:5px;border-radius:999px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden;vertical-align:middle}\n.pbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--violet),var(--coral));transition:width .4s cubic-bezier(.2,.9,.3,1)}\n.mini.est{color:var(--sky);border-color:color-mix(in srgb,var(--sky) 30%,transparent);background:color-mix(in srgb,var(--sky) 9%,var(--card))}\n.mini.noteb{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 32%,transparent);background:color-mix(in srgb,var(--amber) 12%,var(--card))}\n.titem .pmini{display:inline-flex;align-items:center;gap:4px;color:var(--violet)}\n.titem .pmini .pbar{width:28px;height:4px}\n\n.pRow{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}\n.pBtn{\n  flex:1;min-width:56px;padding:10px 6px;border-radius:14px;font-family:TajB,sans-serif;font-size:13.5px;\n  background:var(--card2);border:1px solid var(--line);transition:.18s;\n}\n.pBtn.on{background:linear-gradient(150deg,var(--violet),var(--coral));color:#fff;border-color:transparent;box-shadow:0 10px 22px -14px rgba(139,92,246,.9)}\n.pBtn:active{transform:scale(.96)}\n.pSlide{margin:2px 0 8px}\n.pSlide input[type=range]{width:100%;accent-color:var(--violet)}\n.pNote{font-size:11.5px;color:var(--mut);margin-bottom:12px;line-height:1.5}\n.pQuick{display:flex;gap:8px}\n.pQuick button{flex:1;padding:11px;border-radius:14px;background:var(--card2);border:1px solid var(--line);font-size:13px;font-family:TajB,sans-serif}\n.pQuick button:active{transform:scale(.97)}\n\n.nList{display:grid;gap:8px;margin-bottom:10px;max-height:46dvh;overflow:auto}\n.nItem{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}\n.nItem .nTxt{font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word}\n.nItem .nMeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:10.5px;color:var(--mut)}\n.nItem .nMeta button{color:var(--coral);font-size:11.5px}\n.nAdd textarea{\n  width:100%;padding:12px;border-radius:15px;border:1px solid var(--line);background:var(--card2);\n  font-size:14.5px;outline:none;resize:vertical;min-height:76px;line-height:1.5;\n}\n.nAdd textarea:focus{border-color:color-mix(in srgb,var(--violet) 45%,transparent)}\n.nFoot{font-size:11px;color:var(--mut);margin-top:8px;text-align:center}\n";
 var OVERLAY = "<div class=\"chatScreen\" id=\"chatScreen\">\n  <div class=\"chatTop\">\n    <div class=\"cav\" id=\"chatAva\"></div>\n    <div class=\"who\"><b id=\"chatName\"></b><span id=\"chatRole\"></span></div>\n    <button class=\"x\" id=\"chatClose\" aria-label=\"اقفل\">✕</button>\n  </div>\n  <div class=\"chatLog\" id=\"chatLog\"></div>\n  <div class=\"chatChips\" id=\"chatChips\"></div>\n  <div class=\"chatBar\">\n    <textarea id=\"chatInput\" rows=\"1\" placeholder=\"اكتب رسالة…\" aria-label=\"رسالة\"></textarea>\n    <button class=\"send\" id=\"chatSend\" aria-label=\"ابعت\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12 20 4l-6 16-3.2-6.4z\"/></svg></button>\n  </div>\n</div>";
 var st = document.createElement("style");
 st.textContent = CSS;
@@ -638,4 +638,386 @@ function boot(){
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
 else boot();
 window.SCENE = {play:playScene, focus:focusWho};
+})();
+
+
+/* ============ v5: تقدّم جزئي + ملاحظات + خطوات + تأجيل ============ */
+(function(){
+"use strict";
+var A = window.APP, C = window.CAST, F = window.FX;
+var S = A.S, ar = A.ar, esc = A.esc;
+var $ = function(id){ return document.getElementById(id); };
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function prog(t){ return typeof t.prog === "number" ? Math.max(0, Math.min(100, t.prog)) : (t.done ? 100 : 0); }
+function nowISO(){ return new Date().toISOString(); }
+function fmtWhen(ts){
+  if (!ts) return "";
+  try {
+    var d = new Date(ts), diff = (Date.now() - d.getTime()) / 60000;
+    if (diff < 1) return "دلوقتي";
+    if (diff < 60) return "قبل " + ar(Math.round(diff)) + " دقيقة";
+    if (diff < 1440) return "قبل " + ar(Math.round(diff/60)) + " ساعة";
+    return d.toLocaleDateString("ar-EG", {day:"numeric", month:"short"}) + " · " + d.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"});
+  } catch(e){ return ""; }
+}
+function isoAdd(iso, n){ return A.isoAdd ? A.isoAdd(iso, n) : iso; }
+
+/* ---------- migration آمن ---------- */
+S.groups.forEach(function(g){
+  g.tasks.forEach(function(t){
+    if (typeof t.prog !== "number") t.prog = t.done ? 100 : 0;
+    if (!Array.isArray(t.notesList)) t.notesList = (t.notes && t.notes.trim()) ? [{id:"n"+Math.random().toString(36).slice(2,7), ts:nowISO(), text:t.notes}] : [];
+    if (typeof t.notesAt !== "string") t.notesAt = "";
+    if (typeof t.est !== "number") t.est = 0;
+    if (!Array.isArray(t.subs)) t.subs = [];
+  });
+});
+A.save();
+
+/* ---------- أوزان التوقع ---------- */
+function weighted(){
+  var w = 0, done = 0, all = 0, partial = 0;
+  S.groups.forEach(function(g){ g.tasks.forEach(function(t){
+    all++;
+    var p = prog(t) / 100;
+    w += (1 - p);
+    if (t.done) done++;
+    else if (p > 0) partial++;
+  }); });
+  return {left:w, all:all, done:done, partial:partial};
+}
+function forecastV5(){
+  var f = A.forecast();
+  var w = weighted();
+  var perDay = f.perDay;
+  var days = (w.left <= 0.001) ? 0 : (perDay > 0 ? Math.ceil(w.left / perDay) : null);
+  return {base:f, left:w.left, days:days, eta:(days === null ? null : isoAdd(A.todayISO(), days)), partial:w.partial, done:w.done, all:w.all};
+}
+
+function renderHeroV5(){
+  var w = weighted();
+  var f = forecastV5();
+  var pct = w.all ? Math.round((w.all - w.left) * 100 / w.all) : 0;
+  var circ = 2 * Math.PI * 50;
+  var fg = $("ringFg");
+  if (fg){
+    fg.setAttribute("stroke-dasharray", circ.toFixed(2));
+    fg.setAttribute("stroke-dashoffset", (circ * (1 - pct/100)).toFixed(2));
+  }
+  if ($("ringPct")) $("ringPct").textContent = ar(pct) + "٪";
+  if ($("nDone")) $("nDone").textContent = ar(w.done) + (w.partial ? " +"+ar(w.partial)+" جاري" : "");
+  if ($("nTodo")) $("nTodo").textContent = ar(Math.round(w.left * 10) / 10);
+  var bar = $("heroBarFill"); if (bar) bar.style.width = pct + "%";
+}
+
+function renderFcV5(){
+  var f = forecastV5(), b = f.base;
+  var strip = $("fcStrip");
+  if (strip){
+    var when, sub;
+    if (f.left <= 0.001){ when = "خلصت كله 🎉"; sub = "مفيش أي جزء فاضل. الشغل خلص."; }
+    else if (f.days === null){ when = "لسه مش واضح"; sub = "علّم على تاسك وأنا أحسب سرعتك."; }
+    else if (f.days === 0){ when = "النهاردة"; sub = "على سرعتك الحالية، اللي فاضل بيتخلص النهاردة."; }
+    else {
+      when = A.fmtDateLong(f.eta) + " <small>(" + (f.days === 1 ? "بكرة" : "بعد " + ar(f.days) + " يوم") + ")</small>";
+      sub = "على سرعتك الحالية (" + ar(Math.round(b.perDay*10)/10) + " تاسك/يوم) فاضل <b>" + ar(Math.round(f.left*10)/10) + "</b> تاسك بالوزن.";
+    }
+    var ex = b.exams || [];
+    var chips = ex.map(function(e){
+      var d = A.daysTo(e.iso), cls = "examChip";
+      if (d < 0) cls += " past"; else if (d <= 1) cls += " hot"; else if (d <= 7) cls += " soon";
+      return '<span class="'+cls+'">📌 <b>'+esc(A.fmtDateLong(e.iso))+'</b><span>'+(d<0?"عدّى":(d===0?"النهاردة":"فاضل "+ar(d)+" يوم"))+'</span></span>';
+    }).join("");
+    var risk = "";
+    if (b.next && f.days !== null && f.left > 0.001){
+      if (f.days > b.next.d) risk = '<div class="fcWarn">⚠️ <span>بالسرعة دي هتخلص بعد الامتحان بـ'+ar(f.days - b.next.d)+' يوم. محتاج '+ar(Math.ceil(f.left/Math.max(1,b.next.d)))+' تاسك في اليوم.</span></div>';
+      else risk = '<div class="fcOk">✅ <span>هتخلص قبل الامتحان بـ'+ar(b.next.d - f.days)+' يوم.</span></div>';
+    }
+    var pct = f.all ? Math.round((f.all - f.left) * 100 / f.all) : 0;
+    var circ = 2*Math.PI*30, off = circ * (1 - (f.all ? (f.all - f.left)/f.all : 0));
+    strip.innerHTML = '<div class="fcTop"><div style="flex:1;min-width:0">'
+      + '<div class="fcLbl">🔮 توقع الخلاص</div><div class="fcWhen">'+when+'</div><div class="fcSub">'+sub+'</div></div>'
+      + '<div class="fcRight"><div class="fcGauge"><svg viewBox="0 0 74 74"><defs><linearGradient id="fcGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#FF5D73"/></linearGradient></defs>'
+      + '<circle class="bg" cx="37" cy="37" r="30"/><circle class="fg" cx="37" cy="37" r="30" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg>'
+      + '<div class="lbl"><b>'+ar(pct)+'٪</b><span>خلصت</span></div></div>'
+      + '<div style="font-size:10.5px;color:var(--mut);text-align:center">'+ar(Math.round(f.left*10)/10)+' فاضل</div></div></div>'
+      + (chips ? '<div class="fcExams">'+chips+'</div>' : '') + risk;
+  }
+  var card = $("fcCard");
+  if (card){
+    var perGroup = S.groups.map(function(g, gi){
+      var l = 0; g.tasks.forEach(function(t){ l += 1 - prog(t)/100; });
+      return {name:g.name || ("مجموعة "+ar(gi+1)), left:l, gi:gi};
+    }).filter(function(p){ return p.left > 0.001; })
+      .sort(function(a,b){ return a.left - b.left; }).slice(0,4);
+    var maxBar = 1;
+    b.bars.forEach(function(x){ if (x.c > maxBar) maxBar = x.c; });
+    var paceHTML = '<div class="pace">' + b.bars.map(function(x, i){
+      var h = Math.max(4, Math.round(x.c*100/maxBar));
+      return '<i class="'+(x.c ? (i === b.bars.length-1 ? "t" : "") : "z")+'" style="height:'+h+'%;animation-delay:'+(i*22)+'ms"></i>';
+    }).join("") + '</div><div class="paceLbl"><span>قبل ١٤ يوم</span><span>النهاردة</span></div>';
+    var rows = '<div class="row"><span class="k">فاضل (بالوزن)</span><span class="v">'+ar(Math.round(f.left*10)/10)+'</span></div>'
+      + '<div class="row"><span class="k">خلصت بالكامل / شغال عليه</span><span class="v">'+ar(f.done)+' · '+ar(f.partial)+'</span></div>'
+      + '<div class="row"><span class="k">سرعتك (متوسط ١٤ يوم)</span><span class="v">'+ar(Math.round(b.perDay*10)/10)+' تاسك/يوم</span></div>'
+      + '<div class="row"><span class="k">هتخلص كله</span><span class="v">'+(f.eta ? esc(A.fmtDateLong(f.eta)) : "محتاج بيانات")+'</span></div>';
+    var perG = perGroup.length ? '<div style="margin-top:6px;font-size:12px;color:var(--mut)">أقرب مجموعات للخلاص</div>'
+      + perGroup.map(function(p){
+        return '<div class="row"><span class="k"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+A.COLORS[p.gi%A.COLORS.length]+';margin-inline-end:6px"></span>'+esc(p.name)+'</span><span class="v">'+ar(Math.round(p.left*10)/10)+' فاضل</span></div>';
+      }).join("") : '';
+    var examsHTML = (b.exams||[]).map(function(e){
+      var d = A.daysTo(e.iso);
+      return '<span class="examTag">📌 '+esc(A.fmtDateLong(e.iso))+' <small style="color:var(--mut)">'+(d<0?"عدّى":(d===0?"النهاردة":"فاضل "+ar(d)+" يوم"))+'</small><button data-exam-del="'+e.iso+'" aria-label="شيل">✕</button></span>';
+    }).join("") || '<span style="font-size:12px;color:var(--mut)">مفيش تواريخ امتحانات.</span>';
+    card.innerHTML = '<h3>🔮 هخلص امتى</h3>' + rows + paceHTML + perG
+      + '<div style="margin-top:12px;font-size:12px;color:var(--mut)">تواريخ الامتحانات</div>'
+      + '<div class="examTags">'+examsHTML+'</div>'
+      + '<div class="examEdit"><input type="date" id="examInput" aria-label="تاريخ امتحان"><button data-exam-add>ضيف</button></div>'
+      + '<p style="font-size:11px;color:var(--mut);margin:9px 0 0;line-height:1.6">التوقع بيحسب التقدّم الجزئي بالوزن (٥٠٪ = نص تاسك). بيتحدّث مع كل تغيير.</p>';
+  }
+}
+
+/* ---------- شكل التاسك: شريط تقدّم + ملاحظات + وقت ---------- */
+function decorateTasks(){
+  Array.prototype.forEach.call(document.querySelectorAll(".task[data-tid]"), function(li){
+    var w = A.whereTask(li.dataset.tid); if (!w) return;
+    var t = w.t, p = prog(t);
+    var meta = li.querySelector(".tmeta");
+    if (!meta) return;
+    if (meta.querySelector(".mini.prog")) return;
+    if (p > 0 && p < 100){
+      var chip = document.createElement("span");
+      chip.className = "mini prog";
+      chip.innerHTML = '<span class="pbar"><i style="width:'+p+'%"></i></span>'+ar(p)+'٪';
+      meta.appendChild(chip);
+      li.classList.add("hasProg");
+    }
+    if (t.est > 0){
+      var e = document.createElement("span");
+      e.className = "mini est";
+      e.textContent = "⏱ " + ar(t.est) + " د";
+      meta.appendChild(e);
+    }
+    if ((t.notesList||[]).length){
+      var n = document.createElement("span");
+      n.className = "mini noteb";
+      n.textContent = "📝 " + ar((t.notesList||[]).length);
+      meta.appendChild(n);
+    }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".titem[data-tid]"), function(it){
+    var w = A.whereTask(it.dataset.tid); if (!w) return;
+    var p = prog(w.t);
+    var sub = it.querySelector(".tsub");
+    if (!sub || sub.querySelector(".pmini") || p <= 0 || p >= 100) return;
+    var s = document.createElement("span");
+    s.className = "pmini";
+    s.innerHTML = '<span class="pbar"><i style="width:'+p+'%"></i></span>'+ar(p)+'٪';
+    sub.appendChild(s);
+  });
+}
+
+/* ---------- شيتات v5 ---------- */
+function sheet(id, html){
+  var el = document.createElement("div");
+  el.className = "sheet"; el.id = id;
+  el.innerHTML = '<div class="sheetIn">'+html+'</div>';
+  document.body.appendChild(el);
+  el.addEventListener("click", function(e){ if (e.target === el) el.remove(); });
+  el.querySelectorAll("[data-close5]").forEach(function(b){ b.addEventListener("click", function(){ el.remove(); }); });
+  return el;
+}
+
+function openProgress(tid){
+  var w = A.whereTask(tid); if (!w) return;
+  var t = w.t;
+  var html = '<div class="grab"></div><div class="shHead"><h3>'+esc(t.text || "تاسك")+'</h3><button class="shX" data-close5>✕</button></div>'
+    + '<div class="pRow" id="pRow"></div>'
+    + '<div class="pSlide"><input type="range" min="0" max="100" step="25" id="pRange" value="'+prog(t)+'"></div>'
+    + '<div class="pNote">كل ما تزوّد النسبة، التوقع بيتحدّث. ١٠٠٪ = التاسك خلص.</div>'
+    + '<div class="pQuick"><button data-snooze="1">أجّله بكرة</button><button data-snooze="7">أجّله أسبوع</button></div>';
+  var el = sheet("progSheet", html);
+  function paint(){
+    var p = prog(t);
+    el.querySelector("#pRange").value = p;
+    el.querySelector("#pRow").innerHTML = [0,25,50,75,100].map(function(v){
+      return '<button class="pBtn'+(p===v?" on":"")+'" data-p="'+v+'">'+(v===0?"٠٪":ar(v)+"٪")+'</button>';
+    }).join("");
+  }
+  el.addEventListener("click", function(e){
+    var b = e.target.closest("[data-p]");
+    if (b){ setProg(t, +b.dataset.p); paint(); return; }
+    var sn = e.target.closest("[data-snooze]");
+    if (sn){
+      t.due = isoAdd(A.todayISO(), +sn.dataset.snooze);
+      t.rem = ""; A.save(); A.renderAll();
+      F.toast("اتأجل لـ"+A.fmtDue(t.due)); F.blip(520,.08);
+      el.remove(); return;
+    }
+  });
+  el.querySelector("#pRange").addEventListener("input", function(){ setProg(t, +this.value, true); paint(); });
+  paint();
+}
+
+function setProg(t, v, quiet){
+  var was = t.done;
+  t.prog = v;
+  if (v >= 100){
+    t.done = true;
+    if (!t.doneAt) t.doneAt = nowISO();
+    if (!was) A.bumpHist(1);
+  } else {
+    t.done = false;
+    if (was) A.bumpHist(-1);
+    t.doneAt = "";
+  }
+  A.save(); A.renderAll();
+  if (!quiet){
+    if (v >= 100) F.react("check");
+    else if (v > 0) F.toast("سجّلنا "+ar(v)+"٪. كمّل.");
+  }
+  F.blip(600,.07);
+}
+
+function openNotes(tid){
+  var w = A.whereTask(tid); if (!w) return;
+  var t = w.t;
+  var html = '<div class="grab"></div><div class="shHead"><h3>ملاحظات · '+esc(t.text || "تاسك")+'</h3><button class="shX" data-close5>✕</button></div>'
+    + '<div class="nList" id="nList"></div>'
+    + '<div class="nAdd"><textarea id="nNew" placeholder="اكتب ملاحظة جديدة… (بتتحفظ لوحدها)" rows="3"></textarea></div>'
+    + '<div class="nFoot"><span id="nSaved">'+((t.notesList||[]).length ? "آخر تعديل "+fmtWhen(t.notesAt) : "مفيش ملاحظات لسه")+'</span></div>';
+  var el = sheet("notesSheet5", html);
+  function paint(){
+    el.querySelector("#nList").innerHTML = (t.notesList||[]).slice().reverse().map(function(n){
+      return '<div class="nItem"><div class="nTxt">'+esc(n.text).replace(/\n/g,"<br>")+'</div>'
+        + '<div class="nMeta"><span>'+esc(fmtWhen(n.ts))+'</span><button data-del="'+n.id+'">امسح</button></div></div>';
+    }).join("") || '<div class="emptyNote" style="padding:12px 4px">مفيش ملاحظات. أول سطر بيفضل أحسن من الذاكرة.</div>';
+    el.querySelector("#nSaved").textContent = (t.notesList||[]).length ? "آخر تعديل "+fmtWhen(t.notesAt) : "مفيش ملاحظات لسه";
+  }
+  var timer = null;
+  el.querySelector("#nNew").addEventListener("input", function(){
+    clearTimeout(timer);
+    var ta = this;
+    timer = setTimeout(function(){
+      var v = ta.value.trim();
+      if (!v) return;
+      t.notesList = t.notesList || [];
+      t.notesList.push({id:"n"+Math.random().toString(36).slice(2,7), ts:nowISO(), text:v});
+      t.notes = (t.notes ? t.notes + "\n" : "") + v;
+      t.notesAt = nowISO();
+      ta.value = ""; A.save(); paint(); A.renderAll();
+      F.blip(700,.05);
+    }, 900);
+  });
+  el.addEventListener("click", function(e){
+    var d = e.target.closest("[data-del]");
+    if (d){
+      t.notesList = (t.notesList||[]).filter(function(n){ return n.id !== d.dataset.del; });
+      t.notes = (t.notesList||[]).map(function(n){ return n.text; }).join("\n");
+      t.notesAt = nowISO(); A.save(); paint(); A.renderAll(); return;
+    }
+  });
+  paint();
+}
+
+function openEst(tid){
+  var w = A.whereTask(tid); if (!w) return;
+  var t = w.t;
+  var html = '<div class="grab"></div><div class="shHead"><h3>وقت متوقع للتاسك</h3><button class="shX" data-close5>✕</button></div>'
+    + '<div class="pRow">'+[15,30,45,60,90,120].map(function(v){ return '<button class="pBtn'+(t.est===v?" on":"")+'" data-est="'+v+'">'+ar(v)+' د</button>'; }).join("")+'</div>'
+    + '<div class="nFoot">بيظهر على الكارت كـ⏱ ويساعدك تختار تاسك على قد وقتك.</div>';
+  var el = sheet("estSheet", html);
+  el.addEventListener("click", function(e){
+    var b = e.target.closest("[data-est]");
+    if (b){ t.est = +b.dataset.est; A.save(); A.renderAll(); el.remove(); F.toast("الوقت المتوقع: "+ar(t.est)+" دقيقة"); }
+  });
+}
+
+/* ---------- إضافة عناصر للقائمة الأصلية ---------- */
+function extendMenu(){
+  var list = $("menuList"); if (!list || list.querySelector("[data-m5]")) return;
+  var tid = window.__menuTid;
+  if (!tid) return;
+  var w = A.whereTask(tid); if (!w) return;
+  var t = w.t;
+  var items = [
+    {k:"prog", ico:"📊", t:"التقدّم", s:ar(prog(t))+"٪ — حدّد نسبة الإنجاز"},
+    {k:"notes", ico:"📝", t:"ملاحظات", s:((t.notesList||[]).length ? ar((t.notesList||[]).length)+" ملاحظة" : "مفيش")},
+    {k:"est", ico:"⏱️", t:"وقت متوقع", s:(t.est ? ar(t.est)+" دقيقة" : "حدّده")}
+  ];
+  var wrap = document.createElement("div");
+  wrap.style.cssText = "display:grid;gap:6px;margin-top:6px";
+  wrap.innerHTML = items.map(function(it){
+    return '<button class="mi" data-m5="'+it.k+'"><span class="mico">'+it.ico+'</span><span class="mtext">'+esc(it.t)+'<small>'+esc(it.s)+'</small></span></button>';
+  }).join("");
+  list.appendChild(wrap);
+}
+
+document.addEventListener("click", function(e){
+  var menuBtn = e.target.closest("[data-act='menu']");
+  if (menuBtn){
+    var li = menuBtn.closest(".task");
+    if (li) window.__menuTid = li.dataset.tid;
+    setTimeout(extendMenu, 0);
+    return;
+  }
+  var b = e.target.closest("[data-m5]");
+  if (b){
+    var tid = window.__menuTid;
+    var sh = b.closest(".sheet"); if (sh) sh.hidden = true;
+    document.body.style.overflow = "";
+    setTimeout(function(){
+      if (b.dataset.m5 === "prog") openProgress(tid);
+      else if (b.dataset.m5 === "notes") openNotes(tid);
+      else openEst(tid);
+    }, 60);
+  }
+});
+
+/* ---------- بحث في الملاحظات ---------- */
+function openNotesSearch(){
+  var html = '<div class="grab"></div><div class="shHead"><h3>بحث في الملاحظات</h3><button class="shX" data-close5>✕</button></div>'
+    + '<div class="field"><input type="text" id="nq" placeholder="دوّر بكلمة…"></div><div id="nres" class="nList"></div>';
+  var el = sheet("nSearchSheet", html);
+  function paint(q){
+    var out = [];
+    S.groups.forEach(function(g){ g.tasks.forEach(function(t){
+      (t.notesList||[]).forEach(function(n){
+        if (!q || n.text.indexOf(q) >= 0 || (t.text||"").indexOf(q) >= 0){
+          out.push({t:t, n:n, g:g});
+        }
+      });
+    }); });
+    el.querySelector("#nres").innerHTML = out.slice(0,40).map(function(o){
+      return '<div class="nItem" data-open="'+o.t.id+'"><div class="nTxt">'+esc(o.n.text).replace(/\n/g,"<br>")+'</div>'
+        + '<div class="nMeta"><span>'+esc(o.t.text||"تاسك")+' · '+esc(o.g.name||"")+'</span><span>'+esc(fmtWhen(o.n.ts))+'</span></div></div>';
+    }).join("") || '<div class="emptyNote" style="padding:14px">مفيش نتايج.</div>';
+  }
+  el.querySelector("#nq").addEventListener("input", function(){ paint(this.value.trim()); });
+  el.addEventListener("click", function(e){
+    var o = e.target.closest("[data-open]");
+    if (o){ el.remove(); openNotes(o.dataset.open); }
+  });
+  paint("");
+}
+
+/* زرار البحث في شاشة المجموعات */
+function addNotesButton(){
+  var tools = document.querySelector("#v-groups .tools");
+  if (!tools || document.getElementById("nSearchBtn")) return;
+  var b = document.createElement("button");
+  b.className = "iconbtn"; b.id = "nSearchBtn"; b.setAttribute("aria-label","بحث في الملاحظات");
+  b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4h7l4 4v12H7z"/><path d="M10 12h5M10 16h5"/></svg>';
+  b.addEventListener("click", openNotesSearch);
+  tools.appendChild(b);
+}
+
+/* ---------- ربط كل حاجة بالرندر ---------- */
+var _renderAll = A.renderAll;
+A.renderAll = function(){
+  _renderAll();
+  try { renderHeroV5(); renderFcV5(); decorateTasks(); addNotesButton(); } catch(e){}
+};
+A.renderAll();
+
+window.V5 = {prog:prog, setProg:setProg, notes:openNotes, progress:openProgress, search:openNotesSearch, weighted:weighted};
 })();
