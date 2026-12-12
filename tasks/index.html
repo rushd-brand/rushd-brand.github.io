@@ -532,6 +532,149 @@ input,textarea,select{font:inherit;color:inherit}
 .floatBub .fbody b{display:block;font-family:TajB,sans-serif;font-size:12px;color:var(--mut)}
 .floatBub .fbody span{display:block;font-size:13.5px;line-height:1.45;max-height:3.9em;overflow:hidden}
 
+/* ================= v2: توقع الخلاص + حركة أنعم ================= */
+:root{--fc1:#8B5CF6;--fc2:#FF5D73}
+
+/* شريط التوقع في النهاردة */
+.fcStrip{
+  position:relative;margin:0 0 12px;padding:13px 14px;border-radius:22px;overflow:hidden;
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb,var(--violet) 26%,transparent), transparent 60%),
+    linear-gradient(150deg, color-mix(in srgb,var(--violet) 12%,var(--card)), var(--card));
+  border:1px solid color-mix(in srgb,var(--violet) 26%,var(--line));
+  box-shadow:var(--sh);
+  animation:fcIn .6s cubic-bezier(.2,.9,.3,1) both;
+}
+@keyframes fcIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fcStrip::after{
+  content:"";position:absolute;inset:auto -40px -70px auto;width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,93,115,.18),transparent 70%);pointer-events:none;
+}
+.fcTop{display:flex;align-items:flex-start;gap:12px}
+.fcLbl{font-size:11.5px;color:var(--mut);display:flex;align-items:center;gap:5px}
+.fcWhen{font-family:TajB,sans-serif;font-size:23px;line-height:1.15;margin:3px 0 2px;letter-spacing:-.3px}
+.fcWhen small{font-size:13px;color:var(--mut);font-family:TajM,sans-serif;letter-spacing:0}
+.fcSub{font-size:12.5px;color:var(--ink2);line-height:1.5}
+.fcSub b{color:var(--ink)}
+.fcRight{flex:0 0 auto;display:grid;gap:6px;justify-items:center;min-width:88px}
+.fcGauge{position:relative;width:74px;height:74px}
+.fcGauge svg{width:74px;height:74px;transform:rotate(-90deg)}
+.fcGauge .bg{fill:none;stroke:var(--line);stroke-width:9}
+.fcGauge .fg{fill:none;stroke:url(#fcGrad);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.9,.3,1)}
+.fcGauge .lbl{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.fcGauge .lbl b{font-family:TajB,sans-serif;font-size:17px;line-height:1}
+.fcGauge .lbl span{font-size:9.5px;color:var(--mut);display:block;margin-top:2px}
+.fcExams{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.examChip{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:12px;
+  background:var(--card2);border:1px solid var(--line);color:var(--ink2);
+}
+.examChip b{font-family:TajB,sans-serif;font-size:12.5px}
+.examChip.hot{background:color-mix(in srgb,var(--coral) 14%,var(--card));border-color:color-mix(in srgb,var(--coral) 34%,transparent);color:color-mix(in srgb,var(--coral) 72%,var(--ink))}
+.examChip.soon{background:color-mix(in srgb,var(--amber) 18%,var(--card));border-color:color-mix(in srgb,var(--amber) 36%,transparent);color:color-mix(in srgb,var(--amber) 66%,var(--ink))}
+.examChip.past{opacity:.55;text-decoration:line-through}
+.fcWarn{
+  margin-top:9px;display:flex;gap:7px;align-items:flex-start;font-size:12.5px;line-height:1.5;
+  background:color-mix(in srgb,var(--coral) 10%,var(--card));border:1px solid color-mix(in srgb,var(--coral) 26%,transparent);
+  border-radius:13px;padding:8px 10px;color:color-mix(in srgb,var(--coral) 62%,var(--ink));
+}
+.fcOk{
+  margin-top:9px;display:flex;gap:7px;align-items:flex-start;font-size:12.5px;line-height:1.5;
+  background:color-mix(in srgb,var(--mint) 12%,var(--card));border:1px solid color-mix(in srgb,var(--mint) 28%,transparent);
+  border-radius:13px;padding:8px 10px;color:color-mix(in srgb,var(--mint) 66%,var(--ink));
+}
+
+/* إضافة سريعة */
+.qaRow{display:flex;gap:7px;margin:0 0 10px;align-items:stretch}
+.qaRow input{
+  flex:1;min-width:0;padding:11px 13px;border-radius:15px;border:1px solid var(--line);background:var(--card);
+  font-size:14.5px;outline:none;box-shadow:var(--sh2);transition:border-color .2s, box-shadow .2s;
+}
+.qaRow input:focus{border-color:color-mix(in srgb,var(--violet) 50%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--violet) 16%,transparent)}
+.qaRow select{
+  max-width:38%;padding:0 10px;border-radius:15px;border:1px solid var(--line);background:var(--card);
+  font-size:13px;box-shadow:var(--sh2);outline:none;
+}
+.qaRow .qaAdd{
+  width:46px;flex:0 0 auto;border-radius:15px;display:grid;place-items:center;font-size:22px;
+  background:linear-gradient(150deg,var(--violet),var(--coral));color:#fff;box-shadow:0 8px 18px -10px rgba(139,92,246,.9);
+  transition:transform .18s cubic-bezier(.2,1.6,.4,1);
+}
+.qaRow .qaAdd:active{transform:scale(.9)}
+
+/* بطاقة التوقع في التقارير */
+.fcCard .row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.fcCard .row:last-child{border-bottom:0}
+.fcCard .row .k{flex:1;min-width:0;color:var(--ink2)}
+.fcCard .row .v{font-family:TajB,sans-serif;font-size:14px;white-space:nowrap}
+.fcCard .row .v.mut{color:var(--mut);font-family:TajM,sans-serif;font-size:12px}
+.pace{display:flex;align-items:flex-end;gap:4px;height:56px;margin:10px 0 4px}
+.pace i{
+  flex:1;border-radius:5px 5px 2px 2px;min-height:3px;
+  background:linear-gradient(180deg,var(--violet),color-mix(in srgb,var(--violet) 40%,var(--card)));
+  transform-origin:bottom;animation:barGrow .6s cubic-bezier(.2,.9,.3,1) both;
+}
+.pace i.z{background:var(--line)}
+.pace i.t{background:linear-gradient(180deg,var(--coral),var(--amber))}
+@keyframes barGrow{from{transform:scaleY(.05);opacity:.4}to{transform:scaleY(1);opacity:1}}
+.paceLbl{display:flex;justify-content:space-between;font-size:10px;color:var(--mut)}
+
+.examEdit{display:flex;gap:7px;margin-top:10px}
+.examEdit input{flex:1;padding:10px 12px;border-radius:13px;border:1px solid var(--line);background:var(--card2);font-size:14px;outline:none}
+.examEdit button{padding:0 14px;border-radius:13px;background:var(--ink);color:var(--bg);font-family:TajB,sans-serif;font-size:13.5px}
+.examTags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.examTag{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:12.5px}
+.examTag button{color:var(--coral);font-size:14px;line-height:1}
+
+/* حركة أنعم */
+.group{animation-duration:.5s}
+.task{transition:background .2s, opacity .25s}
+.task.flying{animation:taskFly .42s cubic-bezier(.2,.9,.3,1) both}
+@keyframes taskFly{0%{opacity:1}100%{opacity:0;transform:translateX(-26px) scale(.96);max-height:0;padding-top:0;padding-bottom:0;margin:0}}
+.tick{position:relative}
+.tick::after{
+  content:"";position:absolute;inset:-6px;border-radius:14px;pointer-events:none;opacity:0;
+  border:2px solid color-mix(in srgb,var(--accent) 55%,transparent);
+}
+.tick.pop::after{animation:halo .55s ease-out}
+@keyframes halo{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.5)}}
+.chip .cav .idle{will-change:transform}
+.chip:nth-child(2) .cav .idle{animation-delay:.35s}
+.chip:nth-child(3) .cav .idle{animation-delay:.7s}
+.chip:nth-child(4) .cav .idle{animation-delay:1.05s}
+.chip:nth-child(5) .cav .idle{animation-delay:1.4s}
+.bubble.pop{will-change:transform,opacity}
+.heroBar i::after{animation-duration:3.4s}
+.sheetIn{will-change:transform}
+.castCard .big{transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.castCard:active .big{transform:scale(.94)}
+.titem{transition:background .2s}
+.titem:active{background:var(--card2)}
+.gcount{transition:background .3s,color .3s}
+.view.enter>*{animation-duration:.46s}
+
+@media (prefers-reduced-motion:reduce){
+  .fcStrip,.pace i,.group,.task,.tick::after,.chip .cav .idle{animation:none !important}
+}
+@media (max-width:360px){
+  .fcWhen{font-size:20px}
+  .fcGauge,.fcGauge svg{width:64px;height:64px}
+}
+
+#groups .group:nth-child(1){animation-delay:.02s}
+#groups .group:nth-child(2){animation-delay:.06s}
+#groups .group:nth-child(3){animation-delay:.1s}
+#groups .group:nth-child(4){animation-delay:.14s}
+#groups .group:nth-child(n+5){animation-delay:.18s}
+.gtasks .task{animation:none}
+.gtasks .task.enter{animation:taskIn .42s cubic-bezier(.2,.9,.3,1) both}
+.titem .tt{transition:color .25s}
+.titem.done{opacity:.72}
+
+.castCard .cstate{
+  font-size:11px;color:var(--mut);margin:0 0 8px;line-height:1.4;min-height:2.8em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
 </style>
 </head>
 <body>
@@ -583,6 +726,7 @@ input,textarea,select{font:inherit;color:inherit}
       <div class="heroBar"><i id="heroBarFill" style="width:0%"></i></div>
     </div>
 
+    <div class="fcStrip" id="fcStrip" aria-live="polite"></div>
     <div class="stage">
       <div class="bubble" id="bubble">
         <div class="bav" id="bubbleAv"></div>
@@ -594,6 +738,7 @@ input,textarea,select{font:inherit;color:inherit}
       <div class="castrow" id="castRow"></div>
     </div>
 
+    <div class="qaRow" id="qaRow"><input id="qaInput" type="text" placeholder="اكتب تاسك جديد…" autocomplete="off" maxlength="200" aria-label="تاسك جديد"><select id="qaGroup" aria-label="المجموعة"></select><button class="qaAdd" id="qaAdd" aria-label="ضيف التاسك">+</button></div>
     <div class="shead"><h2>النهاردة</h2><div class="line"></div><button class="link" data-go="groups">كل المجموعات</button></div>
     <div class="todayCard" id="todayList"></div>
 
@@ -639,6 +784,7 @@ input,textarea,select{font:inherit;color:inherit}
       <h3>📈 آخر ٧ أيام</h3>
       <div class="chart" id="weekChart"></div>
     </div>
+    <div class="card fcCard" id="fcCard"></div>
     <div class="card">
       <h3>🔢 الأرقام</h3>
       <div class="kpis" id="kpis"></div>
@@ -1012,6 +1158,61 @@ function svg(id, mood){ var b = BUILDERS[id]; return b ? b(mood || "idle") : "";
    الرسايل — كل شخصية ليها قاموسها
    ========================================================= */
 var LINES = {
+  nearDue:{
+    hoda:[
+      "في تاسك ميعاده بكرة. أنا بذكّرك بدري عشان لو هتتأخر، تتأخر وإنت عارف.",
+      "أقرب تسليم قرب. مش هقول «ذاكر»، هقول بس إن السجل بيفتح في الميعاد.",
+      "التاسك اللي ميعاده النهاردة هو أول حاجة في القايمة. أنا شايفاه، وإنت شايفه، خلاص."
+    ],
+    saber:[
+      "في تاسك ميعاده قرب. أنا مش هقفل البوابة، بس هقعد أستنى.",
+      "بكرة تسليم؟ طب متسيبه لبكرة، سيبه للنهاردة."
+    ],
+    magdy:[
+      "ميعاد تسليم قريب. الأرقام بتقول إنك في المنطقة الحمرا، وأنا بكتب ده بخط واضح.",
+      "تاسك واحد ميعاده قرب. لو خلصته النهاردة، التقرير بتاع بكرة هيبقى ألطف."
+    ],
+    boogy:["ميعاده قرب؟ أنا كنت فاكر لسه في وقت. طب خلاص، النهاردة بقى."],
+    meshmesh:["مياو. (ترجمة: الورقة اللي ميعادها قرب دي، أنا قعدت عليها بالغلط. آسفة.)"]
+  },
+  forecast:{
+    saber:[
+      "على السرعة دي هتخلص {d} يوم من النهاردة. أنا حسبتها بالمفاتيح، طلعت كده.",
+      "أنا مش بعرف أرقام، بس البوابين بيعرفوا يقيسوا الوقت. لو كمّلت كده، هتخلص {d} يوم.",
+      "قلت لي خلص امتى؟ {d} يوم. مش وعد، ده اللي شايفه."
+    ],
+    magdy:[
+      "التوقع: {d} يوم للخلاص. ده رقم محسوب من سرعتك الفعلية، مش من حماسك.",
+      "حسبت التوقع على معدلك الحالي: {d} يوم. لو زوّدت تاسك في اليوم، الرقم ده ينزل.",
+      "التقرير بقى فيه بند جديد اسمه «التوقع»، ومكتوب فيه {d} يوم. أنا مش بجمّله."
+    ],
+    hoda:[
+      "بحسب معدلك، خلاص القايمة هيبقى بعد {d} يوم. أنا مسجلة الرقم ده في السجل، ومش هعدّله.",
+      "التوقع {d} يوم. قولتلك الرقم قبل ما تسأل، عشان متجيش تقول مفاجأة."
+    ],
+    boogy:[
+      "{d} يوم؟ أنا كنت هقعد أسبوعين بس على أول تاسك. أنت أسرع مني بكتير.",
+      "لو خلصت في {d} يوم، أنا مش هلاقي حد أقعد معاه. متسرعش."
+    ],
+    meshmesh:["مياو. (ترجمة: {d} يوم يعني أوراق أقل، يعني نوم أقل. مش متأكدة إني مبسوطة.)"]
+  },
+  exam:{
+    saber:[
+      "الامتحان بقى على الجدول. أنا هفتح البوابة بدري النهاردة، خد وقتك في الطريق.",
+      "الامتحان مش هيستنى حد. الباقي عليك."
+    ],
+    hoda:[
+      "تاريخ الامتحان متسجل. أنا بحسب الأيام، وإنت بتحسب التاسكات.",
+      "الامتحان قرب. أنا مش هقولك اذاكر، أنا هقولك الأرقام وبس."
+    ],
+    magdy:[
+      "الامتحان دخل في التقرير كبند أساسي. الأرقام اللي فاضلة بقت ليها تاريخ.",
+      "حسبت الفرق بين توقعك وتاريخ الامتحان. الرقم ده هو اللي المفروض تشتغل عليه."
+    ],
+    boogy:["الامتحان؟ أنا قلت لنفسي هبدأ من بكرة. بكرة دي بقالها شهر."],
+    meshmesh:["مياو. (ترجمة: الامتحان ده اللي بيخلّي الناس تقوم من على السرير.)"]
+  },
+
   greet:{
     saber:[
       "صباح الفل. المفاتيح معايا، والتاسكات معاك. مفيش خروج قبل ما تخلص حاجة.",
@@ -1263,6 +1464,9 @@ function load(){
   raw.settings = (raw.settings && typeof raw.settings === "object") ? raw.settings : {};
   if (typeof raw.settings.theme !== "string") raw.settings.theme = "auto";
   if (typeof raw.settings.sound !== "boolean") raw.settings.sound = true;
+  if (!Array.isArray(raw.settings.exams)) raw.settings.exams = ["2026-12-12","2027-01-11"];
+  raw.settings.exams = raw.settings.exams.filter(function(x){ return typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x); });
+  if (typeof raw.settings.quickGroup !== "string") raw.settings.quickGroup = "";
   if (!raw.hist || typeof raw.hist !== "object" || Array.isArray(raw.hist)) raw.hist = {};
   if (!raw.badges || typeof raw.badges !== "object" || Array.isArray(raw.badges)) raw.badges = {};
   raw.cast = (raw.cast && typeof raw.cast === "object") ? raw.cast : {};
@@ -1392,6 +1596,11 @@ function renderToday(){
 /* ---------- تقرير المدير ---------- */
 function mgrLine(){
   var t = totals(), td = todayCount(), wk = weekCount(), st = streak();
+  var f = forecast();
+  if (f.rem > 0 && f.daysLeft !== null && f.next){
+    if (f.daysLeft > f.next.d) return "على سرعتك الحالية هتخلص بعد الامتحان بـ"+ar(f.daysLeft-f.next.d)+" يوم. أنا مش بهددك، أنا بقرأ الجدول.";
+    if (f.next.d - f.daysLeft <= 2) return "هتخلص قبل الامتحان بيومين بالكتير. الأرقام قريبة، ومش بحب الأرقام القريبة.";
+  }
   if (t.all && t.done === t.all) return "صفر تاسكات متبقية. أنا هكتب في التقرير إن ده حصل، ومش هطلب إذنك.";
   if (t.late > 2) return "عندك "+ar(t.late)+" تاسك متأخر. أنا مش زعلان، أنا بس بحسب المتوسط، والمتوسط تعبان.";
   if (td >= 5) return ar(td)+" تاسك النهاردة. الأرقام دي أعلى من معدلك، وأنا مش متعوّد أكتب كلام حلو.";
@@ -1417,7 +1626,7 @@ function taskHTML(g, t, gi, idx){
   var chips = [];
   if (t.pri) chips.push('<span class="mini p'+t.pri+'">'+I.flag+' '+PRI[t.pri]+'</span>');
   if (t.due) chips.push('<span class="mini due">'+I.cal+' '+fmtDue(t.due)+'</span>');
-  if (late) chips.push('<span class="mini late">'+I.warn+' متأخر</span>');
+  if (late){ var dl = Math.abs(daysTo(t.due) || 0); chips.push('<span class="mini late">'+I.warn+' متأخر'+(dl > 1 ? " "+ar(dl)+" يوم" : "")+'</span>'); }
   if (t.rem) chips.push('<span class="mini rem">⏰</span>');
   if (t.notes && t.notes.trim()) chips.push('<span class="mini note">📝</span>');
   if (subAll) chips.push('<span class="mini subs">✓ '+ar(subDone)+'/'+ar(subAll)+'</span>');
@@ -1478,12 +1687,25 @@ function renderGroups(){
 }
 
 /* ---------- الشخصيات ---------- */
+function castState(id){
+  var t = totals(), f = forecast();
+  var mood = castMoodMap() || {};
+  var state = "";
+  if (t.all && t.done === t.all) state = "مبسوطين · خلصت كله";
+  else if (id === "saber") state = t.late ? "متضايق من "+ar(t.late)+" متأخر" : "مستني منك تاسك";
+  else if (id === "hoda") state = t.late ? "بتحسب التأخير في السجل" : "راضية عن الجدول";
+  else if (id === "boogy") state = "قاعد يخطط بدالك";
+  else if (id === "magdy") state = f.eta ? "بيقرأ التوقع: "+ar(f.daysLeft)+" يوم" : "مستني أرقام";
+  else if (id === "meshmesh") state = "نايمة على التاسكات";
+  return {mood: mood[id] || "idle", state: state};
+}
 function renderCastGrid(){
   document.getElementById("castGrid").innerHTML = C.order.map(function(id){
-    var c = C.list[id];
+    var c = C.list[id], cs = castState(id);
     return '<div class="castCard" style="--c:'+c.color+';--tint:'+c.tint+'">'
-      + '<div class="big">'+C.svg(id,"idle")+'</div>'
+      + '<div class="big">'+C.svg(id, cs.mood)+'</div>'
       + '<h3>'+esc(c.name)+'</h3><div class="role">'+esc(c.role)+'</div>'
+      + '<div class="cstate">'+esc(cs.state)+'</div>'
       + '<button class="qbtn" data-char="'+id+'">خليه يتكلم</button>'
       + '</div>';
   }).join("");
@@ -1557,8 +1779,209 @@ function renderStats(){
   }).join("") || '<div class="emptyNote">مفيش مجموعات.</div>';
 }
 
+/* ============ v2: محرك التوقع — «هخلص امتى» ============ */
+function isoAdd(iso, n){
+  var p = iso.split("-"), d = new Date(+p[0], (+p[1])-1, +p[2]);
+  d.setDate(d.getDate() + n);
+  return isoOf(d);
+}
+function daysTo(iso){
+  if (!iso) return null;
+  var p = iso.split("-"), d = new Date(+p[0], (+p[1])-1, +p[2]);
+  if (isNaN(d.getTime())) return null;
+  var t = new Date(); t.setHours(12,0,0,0);
+  return Math.round((d - t)/864e5);
+}
+function examDates(){
+  var e = (S.settings.exams || []).filter(function(x){ return typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x); });
+  e.sort();
+  return e;
+}
+function pace(n){
+  n = n || 14;
+  var sum = 0, bars = [], act = 0;
+  for (var i=n-1;i>=0;i--){
+    var iso = dayAgo(i), h = S.hist[iso], c = h ? (h.c||0) : 0;
+    sum += c; if (c > 0) act++;
+    bars.push({iso:iso, c:c});
+  }
+  return {sum:sum, act:act, perDay:sum/n, bars:bars, n:n};
+}
+function fmtDateLong(iso){
+  try { return new Date(iso+"T12:00:00").toLocaleDateString("ar-EG", {weekday:"long", day:"numeric", month:"long"}); }
+  catch(e){ return iso; }
+}
+function forecast(){
+  var t = totals(), rem = t.all - t.done;
+  var p = pace(14);
+  var perDay = p.perDay, src = "hist", conf = "ok";
+  if (p.sum < 3){
+    var stamps = [];
+    S.groups.forEach(function(g){ g.tasks.forEach(function(x){ if (x.done && x.doneAt) stamps.push(Date.parse(x.doneAt)); }); });
+    stamps = stamps.filter(function(v){ return !isNaN(v); });
+    if (stamps.length >= 3){
+      var span = Math.max(1, (Date.now() - Math.min.apply(null, stamps)) / 864e5);
+      perDay = Math.min(6, stamps.length / span); src = "doneAt"; conf = "low";
+    } else { perDay = 0; src = "none"; conf = "none"; }
+  }
+  var daysLeft = (rem === 0) ? 0 : (perDay > 0 ? Math.ceil(rem / perDay) : null);
+  var eta = daysLeft === null ? null : isoAdd(todayISO(), daysLeft);
+  var ex = examDates().map(function(iso){ return {iso:iso, d:daysTo(iso)}; });
+  var next = null, overdue = 0;
+  ex.forEach(function(e){ if (e.d >= 0 && (next === null || e.d < next.d)) next = e; else if (e.d < 0) overdue++; });
+  var risk = null;
+  if (rem === 0) risk = "clear";
+  else if (!eta) risk = "unknown";
+  else if (next && daysLeft > next.d) risk = "late";
+  else if (next) risk = "ok";
+  return {
+    rem:rem, all:t.all, done:t.done, late:t.late, perDay:perDay, sum:p.sum, act:p.act,
+    daysLeft:daysLeft, eta:eta, exams:ex, next:next, overdue:overdue, risk:risk, conf:conf, src:src, bars:p.bars
+  };
+}
+function examChipHTML(e){
+  var d = e.d, cls = "examChip", when = "";
+  if (d < 0){ cls += " past"; when = "عدّى"; }
+  else if (d === 0){ cls += " hot"; when = "النهاردة"; }
+  else if (d === 1){ cls += " hot"; when = "بكرة"; }
+  else if (d <= 7){ cls += " soon"; when = "فاضل " + ar(d) + " يوم"; }
+  else when = "فاضل " + ar(d) + " يوم";
+  return '<span class="'+cls+'">📌 <b>'+esc(fmtDateLong(e.iso))+'</b><span>'+esc(when)+'</span></span>';
+}
+function renderForecast(){
+  var f = forecast();
+  var strip = document.getElementById("fcStrip");
+  if (strip){
+    var pct = f.all ? Math.round(f.done*100/f.all) : 0;
+    var circ = 2*Math.PI*30, off = circ*(1 - (f.all ? f.done/f.all : 0));
+    var when = "", sub = "";
+    if (f.rem === 0){
+      when = "خلصت كله 🎉";
+      sub = "مفيش تاسك فاضل. التوقع بقى حقيقة.";
+    } else if (f.daysLeft === null){
+      when = "لسه مش واضح";
+      sub = "علّم على تاسك أو اتنين وأنا أحسب سرعتك وأقولك التاريخ.";
+    } else if (f.daysLeft === 0){
+      when = "النهاردة";
+      sub = "على سرعتك الحالية، "+ar(f.rem)+" تاسك فاضل بيتخلصوا النهاردة.";
+    } else {
+      when = fmtDateLong(f.eta) + " <small>(" + (f.daysLeft===1 ? "بكرة" : "بعد "+ar(f.daysLeft)+" يوم") + ")</small>";
+      sub = "على سرعتك الحالية ("+ar(Math.round(f.perDay*10)/10)+" تاسك في اليوم) الـ"+ar(f.rem)+" تاسك الفاضلين يخلصوا في التاريخ ده.";
+    }
+    var gaugeNum = f.next ? ar(Math.max(0, f.next.d)) : "—";
+    var gaugeLbl = f.next ? "يوم للامتحان" : "ضيف امتحان";
+    var html = ''
+      + '<div class="fcTop">'
+      +   '<div style="flex:1;min-width:0">'
+      +     '<div class="fcLbl">🔮 توقع الخلاص</div>'
+      +     '<div class="fcWhen">'+when+'</div>'
+      +     '<div class="fcSub">'+sub+'</div>'
+      +   '</div>'
+      +   '<div class="fcRight">'
+      +     '<div class="fcGauge"><svg viewBox="0 0 74 74"><defs><linearGradient id="fcGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#FF5D73"/></linearGradient></defs>'
+      +       '<circle class="bg" cx="37" cy="37" r="30"/>'
+      +       '<circle class="fg" cx="37" cy="37" r="30" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg>'
+      +       '<div class="lbl"><b>'+ar(pct)+'٪</b><span>خلصت</span></div></div>'
+      +     '<div style="font-size:10.5px;color:var(--mut);text-align:center">'+esc(gaugeNum)+' '+esc(gaugeLbl)+'</div>'
+      +   '</div>'
+      + '</div>';
+    if (f.exams.length){
+      html += '<div class="fcExams">' + f.exams.map(examChipHTML).join("") + '</div>';
+    }
+    if (f.risk === "late"){
+      html += '<div class="fcWarn">⚠️ <span>على السرعة دي هتخلص بعد الامتحان بـ'+ar(f.daysLeft - f.next.d)+' يوم. لو عايز تلحق، لازم '+ar(Math.ceil(f.rem/Math.max(1,f.next.d)))+' تاسك في اليوم.</span></div>';
+    } else if (f.risk === "ok" && f.rem > 0){
+      html += '<div class="fcOk">✅ <span>هتخلص قبل الامتحان بـ'+ar(f.next.d - f.daysLeft)+' يوم. كمّل كده.</span></div>';
+    } else if (f.risk === "unknown" && f.rem > 0){
+      html += '<div class="fcWarn">🧮 <span>لسه مش عارف سرعتك. علّم على تاسك وأنا أحسب من بكرة.</span></div>';
+    }
+    strip.innerHTML = html;
+  }
+
+  var card = document.getElementById("fcCard");
+  if (card){
+    var perGroup = S.groups.map(function(g, gi){
+      var st = stats(g);
+      if (!st.left) return null;
+      return {name:g.name || ("مجموعة "+ar(gi+1)), left:st.left, gi:gi, days: f.perDay > 0 ? Math.ceil(st.left / f.perDay) : null};
+    }).filter(Boolean).sort(function(a,b){ return (a.days===null?1e9:a.days) - (b.days===null?1e9:b.days); }).slice(0,4);
+
+    var maxBar = 1;
+    f.bars.forEach(function(b){ if (b.c > maxBar) maxBar = b.c; });
+    var paceHTML = '<div class="pace">' + f.bars.map(function(b, i){
+      var h = Math.max(4, Math.round(b.c*100/maxBar));
+      return '<i class="'+(b.c ? (i === f.bars.length-1 ? "t" : "") : "z")+'" style="height:'+h+'%;animation-delay:'+(i*22)+'ms" title="'+esc(b.iso)+': '+ar(b.c)+'"></i>';
+    }).join("") + '</div><div class="paceLbl"><span>قبل ١٤ يوم</span><span>النهاردة</span></div>';
+
+    var rows = ''
+      + '<div class="row"><span class="k">تاسكات فاضلة</span><span class="v">'+ar(f.rem)+'</span></div>'
+      + '<div class="row"><span class="k">سرعتك (متوسط ١٤ يوم)</span><span class="v">'+ar(Math.round(f.perDay*10)/10)+' تاسك/يوم</span></div>'
+      + '<div class="row"><span class="k">هتخلص كله</span><span class="v">'+(f.eta ? esc(fmtDateLong(f.eta)) : "محتاج بيانات")+'</span></div>'
+      + (f.next ? '<div class="row"><span class="k">أقرب امتحان</span><span class="v">'+esc(fmtDateLong(f.next.iso))+' · '+(f.next.d===0?"النهاردة":"فاضل "+ar(f.next.d)+" يوم")+'</span></div>' : '')
+      + (f.daysLeft !== null && f.next ? '<div class="row"><span class="k">محتاج في اليوم عشان تلحق</span><span class="v">'+ar(Math.ceil(f.rem/Math.max(1,f.next.d)))+' تاسك</span></div>' : '');
+
+    var perG = perGroup.length ? '<div style="margin-top:6px;font-size:12px;color:var(--mut)">أقرب مجموعات للخلاص</div>'
+      + perGroup.map(function(p){
+          return '<div class="row"><span class="k"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+COLORS[p.gi%COLORS.length]+';margin-inline-end:6px"></span>'+esc(p.name)+' <span class="v mut">('+ar(p.left)+' فاضل)</span></span><span class="v">'+(p.days===null?"—":(p.days===0?"النهاردة":"بعد "+ar(p.days)+" يوم"))+'</span></div>';
+        }).join("") : '';
+
+    var examsHTML = examDates().map(function(iso){
+      var d = daysTo(iso);
+      return '<span class="examTag">📌 '+esc(fmtDateLong(iso))+' <small style="color:var(--mut)">'+(d<0?"عدّى":(d===0?"النهاردة":"فاضل "+ar(d)+" يوم"))+'</small><button data-exam-del="'+iso+'" aria-label="شيل التاريخ">✕</button></span>';
+    }).join("") || '<span style="font-size:12px;color:var(--mut)">مفيش تواريخ امتحانات. ضيف واحد تحت.</span>';
+
+    card.innerHTML = '<h3>🔮 هخلص امتى</h3>' + rows + paceHTML + perG
+      + '<div style="margin-top:12px;font-size:12px;color:var(--mut)">تواريخ الامتحانات</div>'
+      + '<div class="examTags">'+examsHTML+'</div>'
+      + '<div class="examEdit"><input type="date" id="examInput" aria-label="تاريخ امتحان"><button data-exam-add>ضيف</button></div>'
+      + '<p style="font-size:11px;color:var(--mut);margin:9px 0 0;line-height:1.6">التوقع بيتحسب من عدد التاسكات الفاضلة وسرعتك الحقيقية (من التواريخ المسجلة). مش وعد، ده تقدير بيتحدّث كل ما تعلّم على تاسك.</p>';
+  }
+}
+
+function addExam(iso){
+  if (!iso) return false;
+  if (!Array.isArray(S.settings.exams)) S.settings.exams = [];
+  if (S.settings.exams.indexOf(iso) >= 0) return false;
+  S.settings.exams.push(iso);
+  S.settings.exams.sort();
+  save();
+  return true;
+}
+function delExam(iso){
+  if (!Array.isArray(S.settings.exams)) return;
+  S.settings.exams = S.settings.exams.filter(function(x){ return x !== iso; });
+  save();
+}
+
+
+function renderQuickAdd(){
+  var sel = document.getElementById("qaGroup");
+  if (!sel) return;
+  sel.innerHTML = S.groups.map(function(g, gi){
+    return '<option value="'+g.id+'">'+esc((g.icon||"")+" "+(g.name||("مجموعة "+ar(gi+1))))+'</option>';
+  }).join("");
+  var keep = S.settings.quickGroup;
+  if (keep && findGroup(keep)) sel.value = keep;
+}
+function castMoodMap(){
+  var t = totals();
+  if (t.all && t.done === t.all) return {saber:"laugh",hoda:"laugh",boogy:"laugh",magdy:"happy",meshmesh:"laugh"};
+  if (t.late > 2) return {saber:"angry",hoda:"judge",boogy:"sleepy",magdy:"judge",meshmesh:"sleepy"};
+  if (t.late > 0) return {saber:"judge",hoda:"judge",boogy:"sleepy",magdy:"judge",meshmesh:"idle"};
+  return null;
+}
+function paintCastMoods(){
+  var m = castMoodMap();
+  if (!m) return;
+  C.order.forEach(function(id){
+    var av = document.querySelector('.chip[data-char="'+id+'"] .cav');
+    if (av) av.innerHTML = C.svg(id, m[id] || "idle");
+  });
+}
+
 function renderAll(){
   renderHero(); renderToday(); renderGroups(); renderReport(); renderStats(); renderInbox();
+  renderForecast(); renderQuickAdd(); paintCastMoods(); renderCastGrid();
 }
 
 window.APP = {
@@ -1568,7 +1991,9 @@ window.APP = {
   bumpHist:bumpHist, COLORS:COLORS, TINTS:TINTS, ICONS:ICONS, PRI:PRI, I:I,
   renderAll:renderAll, renderHero:renderHero, renderToday:renderToday, renderGroups:renderGroups,
   renderReport:renderReport, renderStats:renderStats, renderInbox:renderInbox,
-  renderCastRow:renderCastRow, renderCastGrid:renderCastGrid, mgrLine:mgrLine, seed:seed, load:load, normGroups:normGroups
+  renderCastRow:renderCastRow, renderCastGrid:renderCastGrid, mgrLine:mgrLine, seed:seed, load:load, normGroups:normGroups,
+  forecast:forecast, renderForecast:renderForecast, examDates:examDates, addExam:addExam, delExam:delExam,
+  fmtDateLong:fmtDateLong, isoAdd:isoAdd, daysTo:daysTo, pace:pace, renderQuickAdd:renderQuickAdd
 };
 })();
 
@@ -1754,7 +2179,10 @@ var WHO = {
   bigDay:["magdy","saber","boogy"],
   groupDone:["saber","hoda","magdy","meshmesh"],
   allDone:["saber","hoda","magdy","boogy","meshmesh"],
-  back:["saber","hoda","boogy","magdy","meshmesh"]
+  back:["saber","hoda","boogy","magdy","meshmesh"],
+  nearDue:["hoda","saber","magdy","meshmesh"],
+  forecast:["magdy","saber","hoda","boogy","meshmesh"],
+  exam:["hoda","saber","magdy","meshmesh"]
 };
 function react(kind, vars){
   var who = WHO[kind] || ["saber"];
@@ -1847,6 +2275,7 @@ function toggleTask(tid){
   var g = w.g, t = w.t;
   var beforeAll = A.totals(), beforeG = A.stats(g);
   t.done = !t.done;
+  t.doneAt = t.done ? new Date().toISOString() : "";
   A.bumpHist(t.done ? 1 : -1);
   A.save();
   A.renderAll();
@@ -2259,6 +2688,36 @@ window.addEventListener("scroll", function(){
   document.getElementById("topbar").classList.toggle("slim", window.scrollY > 24);
 }, {passive:true});
 
+/* ---------- إضافة سريعة ---------- */
+function quickAdd(){
+  var inp = $("qaInput"); if (!inp) return;
+  var v = inp.value.trim(); if (!v) return;
+  var g = A.findGroup($("qaGroup").value) || S.groups[0];
+  if (!g){ g = {id:A.uid(), name:"", icon:A.ICONS[0], tasks:[], collapsed:false}; S.groups.push(g); }
+  g.tasks.unshift({id:A.uid(), text:v.slice(0,200), done:false, pri:0, due:"", notes:"", subs:[], rem:"", remFired:"", mins:0});
+  S.settings.quickGroup = g.id;
+  inp.value = ""; A.save(); A.renderAll();
+  F.react("addTask"); F.toast("ضفت «"+v.slice(0,26)+"» في "+(g.name||"المجموعة"));
+}
+$("qaAdd").addEventListener("click", quickAdd);
+$("qaInput").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); quickAdd(); } });
+$("qaGroup").addEventListener("change", function(){ S.settings.quickGroup = this.value; A.save(); });
+
+/* ---------- تواريخ الامتحانات ---------- */
+document.addEventListener("click", function(e){
+  var add = e.target.closest("[data-exam-add]");
+  if (add){
+    var inp = $("examInput");
+    var v = inp ? inp.value : "";
+    if (!v){ F.toast("اختار تاريخ الأول."); return; }
+    if (A.addExam(v)){ A.renderAll(); F.react("exam"); F.toast("اتضاف: "+A.fmtDateLong(v)); }
+    else F.toast("التاريخ ده متضاف أصلاً.");
+    return;
+  }
+  var del = e.target.closest("[data-exam-del]");
+  if (del){ A.delExam(del.dataset.examDel); A.renderAll(); F.toast("شلت التاريخ."); }
+});
+
 /* ---------- تشغيل ---------- */
 applyTheme();
 A.renderCastRow();
@@ -2288,7 +2747,9 @@ A.renderAll();
   }, 700);
   setTimeout(function(){
     var hour2 = new Date().getHours();
+    var nd = 0; S.groups.forEach(function(g){ g.tasks.forEach(function(x){ if (!x.done && x.due){ var dd = A.daysTo(x.due); if (dd === 0 || dd === 1) nd++; } }); });
     if (hour2 >= 23 || hour2 < 4) F.react("night");
+    else if (nd > 0) F.react("nearDue", {n:nd});
     else if (A.totals().late > 0) F.react("late", {n:A.totals().late});
   }, 5200);
   if (hour >= 23 || hour < 4) F.unlock("night");
@@ -2299,4 +2760,4 @@ checkReminders();
 
 </script>
 </body>
-</html>
+  </html>
