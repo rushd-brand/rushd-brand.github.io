@@ -4648,9 +4648,9 @@ function wird(){
   return `<div class="d72-hero"><img src="a/quran.webp" alt="">
     <div class="d72-hin">
       <small>ورد القرآن</small>
-      <h3>${A72(n)} من ${A72(g)} صفحات</h3>
+      <h3>${n>0?A72(n)+" من "+A72(g)+" صفحات":"لسه ما بدأتش ورد النهارده"}</h3>
       <div class="d72-pb"><i style="width:${p}%"></i></div>
-      <div class="d72-hf"><span>${p>=100?"تم ورد النهارده ✓":"كمّل وردك، صفحة بصفحة"}</span><a href="#quran">افتح المصحف</a></div>
+      <div class="d72-hf"><span>${p>=100?"تم ورد النهارده ✓":(n>0?"كمّل وردك، صفحة بصفحة":"هدفك "+A72(g)+" صفحات في اليوم")}</span><a href="#quran">افتح المصحف</a></div>
     </div></div>`;
 }
 function hij(){try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long"}).format(new Date())}catch(e){return""}}
