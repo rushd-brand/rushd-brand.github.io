@@ -2235,4 +2235,53 @@ setTimeout(injectNf,1200);
 })();
 
 </script>
+<script id="ph30">
+(()=>{
+if(window.__d30)return;window.__d30=1;
+const st=document.createElement("style");st.id="d30";st.textContent=`
+.occ{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;margin:0 0 12px;background:linear-gradient(150deg,rgba(47,107,79,.12),rgba(47,107,79,.05));border:1px solid rgba(47,107,79,.22);color:var(--ink)}
+.occ .oc{width:36px;height:36px;border-radius:12px;background:linear-gradient(150deg,#3C7A57,#2F5F45);display:grid;place-items:center;flex:0 0 auto}
+.occ .oc svg{width:19px;height:19px;fill:none;stroke:#EAF3EA;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.occ b{display:block;font-size:13.5px;font-weight:700}
+.occ small{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+html.dk .occ{background:linear-gradient(150deg,rgba(60,122,87,.22),rgba(60,122,87,.08));border-color:rgba(127,184,148,.28)}
+`;
+document.head.appendChild(st);
+function hijParts(d){try{const f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric"});const p=f.formatToParts(d);const o={};p.forEach(x=>{if(x.type!=="literal")o[x.type]=parseInt(x.value.replace(/[^0-9]/g,""),10)});return o}catch(e){return null}}
+function daysToRamadan(){
+  try{
+    const today=new Date();today.setHours(0,0,0,0);
+    for(let i=0;i<420;i++){
+      const d=new Date(today.getTime()+i*864e5);const p=hijParts(d);
+      if(p&&p.month===9&&p.day===1)return i;
+    }
+  }catch(e){}
+  return -1;
+}
+function occBanner(){
+  try{
+    const now=new Date();
+    const d=daysToRamadan();
+    if(now.getDay()===5)return '<div class="occ"><span class="oc"><svg viewBox="0 0 24 24"><use href="#i-mosque"/></svg></span><span><b>النهارده الجمعة</b><small>أكتر من الصلاة على النبي ﷺ، واقرا سورة الكهف.</small></span></div>';
+    if(d===0)return '<div class="occ"><span class="oc"><svg viewBox="0 0 24 24"><use href="#i-moon"/></svg></span><span><b>رمضان كريم 🌙</b><small>ربنا يتقبل منك الصيام والقيام.</small></span></div>';
+    if(d>0&&d<=90)return '<div class="occ"><span class="oc"><svg viewBox="0 0 24 24"><use href="#i-moon"/></svg></span><span><b>باقي '+d+' يوم على رمضان</b><small>ابدأ تجهّز وردك من دلوقتي.</small></span></div>';
+  }catch(e){}
+  return '';
+}
+try{
+  const oh=R.home;
+  R.home=()=>{
+    let h=oh();
+    try{
+      if(h.indexOf('class="occ"')<0){
+        const b=occBanner();
+        if(b)h=h.replace(/<div class="qgrid">[\s\S]*?<\/div>/,function(m){return m+b});
+      }
+    }catch(e){}
+    return h;
+  };
+}catch(e){}
+})();
+
+</script>
 </body></html>
