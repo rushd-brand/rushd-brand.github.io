@@ -3163,6 +3163,8 @@ setInterval(ins,2500);
 (()=>{
 if(window.__d48)return;window.__d48=1;
 const FIX={d:"دعاء الكرب",p:"بعد الصلاة",w:"استيقاظ",k:"أدعية",dn:"قضاء الدين",is:"الاستخارة"};
+const ST=document.createElement("style");ST.id="d48css";ST.textContent="@media(min-width:700px){#v-athkar .az2-tabs{flex-wrap:wrap;justify-content:center;overflow:visible}}";
+document.head.appendChild(ST);
 const apply=()=>{
   try{
     const C=window.__CATS||[];
@@ -3172,8 +3174,12 @@ const apply=()=>{
     });
     const on=document.querySelector('.az2-tabs button.on[data-c]');
     if(on&&FIX[on.dataset.c]){
-      const meta=document.querySelector('#v-athkar .az2-meta b');
-      if(meta&&meta.textContent.trim()!==FIX[on.dataset.c])meta.textContent=FIX[on.dataset.c];
+      const meta=document.querySelector('#v-athkar .az2-meta');
+      if(meta){
+        const t=FIX[on.dataset.c];
+        [...meta.querySelectorAll('b,strong,span,h4')].forEach(e=>{if(e.children.length===0&&e.textContent.trim()!==t&&e.textContent.trim().length<16)e.textContent=t});
+        if(!meta.querySelector('b,strong,span,h4')&&meta.textContent.trim()!==t&&meta.textContent.trim().length<16)meta.textContent=t;
+      }
     }
   }catch(e){}
 };
