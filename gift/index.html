@@ -3124,20 +3124,9 @@ setTimeout(()=>{try{ins()}catch(e){}},900);
 (()=>{
 if(window.__d47)return;window.__d47=1;
 const Q=s=>document.querySelector(s);
-const PS=[
- {t:"أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ. اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.",c:1,s:"صحيح مسلم، ١/٤١٤، برقم ٥٩١"},
- {t:"سُبْحَانَ اللَّهِ",c:33,s:"صحيح مسلم، برقم ٥٩٧"},
- {t:"الْحَمْدُ لِلَّهِ",c:33,s:"صحيح مسلم، برقم ٥٩٧"},
- {t:"اللَّهُ أَكْبَرُ",c:34,s:"صحيح مسلم، برقم ٥٩٧"},
- {t:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",c:1,s:"صحيح مسلم، برقم ٥٩٧"},
- {t:"اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",c:1,s:"أبو داود، برقم ١٥٢٢، وصححه الألباني"},
- {t:"﴿اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾",c:1,s:"صحيح الترغيب والترهيب، برقم ٩٦٣ · آية الكرسي"}
-];
 try{
-  window.__ATH=window.__ATH||{};
-  if(!window.__ATH.ps)window.__ATH.ps=PS;
-  const C=window.__CATS;
-  if(C&&!C.some(c=>c[0]==="ps"))C.push(["ps","بعد الصلاة"]);
+  window.__CATS=(window.__CATS||[]).filter(c=>c[0]!=="ps");
+  if(window.__ATH&&window.__ATH.ps)delete window.__ATH.ps;
 }catch(e){}
 const ST=document.createElement("style");ST.id="d47css";ST.textContent=`
 .ay-card .go{position:static;display:block;text-align:center;margin-top:8px}
@@ -3153,7 +3142,7 @@ const ins=()=>{
   const s=Q("#v-salah");if(!s||s.querySelector(".sl-after"))return;
   const a=document.createElement("a");a.className="sl-after";a.href="#athkar";
   a.innerHTML='<span class="ic">📿</span><span style="flex:1"><b>أذكار بعد الصلاة</b><small>التسبيح والاستغفار وآية الكرسي بعد كل صلاة</small></span><span style="opacity:.5">‹</span>';
-  a.addEventListener("click",()=>{setTimeout(()=>{try{A.aztab("ps")}catch(e){}},80)});
+  a.addEventListener("click",()=>{setTimeout(()=>{try{A.aztab("d")}catch(e){}},80)});
   const lst=s.querySelector(".sl-list");
   if(lst&&lst.parentNode)lst.parentNode.insertBefore(a,lst.nextSibling);else s.appendChild(a);
 };
