@@ -4368,6 +4368,7 @@ function st(){
   const now=Date.now();
   let nx=null,pv=null;
   for(const [k,lb] of P5){ if(t[k]>now){ nx={k,lb,t:t[k]}; break; } pv={k,lb,t:t[k]}; }
+  if(!pv){ const ty=window.__p.pT(new Date(now-864e5)); pv={k:"isha",lb:"العشاء",t:ty.isha}; }
   if(!nx){ const tm=window.__p.pT(new Date(now+864e5)); nx={k:"fajr",lb:"الفجر",t:tm.fajr}; pv={k:"isha",lb:"العشاء",t:t.isha}; }
   const span=Math.max(1,nx.t-pv.t), el=Math.min(span,Math.max(0,now-pv.t));
   return {nx,pv,frac:el/span};
