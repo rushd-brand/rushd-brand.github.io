@@ -3888,7 +3888,7 @@ R.kh=function(){
   var finT=fin.toLocaleDateString("ar-EG",{day:"numeric",month:"long"});
   var next=1;while(done.indexOf(next)>-1&&next<=30)next++;
   if(next>30)next=30;
-  var hd="";try{hd=hij()}catch(e){}
+  var hd="";try{hd=hij()}catch(e){};if(!hd)hd=ar(604)+" صفحة · "+ar(30)+" جزء";
   return '<div class="w"><div class="hd"><h2>ختمة القرآن</h2><p>مصحفك في جيبك: علّم على كل جزء تخلصه، والتطبيق يرتّبلك الخطة.</p></div>'
   +'<div class="kz-hero">'
     +'<div class="kz-top"><span class="kz-t">ختمتي</span><span class="kz-chip">'+hd+'</span></div>'
