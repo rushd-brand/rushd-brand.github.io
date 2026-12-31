@@ -3382,7 +3382,7 @@ const ins=()=>{
   const d=document.createElement("div");d.innerHTML=html;
   const el=d.firstChild;el.__d=new Date().toDateString()+isFri();
   if(ay&&ay.parentNode===w)w.insertBefore(el,ay.nextSibling);else w.appendChild(el);
-  el.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest("[data-khf]");if(g){e.preventDefault();try{A.qrd(18)}catch(x){};location.hash="quran"}});
+  el.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest("[data-khf]");if(g){e.preventDefault();try{A.qrd(293)}catch(x){};location.hash="quran"}});
 };
 const oRr=window.rr;window.rr=function(){const r=oRr.apply(this,arguments);setTimeout(ins,60);return r};
 setInterval(ins,1200);
