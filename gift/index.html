@@ -2334,7 +2334,8 @@ document.addEventListener("click",function(e){
     if(e.target.closest("button"))return;
     const b=card.querySelector('[data-a="qplay"]');
     const n=b?parseInt(b.getAttribute("data-v"),10):0;
-    if(n&&window.A&&typeof A.qgo==="function"){e.preventDefault();e.stopPropagation();A.qgo(n)}
+    if(n&&window.A&&typeof A.qrd==="function"){e.preventDefault();e.stopPropagation();A.qrd(n)}
+    else if(n&&window.A&&typeof A.qgo==="function"){e.preventDefault();e.stopPropagation();A.qgo(n)}
   }catch(x){}
 },true);
 })();
