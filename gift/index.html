@@ -2834,7 +2834,7 @@ const sc=k=>{let s=0;try{
   const az=g("az")||{};if(az.day===k){const m=az.m||{},e=az.e||{},ss=az.s||{};s+=Object.keys(m).length+Object.keys(e).length+Object.keys(ss).length}
 }catch(e){}return s};
 const dayIdx=k=>{const d=new Date(k+"T00:00:00");return (d.getDay()+1)%7};
-const weekDays=()=>{const t=K(0),ti=dayIdx(t),out=[];for(let i=0;i<7;i++){const off=ti-i;out.push({k:K(off),l:WDS[dayIdx(K(off))],full:WD[dayIdx(K(off))],today:off===0,on:off===0})}return out};
+const weekDays=()=>{const t=K(0),ti=dayIdx(t),out=[];for(let i=0;i<7;i++){const off=ti-i;out.push({k:K(off),l:WDS[dayIdx(K(off))],full:WD[dayIdx(K(off))],today:off===0,fut:off<0})}return out};
 const monthGrid=()=>{const t=K(0),ti=dayIdx(t),rows=[];for(let w=3;w>=0;w--){const r=[];for(let i=0;i<7;i++){const off=ti-i+w*7;const k=K(off);r.push({k,s:sc(k),fut:off<0})}rows.push(r)}return rows};
 const ST=document.createElement("style");ST.id="pg4css";ST.textContent=`
 #v-progress .pg4{display:flex;flex-direction:column;gap:16px}
@@ -2866,6 +2866,7 @@ const ST=document.createElement("style");ST.id="pg4css";ST.textContent=`
 .pg4-col.today i{background:linear-gradient(180deg,#8C6749,#4A3325);box-shadow:0 6px 16px #7d5a4433}
 .pg4-col span{font-size:10.5px;color:var(--mut,#8a7a68)}
 .pg4-col.today span{color:#7D5A44;font-weight:700}
+.pg4-col.fut{opacity:.4}
 .pg4-heat{display:flex;flex-direction:column;gap:6px}
 .pg4-hrow{display:flex;gap:6px}
 .pg4-cell{flex:1;aspect-ratio:1/1;border-radius:8px;background:var(--soft,#f2e9dd);transition:transform .2s}
@@ -2929,7 +2930,7 @@ R.progress=()=>{
 
     <div class="pg4-card">
       <div class="pg4-h"><h3>الأسبوع ده</h3><small>متوسط ${AR(Math.round(wd.reduce((a,d)=>a+sc(d.k),0)/7))} نشاط/يوم</small></div>
-      <div class="pg4-chart">${wd.map(d=>{const v=sc(d.k),h=Math.max(4,Math.round(v/mx*100));return `<div class="pg4-col ${v?"":"zero"} ${d.today?"today":""}"><b>${v?AR(v):""}</b><i style="height:${h}%"></i><span>${d.l}</span></div>`}).join("")}</div>
+      <div class="pg4-chart">${wd.map(d=>{const v=d.fut?0:sc(d.k),h=Math.max(4,Math.round(v/mx*100));return `<div class="pg4-col ${v?"":"zero"} ${d.today?"today":""} ${d.fut?"fut":""}"><b>${v?AR(v):""}</b><i style="height:${h}%"></i><span>${d.l}</span></div>`}).join("")}</div>
     </div>
 
     <div class="pg4-card">
