@@ -4457,6 +4457,11 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
 .s71-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:2px 4px 12px}
 .s71-lb{display:block;font-size:12px;color:var(--mut)}
 .s71-city{display:block;font-family:Lama,Thm,sans-serif;font-size:23px;font-weight:700;color:var(--ink);line-height:1.3}
+.tm70{white-space:nowrap;direction:rtl}
+.tm70 bdi{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.s71-locr{display:flex;align-items:center;gap:8px;padding:0 4px 12px;font-size:11px;color:var(--mut)}
+.s71-locb{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;font:inherit;font-size:11px;padding:5px 11px}
+.s71-locb svg{width:13px;height:13px;stroke:#8A6242;fill:none;stroke-width:1.8}
 .s71-hj{font-size:11.5px;color:#8A6A4E;background:linear-gradient(150deg,#F3E6D2,#EBDCC4);border:1px solid #E0CDB0;border-radius:999px;padding:6px 12px;white-space:nowrap}
 html.dk .s71-hj{background:#241A14;border-color:#3A2A20;color:#D6BE9C}
 
@@ -4513,14 +4518,14 @@ if(window.__d71)return;window.__d71=1;
 const A71=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
 const NM=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
 const PT=()=>{try{return window.__p.pT(new Date())}catch(e){return null}};
-const hhmm=ts=>{try{return new Date(ts).toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"})}catch(e){return""}};
+const hhmm=ts=>{try{const d=new Date(Math.round(ts/60000)*60000);const h=d.getHours();const m=d.getMinutes();const hh=h%12||12;const mer=h<12?"ص":"م";return '<span class="tm70"><bdi>'+A71(hh)+":"+A71(String(m).padStart(2,"0"))+'</bdi> '+mer+'</span>'}catch(e){return""}};
 const doneMap=()=>{try{const d=JSON.parse(localStorage.rs_data||"{}").pr||{};const k=new Date();const key=k.getFullYear()+"-"+String(k.getMonth()+1).padStart(2,"0")+"-"+String(k.getDate()).padStart(2,"0");return d[key]||{}}catch(e){return{}}};
 const nmOn=()=>{try{return !!JSON.parse(localStorage.rs_data||"{}").pnf&&("Notification"in window)&&Notification.permission==="granted"}catch(e){return false}};
 const mins=()=>{try{const v=JSON.parse(localStorage.rs_data||"{}").pnm;return v?+v:15}catch(e){return 15}};
 function nextP(){const t=PT();if(!t)return null;const now=Date.now();for(const [k,lb] of NM){if(t[k]>now)return{k,lb,t:t[k]}}const tm=window.__p.pT(new Date(now+864e5));return{k:"fajr",lb:"الفجر",t:tm.fajr}}
 function hij(){try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long"}).format(new Date())}catch(e){return""}}
 function day(){try{return new Intl.DateTimeFormat("ar-EG",{weekday:"long"}).format(new Date())}catch(e){return""}}
-function city(){try{const l=g("p_loc",{})||{};return l.n||"موقعك"}catch(e){return"موقعك"}}
+function city(){try{const l=g("p_loc",{})||{};return l.n||"الإسكندرية"}catch(e){return"الإسكندرية"}}
 function hhmmss(ms){const s=Math.max(0,Math.floor(ms/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return [h,m,x].map(v=>A71(String(v).padStart(2,"0"))).join(":")}
 function arcSvg(t,frac){
   const W=300,H=152,cx=150,cy=140,r=116;
@@ -4547,6 +4552,7 @@ function screen(){
   const on=nmOn();
   return `<div class="s71">
   <div class="s71-top"><div><span class="s71-lb">مواقيت الصلاة</span><b class="s71-city">${city()}</b></div><div class="s71-hj">${day()}${hij()?" · "+hij():""}</div></div>
+  <div class="s71-locr"><button data-a="ploc" class="s71-locb"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>موقعي الحالي</button><span>الأوقات محسوبة على ${city()}</span></div>
 
   <div class="s71-arc">
     ${arcSvg(t,frac)}
