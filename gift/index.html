@@ -3243,6 +3243,8 @@ const clean2=()=>{
       [...me.querySelectorAll("small,span,b,div")].forEach(e=>{
         if(e.children.length===0&&/^(مستوى|نقطة|يوم ورا بعض|يوم معانا|عادة|درس|لعبة|تحدي)\s*$/i.test((e.textContent||"").trim()))e.style.display="none";
       });
+      const chips=[...me.querySelectorAll("div,ul")].filter(e=>/يوم معانا/.test(e.textContent||"")&&(e.textContent||"").length<260).sort((a,b)=>a.textContent.length-b.textContent.length);
+      if(chips[0])chips[0].style.display="none";
       [...me.querySelectorAll("div")].forEach(e=>{
         if(e.children.length<=1&&/^\s*[\u0660-\u0669\d]+\s*(مستوى|نقطة|يوم|عادة|درس|لعبة|تحدي)/.test(e.textContent||""))e.style.display="none";
       });
