@@ -2394,4 +2394,53 @@ setInterval(function(){
 })();
 
 </script>
+<script id="ph36">
+(()=>{
+if(window.__d36)return;window.__d36=1;
+const st=document.createElement("style");st.id="d36";st.textContent=`
+.one{position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;padding:16px 16px;border-radius:22px;margin:0 0 14px;text-decoration:none;color:#FFF7EC;background:linear-gradient(140deg,rgba(30,22,16,.94),rgba(74,52,34,.86)),url(a/quran.jpg) center 45%/cover no-repeat;box-shadow:0 12px 28px rgba(46,31,24,.26)}
+.one .oi{width:46px;height:46px;border-radius:15px;background:rgba(255,247,236,.16);display:grid;place-items:center;flex:0 0 auto;border:1px solid rgba(255,247,236,.22)}
+.one .oi svg{width:23px;height:23px;fill:none;stroke:#FFF7EC;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.one .ot{flex:1;min-width:0}
+.one .ot small{display:block;font-size:11.5px;opacity:.75;margin-bottom:2px}
+.one .ot b{display:block;font-size:17px;font-weight:800;line-height:1.3}
+.one .ot em{display:block;font-style:normal;font-size:12px;opacity:.8;margin-top:3px}
+.one .oa{width:34px;height:34px;border-radius:12px;background:#FFF7EC;color:#3A2820;display:grid;place-items:center;flex:0 0 auto;font-size:15px;font-weight:800}
+.v{transition:opacity .2s ease}
+`;
+document.head.appendChild(st);
+function task(){
+  try{
+    const h=new Date().getHours();
+    if(h>=4&&h<12)return ["m","أذكار الصباح","٥ دقايق مع نفسك قبل ما اليوم يبدأ","i-sun"];
+    if(h>=12&&h<18)return ["e","أذكار المساء","اقعد ٥ دقايق هادية وخلّص وردك","i-moon"];
+    return ["s","أذكار النوم","اقفل يومك بذكر قبل ما تنام","i-moon"];
+  }catch(e){return ["m","أذكار الصباح","٥ دقايق","i-sun"]}
+}
+function card(){
+  const [c,nm,sub,ic]=task();
+  return '<a class="one" href="#athkar" data-azc="'+c+'"><span class="oi"><svg viewBox="0 0 24 24"><use href="#'+ic+'"/></svg></span><span class="ot"><small>حاجة واحدة تعملها دلوقتي</small><b>'+nm+'</b><em>'+sub+'</em></span><span class="oa">›</span></a>';
+}
+try{
+  const oh=R.home;
+  R.home=()=>{
+    let h=oh();
+    try{ if(h.indexOf('class="one"')<0) h=h.replace('<div class="qgrid">',card()+'<div class="qgrid">') }catch(e){}
+    return h;
+  };
+}catch(e){}
+document.addEventListener("click",function(e){
+  const a=e.target.closest&&e.target.closest(".one");
+  if(a){
+    e.preventDefault();
+    const c=a.getAttribute("data-azc");
+    try{A.aztab(c)}catch(x){}
+    try{A.show("athkar")}catch(x){try{location.hash="#athkar"}catch(y){}}
+    return;
+  }
+  try{if(navigator.vibrate&&e.target.closest&&e.target.closest("button,a,.card"))navigator.vibrate(8)}catch(x){}
+},true);
+})();
+
+</script>
 </body></html>
