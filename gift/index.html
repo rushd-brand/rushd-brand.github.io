@@ -1460,7 +1460,7 @@ const dkOff=o=>{const d=new Date(Date.now()-o*864e5);return d.getFullYear()+"-"+
 const WD=["ح","ن","ث","ر","خ","ج","س"];
 const active=k=>{try{const a=g("act",{});if(a[k])return true;if(nbD().includes(k))return true;const p=g("p_pd",{});if(p[k])return true;const hb=g("hab",[]);if(hb.some(x=>x.d.includes(k)))return true}catch(e){}return false};
 const best=()=>{const a=g("act",{}),ks=Object.keys(a).sort();let b=0,run=0,prev="";for(const k of ks){if(prev&&Math.round((new Date(k+"T00:00:00")-new Date(prev+"T00:00:00"))/864e5)===1)run++;else run=1;if(run>b)b=run;prev=k}return b};
-const badges=()=>{try{return ACH.map(a=>({i:a[0],n:a[1],on:!!a[2]()}))}catch(e){return[]}};
+const badges=()=>{try{return ACH.map(a=>{let on=false;try{on=!!a[2]()}catch(e){}return{i:a[0],n:a[1],on}})}catch(e){return[]}};
 const wkDays=()=>Array.from({length:7},(_,i)=>{const k=dkOff(6-i);const d=new Date(k+"T00:00:00");return{k,l:WD[d.getDay()],on:active(k)}});
 R.progress=()=>{
   const x=XPv(),{l,p,nm}=lv(),nxt=100-p,bs=badges(),un=bs.filter(b=>b.on).length,st7=streak(),bst=best(),days=wkDays();
@@ -1506,9 +1506,9 @@ R.progress=()=>{
   </div>
   </div>`;
 };
-const TILE=`<div class="w"><a class="card tile" href="#progress" style="margin-top:10px;display:flex;align-items:center;gap:12px"><span style="font-size:26px">🏆</span><span style="flex:1"><b>تقدمي</b><span class="mut" style="display:block;font-size:12px">مستواك ${lv().l+1} · ${XPv()} نقطة · ${badges().filter(b=>b.on).length} شارة</span></span><span class="mut">‹</span></a>`;
+const TILE=`<a class="card" href="#progress" style="display:flex;align-items:center;gap:12px;padding:14px 16px;margin-top:12px;border-radius:20px;text-decoration:none;color:var(--ink)"><span style="width:40px;height:40px;border-radius:13px;background:#7D5A44;color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 auto">🏆</span><span style="flex:1;min-width:0"><b style="display:block;font-size:15px">تقدمي · المستوى ${lv().l+1} ${lv().nm}</b><span class="mut" style="display:block;font-size:12px;margin-top:2px">${XPv()} نقطة · ${badges().filter(b=>b.on).length} شارة · 🔥 ${streak()} يوم</span></span><span class="mut" style="font-size:20px;flex:0 0 auto">‹</span></a>`;
 const mk=()=>{const a=Q("#app");if(!a)return null;let sec=Q("#v-progress");if(!sec){sec=document.createElement("section");sec.className="v";sec.id="v-progress";a.appendChild(sec)}return sec};
-const wrapHome=()=>{if(!R.home||R.home.__pg)return;const oh=R.home;const nw=()=>oh().replace('<div class="w">',TILE);nw.__pg=1;R.home=nw};
+const wrapHome=()=>{if(!R.home||R.home.__pg)return;const oh=R.home;const nw=()=>{const h=oh();if(h.includes('<div class="card ckc">'))return h.replace('<div class="card ckc">',TILE+'<div class="card ckc">');return h.replace('<div class="w">','<div class="w">'+TILE)};nw.__pg=1;R.home=nw};
 const setup=()=>{
   if(!V.includes("progress"))V.push("progress");BT.progress="تقدمي";
   wrapHome();mk();
