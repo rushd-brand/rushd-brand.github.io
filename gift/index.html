@@ -5100,4 +5100,59 @@ setInterval(fix,600);
 })();
 </script>
 
+<style id="ph77css">
+#v-quran .q7i{display:inline-flex;align-items:center;justify-content:center;vertical-align:-3px;margin-inline-end:6px}
+#v-quran .q7i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#v-quran .hd h2{font-size:22px}
+#v-quran .card.hero{border-radius:24px;box-shadow:0 20px 44px -26px rgba(58,42,32,.8);padding:16px}
+#v-quran .card.hero h3{font-size:20px;margin:4px 0 10px}
+#v-quran .card.hero small{font-size:11px;opacity:.85}
+#v-quran .card.hero .fr button{border-radius:13px;padding:11px 16px;font-family:inherit;font-size:13px;font-weight:700}
+#v-quran details{border-radius:18px}
+#v-quran details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px}
+#v-quran #qfs{border-radius:14px;margin-bottom:12px}
+#v-quran .grid .row,#v-quran .grid a{border-radius:16px}
+#v-quran .tabs button,#v-quran [data-a="qtab"]{border-radius:999px;font-family:inherit}
+</style>
+<script id="ph77">
+(()=>{
+if(window.__d77)return;window.__d77=1;
+const S='<svg viewBox="0 0 24 24">',E='</svg>';
+const M={
+ "\u{1F3A7}":S+'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="7" rx="2"/><rect x="17.5" y="13" width="4" height="7" rx="2"/>'+E,
+ "\u{1F4D6}":S+'<path d="M12 6.5C10.5 5 8 4.5 4 4.8v13c4-.3 6.5.2 8 1.7 1.5-1.5 4-2 8-1.7v-13c-4-.3-6.5.2-8 1.7z"/><path d="M12 6.5v13"/>'+E,
+ "\u{2B50}":S+'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>'+E,
+ "\u{1F399}\u{FE0F}":S+'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'+E,
+ "\u{1F399}":S+'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'+E,
+ "\u{25B6}":S+'<path d="M8 5.5l11 6.5-11 6.5z"/>'+E,
+ "\u{2699}\u{FE0F}":S+'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>'+E,
+ "\u{1F4D1}":S+'<path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/>'+E,
+ "\u{1F33F}":S+'<path d="M20 4C12 4 5 8 5 15c0 3 2 5 5 5 7 0 10-7 10-16z"/><path d="M4 20c3-6 7-9 12-11"/>'+E
+};
+const RE=new RegExp('('+Object.keys(M).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','g');
+function walk(root){
+  const it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
+  const jobs=[];let n;
+  while(n=it.nextNode()){if(n.nodeValue&&RE.test(n.nodeValue)){RE.lastIndex=0;jobs.push(n)}RE.lastIndex=0}
+  jobs.forEach(t=>{
+    const parts=t.nodeValue.split(RE).filter(x=>x!=="");
+    if(!parts.length)return;
+    const frag=document.createDocumentFragment();
+    parts.forEach(p=>{
+      if(M[p]){const sp=document.createElement('span');sp.className='q7i';sp.innerHTML=M[p];frag.appendChild(sp)}
+      else frag.appendChild(document.createTextNode(p));
+    });
+    t.parentNode.replaceChild(frag,t);
+  });
+}
+function fix(){
+  const s=document.getElementById('v-quran');if(!s||!s.classList.contains('on'))return;
+  if(s.dataset.q77===String(s.querySelectorAll('.q7i').length)+'_'+(s.textContent||'').length)return;
+  walk(s);
+  s.dataset.q77=String(s.querySelectorAll('.q7i').length)+'_'+(s.textContent||'').length;
+}
+setInterval(fix,500);
+})();
+</script>
+
 </body></html>
