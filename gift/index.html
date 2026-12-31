@@ -4195,4 +4195,60 @@ R.after_quran=function(){try{if(oA)oA.apply(this,arguments)}catch(e){};try{apply
 var oS=window.show;window.show=function(){var r=oS.apply(this,arguments);setTimeout(function(){try{apply()}catch(e){}},120);return r};
 })();
 </script>
+<script id="ph67">
+(function(){
+if(window.__d67)return;window.__d67=1;
+var css=`
+/* ===== global chrome: religion-only bottom bar + header ===== */
+#tb{background:rgba(252,247,238,.97)!important;border-top:1px solid rgba(150,116,84,.22)!important;backdrop-filter:blur(14px);padding:7px max(8px,env(safe-area-inset-left,0px)) calc(7px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px))!important}
+#tb a,#tb button.tbm{color:#8C7A67!important;font-family:inherit!important;font-size:10.5px!important;gap:3px!important;padding:6px 0 5px!important;border-radius:14px!important}
+#tb a svg,#tb button.tbm svg{width:23px!important;height:23px!important;stroke-width:1.7}
+#tb a.on,#tb button.tbm.on{background:linear-gradient(160deg,#F3E6D3,#EADCC6)!important;color:#5C4130!important;font-weight:700}
+#tb a.on svg,#tb button.tbm.on svg{stroke:#8A6242!important;stroke-width:2}
+html.dk #tb{background:rgba(30,23,18,.97)!important;border-top:1px solid rgba(243,230,211,.12)!important}
+html.dk #tb a,html.dk #tb button.tbm{color:#A79684!important}
+html.dk #tb a.on,html.dk #tb button.tbm.on{background:rgba(231,197,140,.14)!important;color:#E7C58C!important}
+html.dk #tb a.on svg,html.dk #tb button.tbm.on svg{stroke:#E7C58C!important}
+#hd #nv a{font-family:inherit!important}
+#mr .sh a{font-family:inherit!important}
+`;
+var st=document.createElement("style");st.id="ph67-css";st.textContent=css;document.head.appendChild(st);
+function ic(id){return '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#'+id+'"/></svg>'}
+function build(){
+  var tb=document.getElementById("tb");if(!tb)return;
+  if(tb.dataset.sx==="1"){mark();return}
+  tb.dataset.sx="1";
+  tb.innerHTML='<a href="#home" data-v="home">'+ic("i-home")+'الرئيسية</a>'
+    +'<a href="#quran" data-v="quran">'+ic("i-book")+'القرآن</a>'
+    +'<a href="#salah" data-v="salah">'+ic("i-mosque")+'المواقيت</a>'
+    +'<a href="#athkar" data-v="athkar">'+ic("i-beads")+'الأذكار</a>'
+    +'<button type="button" class="tbm" id="tmore" aria-haspopup="true" aria-expanded="false">'+ic("i-more")+'الأقسام</button>';
+  var mr=document.getElementById("mr");
+  if(mr){
+    var sh=mr.querySelector(".sh");
+    if(sh)sh.innerHTML='<a href="#kh" data-v="kh">'+ic("i-gem")+'الختمة</a><a href="#qibla" data-v="qibla">'+ic("i-compass")+'القبلة</a><a href="#dn" data-v="dn">'+ic("i-mosque")+'دين</a><a href="#me" data-v="me">'+ic("i-user")+'ملفي</a>';
+  }
+  var nv=document.querySelector("#hd #nv");
+  if(nv)nv.innerHTML='<a href="#home" data-v="home">الرئيسية</a><a href="#quran" data-v="quran">القرآن</a><a href="#salah" data-v="salah">المواقيت</a><a href="#athkar" data-v="athkar">الأذكار</a><a href="#dn" data-v="dn">دين</a><a href="#me" data-v="me">ملفي</a>';
+  mark();
+}
+function mark(){
+  var h=(location.hash||"").replace("#","")||"home";
+  var tb=document.getElementById("tb");if(!tb)return;
+  tb.querySelectorAll("a[data-v]").forEach(function(a){a.classList.toggle("on",a.dataset.v===h)});
+  var mr=document.getElementById("mr");
+  if(mr){mr.querySelectorAll("a[data-v]").forEach(function(a){a.classList.toggle("on",a.dataset.v===h)})}
+}
+try{var oShow=window.show;window.show=function(){var r=oShow.apply(this,arguments);setTimeout(function(){try{build()}catch(e){}},60);return r}}catch(e){}
+try{var oRr=window.rr;window.rr=function(){var r=oRr.apply(this,arguments);setTimeout(function(){try{build()}catch(e){}},40);return r}}catch(e){}
+window.addEventListener("hashchange",function(){setTimeout(function(){try{mark()}catch(e){}},60)});
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest("#tb a[data-v],#mr a[data-v]");
+  if(!a)return;
+  setTimeout(function(){try{mark()}catch(x){}},120);
+},true);
+build();
+setTimeout(build,400);setTimeout(build,1200);
+})();
+</script>
 </body></html>
