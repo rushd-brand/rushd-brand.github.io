@@ -4255,4 +4255,27 @@ build();
 setTimeout(build,400);setTimeout(build,1200);
 })();
 </script>
+
+<script id="ph68">
+/* ph68 — chrome icons: replace emoji glyphs in the header with SVG */
+(function(){
+  var I={
+    sb:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>',
+    hbell:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+    thm:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+  };
+  function paint(){
+    Object.keys(I).forEach(function(id){
+      var e=document.getElementById(id); if(!e) return;
+      if(e.getAttribute('data-svg')==='1') return;
+      e.innerHTML=I[id]; e.setAttribute('data-svg','1');
+      e.style.display='grid'; e.style.placeItems='center'; e.style.lineHeight='0';
+    });
+  }
+  paint();
+  var n=0,t=setInterval(function(){paint(); if(++n>12) clearInterval(t);},250);
+  var obs=new MutationObserver(paint);
+  document.querySelectorAll('#hd').forEach(function(h){obs.observe(h,{childList:true,subtree:true})});
+})();
+</script>
 </body></html>
