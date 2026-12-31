@@ -5272,4 +5272,34 @@ setInterval(ensure,700);
 })();
 </script>
 
+<style id="ph80css">
+#v-quran .q80e{display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;padding:26px 18px;border-radius:22px;background:var(--card);border:1px dashed #DCC9AC}
+#v-quran .q80e .q80i{width:52px;height:52px;border-radius:17px;background:linear-gradient(150deg,#F3E6D2,#EBDCC4);border:1px solid #E0CDB0;display:grid;place-items:center;color:#8A6242}
+#v-quran .q80e .q80i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+#v-quran .q80e b{font-size:14.5px;color:var(--ink)}
+#v-quran .q80e small{font-size:11.5px;color:var(--mut);line-height:1.7;max-width:250px}
+#v-quran .q80e a{margin-top:4px;border-radius:13px;padding:10px 16px;font-size:12.5px;font-weight:700;text-decoration:none;background:linear-gradient(150deg,#8A6242,#5C4130);color:#FBF3E3}
+html.dk #v-quran .q80e{border-color:#3E2D22}
+html.dk #v-quran .q80e .q80i{background:#241A14;border-color:#3A2A20;color:#D6BE9C}
+.mqbar .ayb.on{background:linear-gradient(150deg,#8A6242,#5C4130)!important;color:#FBF3E3!important;border-color:transparent!important}
+</style>
+<script id="ph80">
+(()=>{
+if(window.__d80)return;window.__d80=1;
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>';
+function fix(){
+  const sec=document.getElementById("v-quran");if(!sec||!sec.classList.contains("on"))return;
+  const p=sec.querySelector(".grid > .empty");
+  if(p&&!p.dataset.q80&&/مفيش سور مفضلة/.test(p.textContent||"")){
+    const d=document.createElement("div");d.className="q80e";d.dataset.q80="1";
+    d.innerHTML='<span class="q80i">'+STAR+'</span><b>لسه مفيش سور في المفضلة</b>'
+      +'<small>دوس النجمة جنب أي سورة في الفهرس وهيظهر هنا، ترجع لها في أي وقت.</small>'
+      +'<a href="#quran" data-a="qtab" data-v="listen">اتفرج على السور</a>';
+    p.replaceWith(d);
+  }
+}
+setInterval(fix,450);
+})();
+</script>
+
 </body></html>
