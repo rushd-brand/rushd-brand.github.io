@@ -3338,4 +3338,56 @@ fix();
 })();
 </script>
 
+<script id="ph53">
+(()=>{
+if(window.__d53)return;window.__d53=1;
+const Q=s=>document.querySelector(s);
+const DUAS=[
+ ["اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى","مسلم ٢٧٢١"],
+ ["اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ","أبو داود ١٥٢٢"],
+ ["رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","البقرة ٢٠١"],
+ ["اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ","البخاري ٦٣٦٩"],
+ ["رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي","طه ٢٥-٢٦"],
+ ["اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ","الترمذي ٣٥٦٣"],
+ ["اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا","ابن ماجه ٩٢٥"],
+ ["حَسْبِيَ اللَّهُ وَنِعْمَ الْوَكِيلُ","آل عمران ١٧٣"]
+];
+const isFri=()=>new Date().getDay()===5;
+const idx=()=>Math.floor(Date.now()/864e5)%DUAS.length;
+const ST=document.createElement("style");ST.id="d53css";ST.textContent=`
+.dy-card{position:relative;overflow:hidden;border-radius:22px;padding:16px 18px 14px;margin-top:12px;background:var(--card,#FFFDF9);border:1px solid var(--line,#e8dccb);box-shadow:0 10px 24px #7d5a4412}
+.dy-card .lb{display:flex;align-items:center;gap:8px;font-size:12px;color:#8A7358;margin-bottom:8px}
+.dy-card .lb b{color:#7D5A44;font-size:12.5px}
+.dy-card p{margin:0 0 8px;font-size:16px;line-height:1.8;text-align:center;color:#3E2A1E;font-weight:600}
+.dy-card small{display:block;text-align:center;font-size:11.5px;color:#8A7358}
+.dy-card.kahf{background:linear-gradient(150deg,#FFF8EC,#F1E2C9);border-color:#e0c8a4}
+.dy-card.kahf .go{display:inline-flex;margin-top:10px;padding:9px 16px;border-radius:12px;background:linear-gradient(150deg,#5A3B28,#3E2A1E);color:#F5D9A8;font-size:12.5px;text-decoration:none}
+html.dk .dy-card{background:#241C16;border-color:#3a2d23}
+html.dk .dy-card p{color:#F2E4D2}
+html.dk .dy-card small{color:#B39D84}
+html.dk .dy-card.kahf{background:linear-gradient(150deg,#2A2018,#1F1710)}
+`;
+document.head.appendChild(ST);
+const build=()=>{
+  if(isFri())return `<div class="dy-card kahf"><div class="lb"><b>🌿 يوم الجمعة</b></div><p>مِن سُنَّةِ الجمعة قراءة سورة الكهف</p><small>وردك النهارده: الكهف · ١١٠ آية</small><div style="text-align:center"><a class="go" href="#quran" data-khf="1">اقرأ سورة الكهف</a></div></div>`;
+  const d=DUAS[idx()];
+  return `<div class="dy-card"><div class="lb"><b>🤲 دعاء اليوم</b></div><p>${d[0]}</p><small>${d[1]}</small></div>`;
+};
+const ins=()=>{
+  const w=Q("#v-home > .w");if(!w)return;
+  const ay=w.querySelector(".ay-card");
+  const cur=w.querySelector(".dy-card");
+  const html=build();
+  if(cur){if(cur.__d===new Date().toDateString()+isFri())return;cur.outerHTML=html;return}
+  const d=document.createElement("div");d.innerHTML=html;
+  const el=d.firstChild;el.__d=new Date().toDateString()+isFri();
+  if(ay&&ay.parentNode===w)w.insertBefore(el,ay.nextSibling);else w.appendChild(el);
+  el.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest("[data-khf]");if(g){e.preventDefault();try{A.qrd(18)}catch(x){};location.hash="quran"}});
+};
+const oRr=window.rr;window.rr=function(){const r=oRr.apply(this,arguments);setTimeout(ins,60);return r};
+setInterval(ins,1200);
+setTimeout(ins,800);
+})();
+</script>
+
 </body></html>
