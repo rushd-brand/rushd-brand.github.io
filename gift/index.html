@@ -1716,6 +1716,7 @@ html.dk body,body.dk{background:radial-gradient(1100px 460px at 82% -8%,#251A12 
 .h2side{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .h2chip{display:flex;align-items:center;gap:7px;font-size:12.5px;background:rgba(255,246,234,.12);border:1px solid rgba(255,246,234,.13);border-radius:12px;padding:6px 10px}
 .h2chip b{font-weight:700}
+.h2chip svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:#F5D6A6;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .h2cd{font-size:12px;opacity:.9;padding-right:2px}
 .h2bar{height:7px;border-radius:99px;background:rgba(255,246,234,.16);overflow:hidden}
 .h2bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F7DDB2,#E3A85F);transition:width .9s}
@@ -1726,7 +1727,8 @@ html.dk body,body.dk{background:radial-gradient(1100px 460px at 82% -8%,#251A12 
 .qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 14px}
 .qt{display:flex;flex-direction:column;align-items:center;gap:7px;padding:13px 6px;border-radius:20px;background:var(--card);box-shadow:var(--sh);text-decoration:none;color:var(--ink);border:1px solid var(--line);transition:transform .16s,box-shadow .22s}
 .qt:active{transform:scale(.955)}
-.qt .ic{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:18px;color:#fff}
+.qt .qi{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;color:#fff}
+.qt .qi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .qt b{font-size:12px;font-weight:600;letter-spacing:-.1px}
 /* motion */
 .v.on>*{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
@@ -1800,20 +1802,21 @@ function hero2(){
  <div class="h2id"><small>${gr}</small><b>${(()=>{try{return esc(n)}catch(err){return n}})()}</b></div>
  <div class="h2date">${hij()}</div></div>
  <div class="h2main"><div class="hring"><svg viewBox="0 0 100 100"><circle class="c1" cx="50" cy="50" r="46"/><circle class="c2" cx="50" cy="50" r="46" style="--off:${C*(1-p/100)}"/></svg><div class="ct"><b>${p}%</b><span>${dn}/${hb.length||0} عادة</span></div></div>
- <div class="h2side"><div class="h2chip">🔥 <b>${sk}</b> يوم ورا بعض</div><div class="h2chip">⭐ <b>${xp}</b> نقطة · المستوى ${(l.l||0)+1} ${l.nm||""}</div>${np?`<div class="h2chip">🕌 <b>${np.name}</b> ${np.time}</div><div class="h2cd">باقي ${np.left} على ${np.name}</div>`:""}</div></div>
+ <div class="h2side"><div class="h2chip"><svg viewBox="0 0 24 24"><use href="#i-flame"/></svg><b>${sk}</b> يوم ورا بعض</div><div class="h2chip"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><b>${xp}</b> نقطة · المستوى ${(l.l||0)+1} ${l.nm||""}</div>${np?`<div class="h2chip"><svg viewBox="0 0 24 24"><use href="#i-mosque"/></svg><b>${np.name}</b> ${np.time}</div><div class="h2cd">باقي ${np.left} على ${np.name}</div>`:""}</div></div>
  <div class="h2bar"><i style="width:${p}%"></i></div>
  <div class="h2cta"><a href="#nb">افتح نوتتي</a><a class="o" href="#progress">تقدمي</a></div></div>`}
 function qgrid(){const t=[
- ["📿","أذكار","#2F6B4F","#athkar","",""],
- ["📖","القرآن","#7A5334","#quran","",""],
- ["🕌","مواقيت الصلاة","#A8763E","#pro","pgo","salah"],
- ["🧭","القبلة","#4F6B57","#pro","pgo","salah"],
- ["📗","ختمة","#6D4C41","#kh","",""],
- ["🏅","تقدمي","#8C6239","#progress","",""]];
- return `<div class="qgrid">${t.map(([ic,lb,bg,href,a,v])=>`<a class="qt" href="${href}"${a?` data-a="${a}" data-v="${v}"`:""}><span class="ic" style="background:${bg}">${ic}</span><b>${lb}</b></a>`).join("")}</div>`}
+ ["i-beads","أذكار","#2F6B4F","#athkar","",""],
+ ["i-book","القرآن","#7A5334","#quran","",""],
+ ["i-mosque","مواقيت الصلاة","#A8763E","#pro","pgo","salah"],
+ ["i-compass","القبلة","#4F6B57","#pro","pgo","salah"],
+ ["i-gem","ختمة","#6D4C41","#kh","",""],
+ ["i-medal","تقدمي","#8C6239","#progress","",""]];
+ return `<div class="qgrid">${t.map(([ic,lb,bg,href,a,v])=>`<a class="qt" href="${href}"${a?` data-a="${a}" data-v="${v}"`:""}><span class="qi" style="background:${bg}"><svg viewBox="0 0 24 24"><use href="#${ic}"/></svg></span><b>${lb}</b></a>`).join("")}</div>`}
 R.home=()=>{try{let h=OH();
  if(h.indexOf("hero2")<0){
    h=h.replace(/<div class="card hero">[\s\S]*?<\/div>\s*<div class="grid sm">/,'<div class="grid sm">');
+   h=h.replace(/<div class="hd"><h2>[^<]*<\/h2><p>[^<]*<\/p><\/div>/,'');
    h=h.replace('<div class="w">','<div class="w">'+hero2()+qgrid());
  }
  return h}catch(e){return OH()}};
