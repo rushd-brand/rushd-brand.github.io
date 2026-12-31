@@ -2478,13 +2478,15 @@ function upd(){
     const v=document.getElementById("v-athkar");if(!v)return;
     const pills=[...v.querySelectorAll(".az-pill")];if(!pills.length)return;
     let done=0;
-    pills.forEach(p=>{const x=parse(p);if(x&&x[1]&&x[0]>=x[1])done++});
+    pills.forEach(p=>{const t=(p.textContent||"").trim();if(/تم/.test(t)){done++;return}const x=parse(p);if(x&&x[1]&&x[0]>=x[1])done++});
     const tot=pills.length;const pc=Math.round(done/tot*100);
     let w=v.querySelector(".wr");
     if(!w){
       w=document.createElement("div");w.className="wr";
       w.innerHTML='<div class="wt"><b>ورد النهاردة</b><small></small><div class="wb"><i></i></div></div><div class="wn"><span>0%</span></div>';
-      const host=v.querySelector(".w")||v;host.insertBefore(w,host.firstChild);
+      const host=v.querySelector(".w")||v;
+      const hd=v.querySelector("h1,h2,h3,.vhd,.ttl");
+      if(hd&&hd.parentElement)hd.parentElement.insertBefore(w,hd.nextSibling);else host.insertBefore(w,host.firstChild);
     }
     w.querySelector("small").textContent=done+" من "+tot+" خلصت";
     w.querySelector(".wb i").style.width=pc+"%";
@@ -2497,10 +2499,8 @@ try{
   A.azc=function(v,el){
     const r=o.apply(this,arguments);
     try{
-      const x=parse(el);
-      if(navigator.vibrate){
-        if(x&&x[1]&&x[0]>=x[1])navigator.vibrate([16,55,22]);else navigator.vibrate(8);
-      }
+      const doneNow=/تم/.test((el.textContent||""));
+      if(navigator.vibrate){ if(doneNow)navigator.vibrate([16,55,22]); else navigator.vibrate(8) }
     }catch(e){}
     setTimeout(upd,60);
     return r;
