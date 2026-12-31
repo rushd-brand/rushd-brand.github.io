@@ -2815,4 +2815,151 @@ setInterval(mount,1200);setInterval(tick,1000);
 })();
 
 </script>
+<script id="ph44">
+(()=>{
+if(window.__pg4)return;window.__pg4=1;
+const Q=s=>document.querySelector(s),QA=s=>[...document.querySelectorAll(s)];
+const g=k=>{try{return JSON.parse(localStorage.rs_data||"{}")[k]}catch(e){return undefined}};
+const pad=n=>String(n).padStart(2,"0");
+const K=o=>{const d=new Date(Date.now()-o*864e5);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const WD=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+const WDS=["س","ح","ن","ث","ر","خ","ج"];
+const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
+const LVN=window.LVN||["بداية","همّة","مثابرة","ثبات","إخلاص","نور","حكمة","قمة"];
+const sc=k=>{let s=0;try{
+  const a=g("act")||{};s+=(a[k]||0);
+  const n=g("nbd")||[];if(n.includes(k))s+=2;
+  const p=g("p_pd")||{};s+=(p[k]||0);
+  const h=g("hab")||[];s+=h.filter(x=>(x.d||[]).includes(k)).length*2;
+  const az=g("az")||{};if(az.day===k){const m=az.m||{},e=az.e||{},ss=az.s||{};s+=Object.keys(m).length+Object.keys(e).length+Object.keys(ss).length}
+}catch(e){}return s};
+const dayIdx=k=>{const d=new Date(k+"T00:00:00");return (d.getDay()+1)%7};
+const weekDays=()=>{const t=K(0),ti=dayIdx(t),out=[];for(let i=0;i<7;i++){const off=ti-i;out.push({k:K(off),l:WDS[dayIdx(K(off))],full:WD[dayIdx(K(off))],today:off===0,on:off===0})}return out};
+const monthGrid=()=>{const t=K(0),ti=dayIdx(t),rows=[];for(let w=3;w>=0;w--){const r=[];for(let i=0;i<7;i++){const off=ti-i+w*7;const k=K(off);r.push({k,s:sc(k),fut:off<0})}rows.push(r)}return rows};
+const ST=document.createElement("style");ST.id="pg4css";ST.textContent=`
+#v-progress .pg4{display:flex;flex-direction:column;gap:16px}
+.pg4-hero{position:relative;overflow:hidden;border-radius:26px;padding:20px;color:#FBF3E7;background:linear-gradient(135deg,#4A3325,#7D5A44 58%,#A98163);box-shadow:0 18px 38px #4a332533}
+.pg4-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 88% 0%,#ffffff22,transparent 60%);pointer-events:none}
+.pg4-top{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+.pg4-ring{position:relative;width:96px;height:96px;flex:0 0 auto}
+.pg4-ring svg{transform:rotate(-90deg)}
+.pg4-ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pg4-ring .in b{font-size:26px}
+.pg4-ring .in small{font-size:10px;opacity:.8;margin-top:4px}
+.pg4-info{flex:1;min-width:0}
+.pg4-info h3{margin:0;font-size:19px}
+.pg4-info p{margin:4px 0 10px;font-size:12.5px;opacity:.85}
+.pg4-bar{height:9px;border-radius:9px;background:#ffffff2e;overflow:hidden}
+.pg4-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#F5E6D0,#E7CBA6);transition:width .8s cubic-bezier(.22,.9,.24,1)}
+.pg4-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;position:relative;z-index:1}
+.pg4-chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:5px 10px;border-radius:999px;background:#ffffff22;border:1px solid #ffffff2e}
+.pg4-chip svg{width:13px;height:13px}
+.pg4-card{background:var(--card,#fff);border:1px solid var(--line,#e8dccb);border-radius:22px;padding:16px 16px 14px;box-shadow:0 8px 22px #7d5a440f}
+.pg4-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+.pg4-h h3{margin:0;font-size:15.5px}
+.pg4-h small{font-size:11.5px;color:var(--mut,#8a7a68)}
+.pg4-chart{display:flex;align-items:flex-end;gap:8px;height:132px;padding-top:6px}
+.pg4-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.pg4-col b{font-size:10.5px;color:var(--mut,#8a7a68);font-weight:600}
+.pg4-col i{display:block;width:100%;max-width:34px;border-radius:9px 9px 6px 6px;background:linear-gradient(180deg,#C8A585,#7D5A44);transition:height .7s cubic-bezier(.22,.9,.24,1);min-height:4px}
+.pg4-col.zero i{background:var(--soft,#f2e9dd);min-height:4px}
+.pg4-col.today i{background:linear-gradient(180deg,#8C6749,#4A3325);box-shadow:0 6px 16px #7d5a4433}
+.pg4-col span{font-size:10.5px;color:var(--mut,#8a7a68)}
+.pg4-col.today span{color:#7D5A44;font-weight:700}
+.pg4-heat{display:flex;flex-direction:column;gap:6px}
+.pg4-hrow{display:flex;gap:6px}
+.pg4-cell{flex:1;aspect-ratio:1/1;border-radius:8px;background:var(--soft,#f2e9dd);transition:transform .2s}
+.pg4-cell.l1{background:#E8D5BE}.pg4-cell.l2{background:#C8A585}.pg4-cell.l3{background:#9C7355}.pg4-cell.l4{background:#5C4030}
+.pg4-cell.today{outline:2px solid #7D5A44;outline-offset:1px}
+.pg4-cell.fut{opacity:.35}
+.pg4-leg{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin-top:10px;font-size:10.5px;color:var(--mut,#8a7a68)}
+.pg4-leg i{width:11px;height:11px;border-radius:4px;display:block}
+.pg4-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pg4-stat{padding:12px 12px 11px;border-radius:18px;background:var(--soft,#f7f1e8);border:1px solid #00000008}
+.pg4-stat b{display:block;font-size:22px;line-height:1.1}
+.pg4-stat span{display:block;font-size:11px;color:var(--mut,#8a7a68);margin-top:4px}
+.pg4-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.pg4-b{position:relative;text-align:center;padding:14px 8px 12px;border-radius:18px;border:1px solid var(--line,#e8dccb);background:var(--card,#fff);transition:transform .22s,box-shadow .22s}
+.pg4-b b{display:block;font-size:24px;line-height:1;margin-bottom:7px}
+.pg4-b span{display:block;font-size:11.5px;line-height:1.35}
+.pg4-b.on{background:linear-gradient(160deg,#FFF9F0,#F6EADA);border-color:#dcc3a5;box-shadow:0 10px 22px #7d5a4418}
+.pg4-b.on:hover{transform:translateY(-3px)}
+.pg4-b.off{opacity:.5;filter:grayscale(1)}
+.pg4-b.off .lk{position:absolute;top:8px;inset-inline-end:9px;width:13px;height:13px;color:#7D5A44}
+@media(min-width:760px){#v-progress .pg4{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pg4-hero,.pg4-wide{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.pg4-col i,.pg4-bar i,.pg4-b,.pg4-cell{transition:none}}
+`;
+document.head.appendChild(ST);
+const ico={
+  fire:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.4 3.2-1.7 4.3-3.2 6C7.1 9.9 6 11.6 6 14a6 6 0 0 0 12 0c0-2.1-.9-3.7-2.1-5.1-.6 1-1.4 1.6-2.2 1.6 1-2.2.6-5.6-1.7-8.5z"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg>',
+  med:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="14" r="5.2"/><path d="M11 2h2v3h-2zM11 19h2v3h-2zM2 13h3v2H2zM19 13h3v2h-3z"/></svg>',
+  lock:'<svg class="lk" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a4 4 0 0 1 4 4v2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h1V6a4 4 0 0 1 4-4zm0 2a2 2 0 0 0-2 2v2h4V6a2 2 0 0 0-2-2z"/></svg>'
+};
+const ACH=[["🌱","أول عادة",()=>g("hab")&&g("hab").length>0],["🔥","٣ أيام ورا بعض",()=>streak()>=3],["📅","٧ أيام ورا بعض",()=>streak()>=7],["⭐","١٠٠ نقطة",()=>xp()>=100],["💎","٥٠٠ نقطة",()=>xp()>=500],["📘","٥ دروس",()=>(g("les")||[]).length>=5],["🎓","١٥ درس",()=>(g("les")||[]).length>=15],["🏁","خلصت تحدي",()=>Object.values(g("cs")||{}).some(c=>c&&c.f)],["🧠","خلصت اختبار",()=>Object.keys(g("qz")||{}).length>=1],["🛡️","بطّلت عادة أسبوع",()=>(g("quit")||[]).some(q=>days(q.start)>=7)],["✍️","٥ أيام يوميات",()=>Object.keys(g("jr")||{}).length>=5],["🎯","هدف مكتمل",()=>(g("gl")||[]).some(x=>x.s&&x.s.length&&x.s.every(s=>s.d))],["🎡","لفّيت العجلة",()=>!!g("spin")];
+const xp=()=>g("xp")||0;
+const lvl=()=>{const x=xp();return{l:Math.floor(x/100),p:x%100,nm:LVN[Math.min(7,Math.floor(x/100))]||LVN[7]}};
+R.progress=()=>{
+  const x=xp(),{l,p,nm}=lvl(),st=streak();
+  const C=2*Math.PI*42,off=C*(1-p/100);
+  const wd=weekDays(),mx=Math.max(1,...wd.map(d=>sc(d.k)));
+  const mg=monthGrid();
+  const monthActive=mg.flat().filter(c=>!c.fut&&c.s>0).length;
+  const monthAvg=(mg.flat().filter(c=>!c.fut).reduce((a,c)=>a+c.s,0)/28).toFixed(1);
+  const bs=ACH.map(a=>{let on=false;try{on=!!a[2]()}catch(e){}return{i:a[0],n:a[1],on}});
+  const un=bs.filter(b=>b.on).length;
+  const best=()=>{const a=g("act")||{},ks=Object.keys(a).sort();let b=0,r=0,pr="";for(const k of ks){if(pr&&Math.round((new Date(k+"T00:00:00")-new Date(pr+"T00:00:00"))/864e5)===1)r++;else r=1;if(r>b)b=r;pr=k}return b};
+  const lv=lvl();
+  return `<div class="w"><div class="hd"><h2>تقدمي</h2><p>كل خطوة بتتحسب · ${new Date().toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"})}</p></div>
+  <div class="pg4">
+    <div class="pg4-hero">
+      <div class="pg4-top">
+        <div class="pg4-ring">
+          <svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="#ffffff33" stroke-width="8"/><circle cx="48" cy="48" r="42" fill="none" stroke="#F5E6D0" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg>
+          <div class="in"><b>${AR(l+1)}</b><small>المستوى</small></div>
+        </div>
+        <div class="pg4-info">
+          <h3>${nm}</h3>
+          <p>${p>=100?"وصلت للمستوى الجاي 🎉":"باقي "+AR(100-p)+" نقطة وتوصل للمستوى "+AR(l+2)}</p>
+          <div class="pg4-bar"><i style="width:${Math.min(100,p)}%"></i></div>
+        </div>
+      </div>
+      <div class="pg4-chips"><span class="pg4-chip">${ico.star}${AR(x)} نقطة</span><span class="pg4-chip">${ico.fire}${AR(st)} يوم ورا بعض</span><span class="pg4-chip">${ico.med}${AR(un)} من ${AR(bs.length)} شارة</span></div>
+    </div>
+
+    <div class="pg4-card">
+      <div class="pg4-h"><h3>الأسبوع ده</h3><small>متوسط ${AR(Math.round(wd.reduce((a,d)=>a+sc(d.k),0)/7))} نشاط/يوم</small></div>
+      <div class="pg4-chart">${wd.map(d=>{const v=sc(d.k),h=Math.max(4,Math.round(v/mx*100));return `<div class="pg4-col ${v?"":"zero"} ${d.today?"today":""}"><b>${v?AR(v):""}</b><i style="height:${h}%"></i><span>${d.l}</span></div>`}).join("")}</div>
+    </div>
+
+    <div class="pg4-card">
+      <div class="pg4-h"><h3>آخر ٤ أسابيع</h3><small>${AR(monthActive)} يوم فيه نشاط</small></div>
+      <div class="pg4-heat">${mg.map(r=>`<div class="pg4-hrow">${r.map(c=>{const lv2=c.s>=8?4:c.s>=5?3:c.s>=2?2:c.s>0?1:0;return `<div class="pg4-cell l${lv2} ${c.fut?"fut":""} ${c.k===K(0)?"today":""}" title="${c.k} · ${c.s}"></div>`}).join("")}</div>`).join("")}</div>
+      <div class="pg4-leg"><span>أقل</span><i style="background:#E8D5BE"></i><i style="background:#C8A585"></i><i style="background:#9C7355"></i><i style="background:#5C4030"></i><span>أكتر</span></div>
+    </div>
+
+    <div class="pg4-card pg4-wide">
+      <div class="pg4-h"><h3>أرقامك</h3><small>آخر ٢٨ يوم</small></div>
+      <div class="pg4-stats">
+        <div class="pg4-stat"><b>${AR(st)}</b><span>سلسلة حالية</span></div>
+        <div class="pg4-stat"><b>${AR(best())}</b><span>أطول سلسلة</span></div>
+        <div class="pg4-stat"><b>${AR(monthAvg)}</b><span>متوسط النشاط اليومي</span></div>
+        <div class="pg4-stat"><b>${AR(un)}/${AR(bs.length)}</b><span>شارات مفتوحة</span></div>
+      </div>
+    </div>
+
+    <div class="pg4-card pg4-wide">
+      <div class="pg4-h"><h3>الشارات</h3><small>${AR(un)} من ${AR(bs.length)}</small></div>
+      <div class="pg4-badges">${bs.map(b=>`<div class="pg4-b ${b.on?"on":"off"}"><b>${b.i}</b><span>${b.n}</span>${b.on?"":ico.lock}</div>`).join("")}</div>
+    </div>
+  </div></div>`;
+};
+const mk=()=>{const a=Q("#app");if(!a)return;let s=Q("#v-progress");if(!s){s=document.createElement("section");s.className="v";s.id="v-progress";a.appendChild(s)}};
+const hook=()=>{mk();if(!V.includes("progress"))V.push("progress");BT.progress="تقدمي"};
+const oShow=window.show;window.show=function(){hook();return oShow.apply(this,arguments)};
+hook();
+setTimeout(()=>{try{hook();if(location.hash==="#progress")rr()}catch(e){}},600);
+})();
+</script>
+
 </body></html>
