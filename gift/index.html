@@ -3621,4 +3621,26 @@ setTimeout(ins,800);
   var st=document.createElement('style');st.id='ph58-css';st.textContent=css;document.head.appendChild(st);
 })();
 </script>
+<script id="ph59">
+(function(){
+  if(window.__d59)return;window.__d59=1;
+  var css=`
+  #hd #thm,.hbar #thm,header #thm{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;
+    width:34px!important;height:34px!important;min-width:34px;font-size:15px!important;border-radius:50%!important;
+    display:inline-flex!important;align-items:center;justify-content:center;margin:0 2px;opacity:.95!important;
+    box-shadow:0 2px 8px rgba(46,31,24,.16)!important;background:rgba(255,253,249,.9)!important;color:#6B4630!important;border:1px solid rgba(125,90,68,.22)!important}
+  body.dk #hd #thm,body.dk .hbar #thm,body.dk header #thm{background:rgba(46,35,27,.9)!important;color:#EFE0CC!important;border-color:rgba(255,246,234,.16)!important}
+  `;
+  var st=document.createElement('style');st.id='ph59-css';st.textContent=css;document.head.appendChild(st);
+  function dock(){
+    var t=document.getElementById('thm');if(!t)return;
+    var host=document.getElementById('sb');
+    if(host&&host.parentNode&&t.parentNode!==host.parentNode){host.parentNode.insertBefore(t,host.nextSibling)}
+    t.setAttribute('aria-label','الوضع الليلي');
+  }
+  var n=0,iv=setInterval(function(){dock();if(++n>20)clearInterval(iv)},400);
+  document.addEventListener('click',function(){setTimeout(dock,200)},true);
+  setInterval(dock,5000);
+})();
+</script>
 </body></html>
