@@ -3539,4 +3539,48 @@ setTimeout(ins,800);
   var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.href='a/f/amiri-quran-ar.woff2';l.crossOrigin='anonymous';document.head.appendChild(l);
 })();
 </script>
+<script id="ph57">
+(function(){
+  if(window.__d57)return;window.__d57=1;
+  var BR='linear-gradient(180deg,#9C6B49,#6B4630)';
+  function isGreen(c){
+    var m=/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/.exec(c||'');
+    if(!m)return false;
+    var r=+m[1],g=+m[2],b=+m[3],a=m[4]===undefined?1:+m[4];
+    if(a<0.15)return false;
+    return g>r+12 && g>b+12 && g>60;
+  }
+  function fix(el){
+    var cs=getComputedStyle(el);
+    if(isGreen(cs.backgroundColor)){
+      el.style.setProperty('background',BR,'important');
+      el.style.setProperty('border-color','#5B3A26','important');
+      if(cs.color && /255,\s*255,\s*255|255,\s*25[0-9]/.test(cs.color)===false){
+        el.style.setProperty('color','#FFF7EC','important');
+      }
+    }
+    if(isGreen(cs.borderColor) && cs.borderStyle!=='none'){
+      el.style.setProperty('border-color','#8A5F41','important');
+    }
+    if(isGreen(cs.color)){
+      el.style.setProperty('color','#6B4630','important');
+    }
+  }
+  function scan(){
+    var root=document.getElementById('app');if(!root)return;
+    var els=root.querySelectorAll('button,a,[class],svg *');
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      if(el.dataset&&el.dataset.c57)continue;
+      if(el.tagName==='path'||el.tagName==='use'){continue}
+      fix(el);
+      if(el.dataset)el.dataset.c57='1';
+    }
+  }
+  var n=0;
+  var iv=setInterval(function(){scan();if(++n>40)clearInterval(iv)},700);
+  document.addEventListener('click',function(){setTimeout(scan,300)},true);
+  setInterval(scan,4000);
+})();
+</script>
 </body></html>
