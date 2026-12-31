@@ -2183,4 +2183,56 @@ document.head.appendChild(st);
 })();
 
 </script>
+<script id="ph29">
+(()=>{
+if(window.__d29)return;window.__d29=1;
+const st=document.createElement("style");st.id="d29";st.textContent=`
+#tb a.on{background:linear-gradient(165deg,rgba(90,59,40,.13),rgba(90,59,40,.04));border-radius:16px}
+html.dk #tb a.on{background:linear-gradient(165deg,rgba(201,165,126,.18),rgba(201,165,126,.05))}
+.nftog .row{align-items:center;justify-content:space-between}
+.nftog button{padding:8px 16px;font-size:13px;border-radius:999px}
+.nftog small{display:block;margin-top:6px;font-size:11.5px;line-height:1.6}
+`;
+document.head.appendChild(st);
+/* ---- prayer notifications (while the app is open) ---- */
+function nfOn(){try{return g("pnf",0)&&("Notification" in window)&&Notification.permission==="granted"}catch(e){return false}}
+function nfTick(){
+  try{
+    if(!nfOn())return;
+    const P=window.__p;if(!P)return;
+    const a=P.nxt();const ms=a[2]-Date.now();
+    const key=dk()+"-"+a[0];
+    if(g("pnfLast","")===key)return;
+    if(ms>0&&ms<25000){
+      sv("pnfLast",key);
+      new Notification("رشد · "+a[1],{body:"حان وقت صلاة "+a[1]+" 🕌",icon:"icon-192.png",badge:"badge-96.png",dir:"rtl",lang:"ar"});
+    }
+  }catch(e){}
+}
+setInterval(nfTick,15000);
+A.pnf=async()=>{
+  try{
+    if(nfOn()){sv("pnf",0);rr();try{ts("التنبيهات اتقفلت")}catch(e){}return}
+    if(!("Notification" in window)){try{ts("جهازك مش بيدعم التنبيهات")}catch(e){}return}
+    const p=await Notification.requestPermission();
+    if(p==="granted"){sv("pnf",1);rr();try{ts("هنبهك قبل كل صلاة 🕌")}catch(e){};try{new Notification("رشد","التنبيهات شغالة ✓",{body:"هنبهك قبل كل صلاة",icon:"icon-192.png",dir:"rtl"})}catch(e){}}
+    else{try{ts("لازم تسمح بالتنبيهات من إعدادات المتصفح")}catch(e){}}
+  }catch(e){}
+};
+function injectNf(){
+  try{
+    const cards=[...document.querySelectorAll("#v-pro .card")];
+    const c=cards.find(x=>x.textContent.indexOf("مواعيد الصلاة")>-1);
+    if(!c||c.querySelector(".nftog"))return;
+    const on=nfOn();
+    const d=document.createElement("div");d.className="nftog";
+    d.innerHTML='<div class="row" style="margin-top:10px;border-top:1px solid var(--line);padding-top:12px"><span><b>🔔 تنبيه الصلاة</b></span><button class="'+(on?"":"o")+'" data-a="pnf">'+(on?"شغال ✓":"شغّله")+'</button></div><small class="mut">بيجيبلك إشعار قبل كل صلاة والتطبيق مفتوح. للتنبيه والتطبيق مقفول: ضيف رشد للشاشة الرئيسية واسمح بالإشعارات.</small>';
+    c.appendChild(d);
+  }catch(e){}
+}
+try{const app=document.getElementById("app");new MutationObserver(()=>injectNf()).observe(app,{childList:true,subtree:true});}catch(e){}
+setTimeout(injectNf,1200);
+})();
+
+</script>
 </body></html>
