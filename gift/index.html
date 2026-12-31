@@ -5287,19 +5287,23 @@ html.dk #v-quran .q80e .q80i{background:#241A14;border-color:#3A2A20;color:#D6BE
 (()=>{
 if(window.__d80)return;window.__d80=1;
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>';
-function fix(){
-  const sec=document.getElementById("v-quran");if(!sec||!sec.classList.contains("on"))return;
-  let p=null;sec.querySelectorAll(".empty").forEach(x=>{if(!p&&/مفيش سور مفضلة/.test(x.textContent||""))p=x});
-  if(p&&!p.dataset.q80&&/مفيش سور مفضلة/.test(p.textContent||"")){
-    const d=document.createElement("div");d.className="q80e";d.dataset.q80="1";
-    d.innerHTML='<span class="q80i">'+STAR+'</span><b>لسه مفيش سور في المفضلة</b>'
-      +'<small>دوس النجمة جنب أي سورة في الفهرس وهيظهر هنا، ترجع لها في أي وقت.</small>'
-      +'<a href="#quran" data-a="qtab" data-v="listen">اتفرج على السور</a>';
-    p.replaceWith(d);
+const CARD='<div class="q80e"><span class="q80i">'+STAR+'</span><b>لسه مفيش سور في المفضلة</b><small>دوس النجمة جنب أي سورة في الفهرس وهيظهر هنا، ترجع لها في أي وقت.</small><a href="#quran" data-a="qtab" data-v="listen">اتفرج على السور</a></div>';
+let prev=window.R&&R.quran?R.quran:null;
+function Q(){
+  let h="";try{h=prev.apply(this,arguments)}catch(e){return prev.apply(this,arguments)}
+  if(typeof h!=="string")return h;
+  if(h.indexOf("مفيش سور مفضلة")>=0){
+    h=h.replace(/<p class=['"]empty['"]>\s*مفيش سور مفضلة[^<]*<\/p>/,CARD);
+    if(h.indexOf("q80e")<0)h=h.replace(/مفيش سور مفضلة[^<]*/,CARD);
   }
+  return h;
 }
-setInterval(fix,450);
+function ensure(){
+  if(!window.R)return;
+  if(R.quran!==Q){prev=R.quran;R.quran=Q}
+}
+ensure();setInterval(ensure,700);
 })();
-</script>
+</script></script>
 
 </body></html>
