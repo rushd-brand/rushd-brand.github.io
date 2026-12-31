@@ -2090,4 +2090,38 @@ try{
 })();
 
 </script>
+<script id="ph25">
+(()=>{
+if(window.__d25)return;window.__d25=1;
+const SN=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
+const st=document.createElement("style");st.id="d25";st.textContent=`
+.qgo{position:relative;overflow:hidden;display:block;text-decoration:none;color:#FFF6EA;border-radius:24px;padding:16px;margin-bottom:14px;background:linear-gradient(150deg,rgba(38,26,18,.9),rgba(72,50,32,.72)),url(a/quran.jpg) center 40%/cover no-repeat;box-shadow:0 14px 32px rgba(46,31,24,.24)}
+.qgo small{display:block;font-size:11.5px;opacity:.8;margin-bottom:4px}
+.qgo b{display:block;font-size:19px;font-weight:800;letter-spacing:-.2px}
+.qgo span{display:block;font-size:12px;opacity:.85;margin-top:3px}
+.qgo i{position:absolute;top:14px;left:14px;width:38px;height:38px;border-radius:13px;background:rgba(255,246,234,.16);display:grid;place-items:center;font-style:normal}
+.qgo i svg{width:20px;height:20px;fill:none;stroke:#F5D9A8;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+`;
+document.head.appendChild(st);
+function qm(){try{return JSON.parse(localStorage.getItem("rs_qm")||"{}")}catch(e){return{}}}
+try{
+ const oq=R.quran;
+ R.quran=()=>{
+   let h=oq();
+   try{
+     if(h.indexOf('class="qgo"')<0){
+       const m=qm();const last=+m.last||0;const pg=+m.pg||0;
+       if(last>0){
+         const nm=SN[last-1]||("سورة "+last);
+         const card=`<a class="qgo" href="#quran" data-a="qgo" data-v="${last}"><i><svg viewBox="0 0 24 24"><use href="#i-book"/></svg></i><small>كمّل من حيث وقفت</small><b>سورة ${nm}</b><span>${pg?("صفحة "+pg+" · "):""}دوس لتكمل القراءة</span></a>`;
+         h=h.replace('<div class="w">','<div class="w">'+card);
+       }
+     }
+   }catch(e){}
+   return h;
+ };
+}catch(e){}
+})();
+
+</script>
 </body></html>
