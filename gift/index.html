@@ -3942,7 +3942,8 @@ var css=`
 #v-athkar .azh .rg em{position:absolute;inset:0;display:grid;place-content:center;font-style:normal;font-size:11px;font-weight:700;color:#FBF3E3}
 #v-athkar .azg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 #v-athkar .azt{position:relative;display:block;height:100px;border-radius:20px;overflow:hidden;text-decoration:none;background:#3B2A20 center/cover no-repeat;box-shadow:0 10px 22px rgba(46,33,27,.16)}
-#v-athkar .azt:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(24,16,12,.88),rgba(24,16,12,.15) 62%)}
+#v-athkar .azt:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(24,16,12,.78),rgba(24,16,12,.02) 58%)}
+#v-athkar .wr{display:none!important}
 #v-athkar .azt b{position:absolute;bottom:10px;right:12px;z-index:2;color:#FBF3E3;font-size:14px;font-weight:700}
 #v-athkar .azt i{position:absolute;top:9px;left:9px;z-index:2;font-style:normal;font-size:10px;color:#F6EBDA;background:rgba(20,13,9,.45);border:1px solid rgba(246,235,218,.25);border-radius:999px;padding:3px 8px;backdrop-filter:blur(2px)}
 #v-athkar .az-tabs{display:flex;gap:7px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
@@ -3977,7 +3978,7 @@ function CATS(){return window.__CATS||[["m","صباح"],["e","مساء"],["s","�
 function items(c){return ((window.__ATH||{})[c])||[]}
 function prog(c){var a=g("az",{})||{},it=items(c),d=0;it.forEach(function(x,i){if(((a[c]||{})[i]||0)>=x.c)d++});return {d:d,t:it.length,p:it.length?Math.round(d/it.length*100):0}}
 function curTab(){if(AZ)return AZ;var h=new Date().getHours();return (h>=4&&h<16)?"m":"e"}
-function tile(v,label,img){var p=prog(v);return '<a class="azt" href="#athkar" data-a="aztab" data-v="'+v+'" style="background-image:linear-gradient(to top,rgba(24,16,12,.2),rgba(24,16,12,.2)),url('+img+')"><i>'+(p.t?ar(p.d)+' من '+ar(p.t):'لسه')+'</i><b>'+label+'</b></a>'}
+function tile(v,label,img){var p=prog(v);return '<a class="azt" href="#athkar" data-a="aztab" data-v="'+v+'" style="background-image:url('+img+')"><i>'+(p.t?ar(p.d)+' من '+ar(p.t):'لسه')+'</i><b>'+label+'</b></a>'}
 R.athkar=function(){
   var a=g("az",{})||{},t=curTab(),C=CATS(),c1=C.filter(function(c){return c[0]===t})[0]||C[0];
   var p1=prog(c1[0]);
