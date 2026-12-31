@@ -1512,7 +1512,7 @@ const TILE=`<a class="card" href="#progress" style="display:flex;align-items:cen
 const mk=()=>{const a=Q("#app");if(!a)return null;let sec=Q("#v-progress");if(!sec){sec=document.createElement("section");sec.className="v";sec.id="v-progress";a.appendChild(sec)}return sec};
 const wrapHome=()=>{if(!R.home||R.home.__pg)return;const oh=R.home;const nw=()=>{const h=oh();if(h.includes('<div class="card ckc">'))return h.replace('<div class="card ckc">',TILE+'<div class="card ckc">');return h.replace('<div class="w">','<div class="w">'+TILE)};nw.__pg=1;R.home=nw};
 const setup=()=>{
-  if(!V.includes("progress"))V.push("progress");BT.progress="تقدمي";
+  try{if(!V.includes("progress"))V.push("progress");BT.progress="تقدمي"}catch(e){};
   wrapHome();mk();
   const xc=Q("#xc");if(xc){xc.style.cursor="pointer";xc.title="تقدمي";xc.onclick=()=>{location.hash="#progress"}}
 };
