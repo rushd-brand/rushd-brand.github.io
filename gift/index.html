@@ -1572,7 +1572,7 @@ const style=document.createElement("style");style.id="azcss";style.textContent=`
 `;
 document.head.appendChild(style);
 
-const pill=(c,i,it)=>{const a=st();const n=a[c][i]||0;const full=n>=it.c;return `<button class="az-pill ${full?"full":""}" data-a="azc" data-c="${c}" data-i="${i}" aria-label="عدّ">${full?"تم ✓":n+" / "+it.c}</button>`};
+const pill=(c,i,it)=>{const a=st();const n=a[c][i]||0;const full=n>=it.c;return `<button class="az-pill ${full?"full":""}" data-a="azc" data-c="${c}" data-i="${i}" aria-label="عدّ">${full?"تم ✓":n+" من "+it.c}</button>`};
 
 R.athkar=()=>{
   const a=st();
@@ -1588,7 +1588,7 @@ R.athkar=()=>{
   } else {
     const items=L(AZT),dn=doneN(AZT);
     body=`<div class="az-head"><b>${CATS.find(c=>c[0]===AZT)[1]}</b><small>${dn} من ${items.length}${dn===items.length&&items.length?" · خلصت ✓":""}</small></div>
-    ${items.map((it,i)=>`<div class="az-card ${((a[AZT][i]||0)>=it.c)?"done":""}" style="--i:${i}"><p class="az-txt">${it.t}</p><div class="az-foot"><span class="az-src">${it.s||""}</span>${pill(AZT,i,it)}</div></div>`).join("")}
+    ${items.map((it,i)=>`<div class="az-card ${((a[AZT][i]||0)>=it.c)?"done":""}" style="--i:${i}"><p class="az-txt">${it.t}</p><div class="az-foot"><span class="az-src">${(it.s||"").slice(0,80)}</span>${pill(AZT,i,it)}</div></div>`).join("")}
     ${dn===items.length&&items.length?`<p class="mut" style="text-align:center;margin:6px 0 12px">خلصت ${CATS.find(c=>c[0]===AZT)[1]} النهارده ✓</p>`:""}
     <button class="o" data-a="azr" data-v="${AZT}" style="width:100%;margin-top:4px">ابدأ من الأول</button>`;
   }
