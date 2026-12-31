@@ -4763,7 +4763,7 @@ function tasbih(){
     <small>مسبحة</small>
     <div class="z73-ring" id="z73ring">
       <svg viewBox="0 0 170 170"><circle class="tr" cx="85" cy="85" r="74"/><circle class="pr" cx="85" cy="85" r="74" style="stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${off.toFixed(1)}"/></svg>
-      <button class="z73-hit" data-a="aztb" aria-label="عدّ"><b id="aztn" style="font:inherit">${A73(n)}</b></button>
+      <button class="z73-hit" data-a="z3b" aria-label="عدّ">${n>0?`<b id="aztn" style="font:inherit">${A73(n)}</b>`:`<b id="aztn" style="font:inherit;font-size:15px;color:#E3C79E">دوس للعدّ</b>`}</button>
     </div>
     <div class="z73-tg">${[33,99,100].map(v=>`<button data-a="z3t" data-v="${v}" class="${tp===v?"on":""}">${A73(v)}</button>`).join("")}</div>
     <button class="z73-tr" data-a="aztr">تصفير العدّاد</button>
@@ -4789,10 +4789,17 @@ function screen(){
 const O73=R.athkar;
 function Z73(){try{return `<div class="w">${screen()}</div>`}catch(e){window.__e73=e.message;return O73()}}
 R.athkar=Z73;
-let c=0;const iv=setInterval(()=>{if(R.athkar!==Z73){R.athkar=Z73;try{rr()}catch(e){}}if(++c>80)clearInterval(iv)},500);
+let c=0;const iv=setInterval(()=>{if(R.athkar!==Z73){R.athkar=Z73}if(++c>80)clearInterval(iv)},500);
 A.z3tab=v=>{T32=v;try{rr()}catch(e){}};
 A.z3c=(v,el)=>{const c=el.dataset.c,i=+el.dataset.i,it=list(c)[i];if(!it)return;const a=st();a[c]=a[c]||{};const n=a[c][i]||0;if(n>=it.c)return;a[c][i]=n+1;sv("az",a);try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}try{rr()}catch(e){}};
 A.z3t=v=>{const a=st();a.tp=+v;sv("az",a);try{rr()}catch(e){}};
+A.z3b=()=>{const a=st();a.t=(a.t||0)+1;sv("az",a);const n=a.t,tp=a.tp||33;
+  const el=document.getElementById("aztn");
+  if(el){el.textContent=A73(n);el.style.fontSize="";el.style.color=""}
+  const pr=document.querySelector(".z73-ring .pr");
+  if(pr){const C=2*Math.PI*74;pr.style.strokeDashoffset=(C*(1-Math.min(1,n/tp))).toFixed(1)}
+  try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}
+  if(n===tp)try{ts("تم العدد ✓")}catch(e){}};
 })();
 </script>
 </body></html>
