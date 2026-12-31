@@ -3592,4 +3592,33 @@ setTimeout(ins,800);
   setInterval(scan,4000);
 })();
 </script>
+<script id="ph58">
+(function(){
+  if(window.__d58)return;window.__d58=1;
+  var css=`
+  /* prayer screen: countdown must read on the brown hero */
+  .sl-hero .big{color:#FFF9F0!important;text-shadow:0 3px 14px rgba(30,16,8,.45)!important;font-size:44px!important;letter-spacing:1px}
+  .sl-hero .lbl,.sl-hero .sub{color:rgba(255,249,240,.92)!important}
+  .sl-hero{background:linear-gradient(140deg,#3F2A1D,#6E4A32 55%,#9C6B49)!important;box-shadow:0 20px 40px -24px rgba(45,28,18,.8)!important}
+  .sl-row .t{color:#3E2A1E}
+  body.dk .sl-row .t{color:#F0E3D2}
+  /* focus-session fab is not part of a deen-only app */
+  #fab{display:none!important}
+  /* softer ayah number badges */
+  .ay i{min-width:1.28em!important;height:1.28em!important;font-size:.44em!important;opacity:.92;box-shadow:none!important}
+  @media(max-width:480px){
+    #app{padding-bottom:104px}
+    #app .w{padding-bottom:96px}
+    .fab{width:42px!important;height:42px!important;font-size:19px!important;bottom:calc(78px + var(--sa))!important;opacity:.82}
+    #thm{left:10px!important}
+    .sl-hero{padding:16px!important;border-radius:22px!important}
+    .sl-hero .big{font-size:38px!important}
+    .sl-hero .acts a,.sl-hero .acts button{min-width:0!important;padding:9px 8px!important;font-size:12px!important}
+    .mqw .mqbar{top:0!important}
+    .mqw .mqt{padding:0 2px!important}
+  }
+  `;
+  var st=document.createElement('style');st.id='ph58-css';st.textContent=css;document.head.appendChild(st);
+})();
+</script>
 </body></html>
