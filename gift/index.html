@@ -2736,4 +2736,82 @@ setInterval(clean,1200);
 })();
 
 </script>
+<script id="ph43">
+(()=>{
+if(window.__d43)return;window.__d43=1;
+const NM={fajr:"الفجر",sunrise:"الشروق",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"};
+const ORD=["fajr","sunrise","dhuhr","asr","maghrib","isha"];
+const st=document.createElement("style");st.id="d43";st.textContent=`
+.nhero{position:relative;overflow:hidden;border-radius:26px;padding:18px 16px 16px;margin:0 0 12px;color:#FFF7EC;background:linear-gradient(160deg,rgba(30,21,15,.94),rgba(76,53,34,.84)),url(a/mosque.jpg) center 35%/cover no-repeat;box-shadow:0 16px 38px rgba(46,31,24,.3)}
+.nhero .nht{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;opacity:.82}
+.nhero .nhc{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px}
+.nhero .nhc b{font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums}
+.nhero .nhc small{font-size:12px;opacity:.8}
+.nhero .nhl{font-size:13.5px;opacity:.92;margin-bottom:12px}
+.nhero .nhp{height:5px;border-radius:99px;background:rgba(255,247,236,.2);overflow:hidden}
+.nhero .nhp i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F6D9A8,#FFF7EC);transition:width 1s linear}
+.nhero .nhb{display:flex;gap:9px;margin-top:14px}
+.nhero .nhb button{flex:1;height:44px;border-radius:14px;border:1px solid rgba(255,247,236,.28);background:rgba(255,247,236,.1);color:#FFF7EC;font:inherit;font-size:13.5px;cursor:pointer;backdrop-filter:blur(4px)}
+.nhero .nhb button:first-child{background:#FFF7EC;color:#3A2820;border-color:transparent;font-weight:800}
+`;
+document.head.appendChild(st);
+function el(){return document.querySelector(".nhero")}
+function build(){
+  const d=document.createElement("div");d.className="nhero";
+  d.innerHTML='<div class="nht"><span class="nhg"></span><span class="nhj"></span></div><div class="nhc"><b class="nhd">--:--</b><small class="nhs">باقي</small></div><div class="nhl"></div><div class="nhp"><i style="width:0%"></i></div><div class="nhb"><button data-nh="athkar">أذكار</button><button data-nh="quran">القرآن</button></div>';
+  return d;
+}
+function hijri(){
+  try{return new Intl.DateTimeFormat("ar-EG-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(new Date())}catch(e){return""}
+}
+function greet(){const h=new Date().getHours();return h<12?"صباح الخير":h<17?"نهارك سعيد":h<20?"مساء الخير":"ليلة هادية"}
+function fmt(ts){try{return new Date(ts).toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"})}catch(e){return""}}
+function tick(){
+  const p=window.__p;const box=el();if(!p||!box||typeof p.pT!=="function")return;
+  try{
+    const now=Date.now();let t=p.pT(new Date());let nk=null;
+    for(const k of ORD){if(t[k]>now){nk=k;break}}
+    if(!nk){t=p.pT(new Date(now+864e5));nk="fajr"}
+    const target=t[nk];
+    let prev=0;for(const k of ORD){if(t[k]<=now)prev=t[k]}
+    if(!prev)prev=target-6*36e5;
+    const left=Math.max(0,target-now);
+    const hh=Math.floor(left/36e5),mm=Math.floor(left%36e5/6e4),ss=Math.floor(left%6e4/1e3);
+    const two=n=>String(n).padStart(2,"0");
+    let dgt;try{dgt=(two(hh)+":"+two(mm)+":"+two(ss)).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])}catch(e){dgt=two(hh)+":"+two(mm)}
+    const q=s=>box.querySelector(s);
+    if(q(".nhg").textContent!==greet())q(".nhg").textContent=greet();
+    if(q(".nhj").textContent!==hijri())q(".nhj").textContent=hijri();
+    if(q(".nhd").textContent!==dgt)q(".nhd").textContent=dgt;
+    const lab="باقي على "+NM[nk]+" · "+fmt(target);
+    if(q(".nhl").textContent!==lab)q(".nhl").textContent=lab;
+    const pc=Math.min(100,Math.max(0,Math.round((now-prev)/(target-prev)*100)));
+    q(".nhp i").style.width=pc+"%";
+  }catch(e){}
+}
+function mount(){
+  const v=document.getElementById("v-home");if(!v)return;
+  const w=v.querySelector(".w")||v;
+  const hero2=w.querySelector(".hero2");
+  if(!el()){
+    const n=build();
+    w.insertBefore(n,w.firstChild);
+    if(hero2){const one=w.querySelector(".one");if(one&&one.nextSibling)w.insertBefore(hero2,one.nextSibling);else w.appendChild(hero2)}
+  }
+  tick();
+}
+document.addEventListener("click",function(e){
+  const b=e.target.closest&&e.target.closest("[data-nh]");if(!b)return;
+  e.preventDefault();
+  const k=b.getAttribute("data-nh");
+  try{if(navigator.vibrate)navigator.vibrate(9)}catch(x){}
+  try{
+    if(k==="athkar"){A.aztab&&A.aztab("m");A.show&&A.show("athkar")}
+    else{A.show&&A.show("quran")}
+  }catch(x){}
+},true);
+setInterval(mount,1200);setInterval(tick,1000);
+})();
+
+</script>
 </body></html>
