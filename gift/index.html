@@ -3143,8 +3143,8 @@ const ins=()=>{
   const a=document.createElement("a");a.className="sl-after";a.href="#athkar";
   a.innerHTML='<span class="ic">📿</span><span style="flex:1"><b>أذكار بعد الصلاة</b><small>التسبيح والاستغفار وآية الكرسي بعد كل صلاة</small></span><span style="opacity:.5">‹</span>';
   a.addEventListener("click",()=>{
-    const go=()=>{const b=document.querySelector('.az2-tabs button[data-c="d"]');if(b){b.click();return true}return false};
-    setTimeout(()=>{if(!go())setTimeout(()=>{if(!go()){try{A.aztab("d")}catch(e){}}},700)},650);
+    const go=()=>{const b=document.querySelector('.az2-tabs button[data-c="p"]');if(b){b.click();return true}return false};
+    setTimeout(()=>{if(!go())setTimeout(()=>{if(!go()){try{A.aztab("p")}catch(e){}}},700)},650);
   });
   const lst=s.querySelector(".sl-list");
   if(lst&&lst.parentNode)lst.parentNode.insertBefore(a,lst.nextSibling);else s.appendChild(a);
@@ -3152,6 +3152,31 @@ const ins=()=>{
 const oRr=window.rr;window.rr=function(){const r=oRr.apply(this,arguments);try{ins()}catch(e){}return r};
 const oShow=window.show;window.show=function(){const r=oShow.apply(this,arguments);setTimeout(()=>{try{ins()}catch(e){}},150);return r};
 setInterval(ins,2500);
+})();
+</script>
+
+<script id="ph48">
+(()=>{
+if(window.__d48)return;window.__d48=1;
+const FIX={d:"دعاء الكرب",p:"بعد الصلاة",w:"استيقاظ",k:"أدعية"};
+const apply=()=>{
+  try{
+    const C=window.__CATS||[];
+    C.forEach(c=>{if(FIX[c[0]])c[1]=FIX[c[0]]});
+    document.querySelectorAll('.az2-tabs button[data-c]').forEach(b=>{
+      const t=FIX[b.dataset.c];if(t&&b.textContent.trim()!==t)b.textContent=t;
+    });
+    const on=document.querySelector('.az2-tabs button.on[data-c]');
+    if(on&&FIX[on.dataset.c]){
+      const meta=document.querySelector('#v-athkar .az2-meta b');
+      if(meta&&meta.textContent.trim()!==FIX[on.dataset.c])meta.textContent=FIX[on.dataset.c];
+    }
+  }catch(e){}
+};
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('.az2-tabs button'))setTimeout(apply,40)},true);
+try{const s=document.getElementById('v-athkar');new MutationObserver(()=>apply()).observe(s,{childList:true,subtree:true})}catch(e){}
+setInterval(apply,1800);
+apply();
 })();
 </script>
 
