@@ -2419,7 +2419,7 @@ function task(){
 }
 function card(){
   const [c,nm,sub,ic]=task();
-  return '<a class="one" href="#athkar" data-azc="'+c+'"><span class="oi"><svg viewBox="0 0 24 24"><use href="#'+ic+'"/></svg></span><span class="ot"><small>حاجة واحدة تعملها دلوقتي</small><b>'+nm+'</b><em>'+sub+'</em></span><span class="oa">›</span></a>';
+  return '<a class="one" href="#athkar" data-azc="'+c+'"><span class="oi"><svg viewBox="0 0 24 24"><use href="#'+ic+'"/></svg></span><span class="ot"><small>حاجة واحدة تعملها دلوقتي</small><b>'+nm+'</b><em>'+sub+'</em></span><span class="oa">‹</span></a>';
 }
 try{
   const oh=R.home;
@@ -2442,5 +2442,17 @@ document.addEventListener("click",function(e){
 },true);
 })();
 
+</script>
+<script id="ph37">
+(()=>{
+if(window.__d37)return;window.__d37=1;
+function kill(){
+  const t=document.getElementById("ts");if(!t)return;
+  const s=(t.textContent||"");
+  if(/المصحف كله|فشل التحميل، جرّب تاني/.test(s)){t.textContent="";t.classList.remove("on");t.removeAttribute("popover");t.style.display="none";setTimeout(()=>{t.style.display=""},60)}
+}
+document.addEventListener("DOMContentLoaded",()=>{const t=document.getElementById("ts");if(t)new MutationObserver(kill).observe(t,{childList:true,characterData:true,subtree:true})});
+if(document.readyState!=="loading"){const t=document.getElementById("ts");if(t)new MutationObserver(kill).observe(t,{childList:true,characterData:true,subtree:true})}
+})();
 </script>
 </body></html>
