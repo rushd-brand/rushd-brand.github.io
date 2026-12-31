@@ -2455,4 +2455,64 @@ document.addEventListener("DOMContentLoaded",()=>{const t=document.getElementByI
 if(document.readyState!=="loading"){const t=document.getElementById("ts");if(t)new MutationObserver(kill).observe(t,{childList:true,characterData:true,subtree:true})}
 })();
 </script>
+<script id="ph38">
+(()=>{
+if(window.__d38)return;window.__d38=1;
+const st=document.createElement("style");st.id="d38";st.textContent=`
+.wr{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:18px;margin:0 0 12px;background:linear-gradient(150deg,#FFFDF9,#F6EFE3);border:1px solid rgba(60,122,87,.24);box-shadow:0 4px 14px rgba(60,45,25,.06)}
+.wr .wt{flex:1;min-width:0}
+.wr b{display:block;font-size:13.5px;font-weight:800;color:#2a2320}
+.wr small{display:block;font-size:11.5px;color:#7d6c58;margin-top:2px}
+.wr .wb{height:7px;border-radius:99px;background:rgba(60,122,87,.14);margin-top:7px;overflow:hidden}
+.wr .wb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3C7A57,#6FA97F);transition:width .35s ease}
+.wr .wn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#2F5F45;background:conic-gradient(#3C7A57 calc(var(--p,0)*1%),rgba(60,122,87,.14) 0);flex:0 0 auto;position:relative}
+.wr .wn span{width:36px;height:36px;border-radius:50%;background:#FFFDF9;display:grid;place-items:center}
+html.dk .wr{background:linear-gradient(150deg,#2C2622,#241F1C);border-color:rgba(127,184,148,.28)}
+html.dk .wr b{color:#F2EADC}html.dk .wr small{color:#BCAD99}
+html.dk .wr .wn span{background:#241F1C}
+`;
+document.head.appendChild(st);
+function parse(p){const m=(p.textContent||"").match(/(\d+)\s*من\s*(\d+)/);return m?[+m[1],+m[2]]:null}
+function upd(){
+  try{
+    const v=document.getElementById("v-athkar");if(!v)return;
+    const pills=[...v.querySelectorAll(".az-pill")];if(!pills.length)return;
+    let done=0;
+    pills.forEach(p=>{const x=parse(p);if(x&&x[1]&&x[0]>=x[1])done++});
+    const tot=pills.length;const pc=Math.round(done/tot*100);
+    let w=v.querySelector(".wr");
+    if(!w){
+      w=document.createElement("div");w.className="wr";
+      w.innerHTML='<div class="wt"><b>ورد النهاردة</b><small></small><div class="wb"><i></i></div></div><div class="wn"><span>0%</span></div>';
+      const host=v.querySelector(".w")||v;host.insertBefore(w,host.firstChild);
+    }
+    w.querySelector("small").textContent=done+" من "+tot+" خلصت";
+    w.querySelector(".wb i").style.width=pc+"%";
+    w.querySelector(".wn").style.setProperty("--p",pc);
+    w.querySelector(".wn span").textContent=pc+"%";
+  }catch(e){}
+}
+try{
+  const o=A.azc;
+  A.azc=function(v,el){
+    const r=o.apply(this,arguments);
+    try{
+      const x=parse(el);
+      if(navigator.vibrate){
+        if(x&&x[1]&&x[0]>=x[1])navigator.vibrate([16,55,22]);else navigator.vibrate(8);
+      }
+    }catch(e){}
+    setTimeout(upd,60);
+    return r;
+  };
+}catch(e){}
+const obs=new MutationObserver(function(){if(window.__wu)return;window.__wu=1;setTimeout(function(){window.__wu=0;upd()},120)});
+document.addEventListener("DOMContentLoaded",function(){
+  const v=document.getElementById("v-athkar");
+  if(v){obs.observe(v,{childList:true,subtree:true});upd()}
+});
+if(document.readyState!=="loading"){const v=document.getElementById("v-athkar");if(v){obs.observe(v,{childList:true,subtree:true});upd()}}
+})();
+
+</script>
 </body></html>
