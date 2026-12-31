@@ -308,7 +308,7 @@ body.tfull #hd,body.tfull #tb{display:none!important}body.tfull #app{padding-top
 <div id="gleg"><p class="gsb">الكود اللي جوه نوتتك هو مفتاحك. اكتبه وادخل.</p>
 <label class="glb" for="lc">كود حسابك</label>
 <input class="fx gcode" id="lc" placeholder="RSH-XXXX-XXXX" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" maxlength="20">
-<button id="lb">ادخل بملاحظاتي</button>
+<button id="lb">ادخل</button>
 <p class="gl"><a href="#" id="gtb">معنديش حساب لسه · ادخل بإيميلك</a></p></div>
 <div id="ga1" hidden><p>ادخل بإيميلك، هنبعتلك كود من ٦ أرقام. من غير كلمة سر.</p>
 <input class="fx" id="ae1" type="email" inputmode="email" placeholder="إيميلك" autocomplete="email" dir="ltr">
@@ -690,7 +690,7 @@ const NQ=["إيه الحاجة اللي لو عملتها النهارده هت�
 const nbD=()=>g("nbd",[]),wk=()=>Math.floor(Date.now()/6048e5),nbQ=()=>NQ[Math.floor(Date.now()/864e5)%NQ.length],nbS=()=>{const d=nbD();let s=0,i=d.includes(dk())?0:1;while(d.includes(dk(i))){s++;i++}return s},nbE=()=>({t:["","",""],d:[0,0,0]});
 const nbT=(i,v)=>{const a=g("nbt",{}),t=a[dk()]||nbE();t.t[i]=v;a[dk()]=t;sv("nbt",a)};
 R.nb=()=>{const d=nbD(),td=dk(),T=g("nbt",{})[td]||nbE(),W=g("nbw",{}),w=W[wk()]||[],G=g("nbg",[]),ok=d.includes(td);
-return `<div class="w"><div class="hd"><h2>ملاحظاتي</h2><p>الموقع بيكمّل نوتتك الورق: اكتب في ملاحظاتك، وسجّل هنا عشان تكمل السلسلة وتجمع نقاط.</p></div><div class="grid">
+return `<div class="w"><div class="hd"><h2>ملاحظاتي</h2><p>رشد بيكمّل يومك: سجّل هنا كل يوم عشان تكمل السلسلة وتجمع نقاط.</p></div><div class="grid">
 <div class="card hero"><small>سلسلة رشد</small><div class="big" style="color:#fff">${nbS()} 🔥</div><p class="mut">يوم ورا بعض كتبت فيهم في نوتتك</p><div class="dots7">${[6,5,4,3,2,1,0].map(i=>`<i style="${d.includes(dk(i))?"background:#fff;border-color:#fff":"border-color:#ffffff66"}"></i>`).join("")}</div></div>
 <div class="card"><h3>سؤال النهارده</h3><p class="q">«${nbQ()}»</p><p class="mut">اكتب إجابتك في صفحة النهارده في ملاحظاتك، وبعدين دوس.</p><button data-a="nbdone" ${ok?"disabled":""}>${ok?"كتبتها ✓":"كتبتها في ملاحظاتك"}</button></div>
 <div class="card"><h3>أهم ٣ حاجات النهارده</h3>${[0,1,2].map(i=>`<div class="ti${T.d[i]?" d":""}"><input type="checkbox" ${T.d[i]?"checked":""} data-a="nbck" data-v="${i}"><input class="fx" value="${esc(T.t[i])}" placeholder="مهمة ${i+1}" oninput="nbT(${i},this.value)"></div>`).join("")}<p class="mut">اكتبهم في ملاحظاتك الأول، وبعدين علّم اللي خلصته.</p></div>
@@ -2120,6 +2120,32 @@ try{
    }catch(e){}
    return h;
  };
+}catch(e){}
+})();
+
+</script>
+<script id="ph26">
+(()=>{
+if(window.__d26)return;window.__d26=1;
+const st=document.createElement("style");st.id="d26";st.textContent=`
+#gate{background:linear-gradient(160deg,rgba(30,20,14,.86),rgba(58,38,26,.72) 46%,rgba(92,60,38,.5)),url(a/mosque.jpg) center/cover no-repeat!important}
+#gate .gc{background:rgba(255,250,242,.93);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:30px;padding:26px 20px 22px;box-shadow:0 26px 60px rgba(20,12,8,.4),inset 0 0 0 1px rgba(255,255,255,.5)}
+#gate .gc svg{width:150px;height:auto;margin:0 auto 6px;display:block}
+#gate h1{font-size:23px;letter-spacing:-.3px;margin:6px 0 4px}
+#gate .gsb{font-size:13.5px;line-height:1.7;opacity:.85}
+#gate .gcode{font-size:19px;letter-spacing:2px;text-align:center;padding:15px;border-radius:16px;background:#fff;border:1.5px solid rgba(125,90,68,.28)}
+#gate button{width:100%;padding:15px;font-size:16.5px;border-radius:16px;background-image:linear-gradient(160deg,#5A3B28,#3E2A1E)!important;box-shadow:0 10px 22px rgba(62,42,30,.28)}
+#gate .gl{text-align:center;font-size:13px;opacity:.85;margin-top:10px}
+#spl{background:linear-gradient(160deg,#2A1B12,#3E2A1E 60%,#5A3B28)!important}
+#spl p{color:#F5D9A8!important;opacity:.9;letter-spacing:.4px}
+html.dk #gate .gc{background:rgba(30,22,16,.94);box-shadow:0 26px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(201,165,126,.2)}
+html.dk #gate .gcode{background:#241C16;color:#F2E7D9;border-color:rgba(201,165,126,.3)}
+`;
+document.head.appendChild(st);
+/* drop the duplicate quran photo band (continue card already carries a photo) */
+try{
+ const oq=R.quran;
+ R.quran=()=>{let h=oq();try{h=h.replace(/<div class="pband" style="height:118px">[\s\S]*?<\/div>/,"")}catch(e){}return h};
 }catch(e){}
 })();
 
