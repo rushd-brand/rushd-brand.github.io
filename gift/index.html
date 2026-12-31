@@ -739,7 +739,7 @@ let pt="today",pm=null,nq="",ned=-1,TAB=[["today","🏠 اليوم"],["pomo","�
 const PN=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
 const tip=["قاعدة الدقيقتين: أي مهمة أقل من دقيقتين اعملها فوراً.","كل الضفدعة: ابدأ بأصعب مهمة في يومك.","٨٠/٢٠: ٢٠٪ من مجهودك بتجيب ٨٠٪ من النتيجة. اعرفها وركّز عليها.","التجميع: لمّ المهام المتشابهة (ردود، مكالمات) في وقت واحد.","حدّد ٣ مهام بس للنهارده. الباقي إضافي.","التركيز العميق: شيل الموبايل من قدامك ٢٥ دقيقة.","راجع يومك بالليل خمس دقايق وجهّز بكرة."];
 const loc=()=>PK("loc",{lat:31.2,lng:29.92,n:"الإسكندرية"});
-function pT(dt){const l=loc(),R=Math.PI/180,tz=-dt.getTimezoneOffset()/60,d=Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())/864e5-10957,q=(357.529+.98560028*d)%360,L=(280.459+.98564736*d)%360,lm=L+1.915*Math.sin(q*R)+.02*Math.sin(2*q*R),e=23.439-4e-7*d,dc=Math.asin(Math.sin(e*R)*Math.sin(lm*R)),ra=((Math.atan2(Math.cos(e*R)*Math.sin(lm*R),Math.cos(lm*R))/R/15)+24)%24,eq=(((L/15-ra)%24)+36)%24-12,nn=12+tz-l.lng/15-eq,ha=a=>Math.acos((Math.sin(a*R)-Math.sin(l.lat*R)*Math.sin(dc))/(Math.cos(l.lat*R)*Math.cos(dc)))/R/15,ac=Math.atan(1/(1+Math.tan(Math.abs(l.lat*R-dc))))/R,o=PK("poff",0)/60,b=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()).getTime(),T=h=>b+(h+o)*36e5;return{fajr:T(nn-ha(-19.5)),sunrise:T(nn-ha(-.833)),dhuhr:T(nn+.02),asr:T(nn+ha(ac)),maghrib:T(nn+ha(-.833)),isha:T(nn+ha(-17.5))}}
+function pT(dt){const l=loc(),R=Math.PI/180,tz=-dt.getTimezoneOffset()/60,d=Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())/864e5-10957,q=(357.529+.98560028*d)%360,L=(280.459+.98564736*d)%360,lm=L+1.915*Math.sin(q*R)+.02*Math.sin(2*q*R),e=23.439-4e-7*d,dc=Math.asin(Math.sin(e*R)*Math.sin(lm*R)),ra=((Math.atan2(Math.cos(e*R)*Math.sin(lm*R),Math.cos(lm*R))/R/15)+24)%24,eq=(((L/15-ra)%24)+36)%24-12,nn=12+tz-l.lng/15-eq,ha=a=>Math.acos((Math.sin(a*R)-Math.sin(l.lat*R)*Math.sin(dc))/(Math.cos(l.lat*R)*Math.cos(dc)))/R/15,ac=Math.atan(1/((+localStorage.rs_asr||1)+Math.tan(Math.abs(l.lat*R-dc))))/R,o=PK("poff",0)/60,b=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()).getTime(),T=h=>b+(h+o)*36e5;return{fajr:T(nn-ha(-(+localStorage.rs_fajr||19.5))),sunrise:T(nn-ha(-.833)),dhuhr:T(nn+.02),asr:T(nn+ha(ac)),maghrib:T(nn+ha(-.833)),isha:T(nn+ha(-(+localStorage.rs_isha||17.5)))}}
 function nxt(){const n=Date.now(),t=pT(new Date());let a=PN.map(([k,v])=>[k,v,t[k]]).find(x=>x[2]>n);if(!a)a=["fajr","الفجر",pT(new Date(n+864e5)).fajr];return a}
 const cdn=ms=>{const s=Math.max(0,Math.round(ms/1e3));return pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60)};
 const hj=()=>{const o={};new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric"}).formatToParts(new Date()).forEach(x=>o[x.type]=+x.value);return o};
@@ -2512,6 +2512,52 @@ document.addEventListener("DOMContentLoaded",function(){
   if(v){obs.observe(v,{childList:true,subtree:true});upd()}
 });
 if(document.readyState!=="loading"){const v=document.getElementById("v-athkar");if(v){obs.observe(v,{childList:true,subtree:true});upd()}}
+})();
+
+</script>
+<script id="ph39">
+(()=>{
+if(window.__d39)return;window.__d39=1;
+const st=document.createElement("style");st.id="d39";st.textContent=`
+.pmc{padding:14px 15px;border-radius:18px;margin:12px 0 0;background:var(--card,#FFFDF9);border:1px solid rgba(60,122,87,.18)}
+.pmc h4{margin:0 0 4px;font-size:14px;font-weight:800}
+.pmc p{margin:0 0 10px;font-size:11.5px;color:var(--mut)}
+.pmc .pms{display:flex;flex-wrap:wrap;gap:7px}
+.pmc button{padding:8px 12px;border-radius:12px;border:1px solid rgba(60,122,87,.28);background:transparent;color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer}
+.pmc button.on{background:linear-gradient(150deg,#3C7A57,#2F5F45);color:#F4FAF3;border-color:transparent;font-weight:700}
+html.dk .pmc{background:#2C2622;border-color:rgba(127,184,148,.25)}
+`;
+document.head.appendChild(st);
+const M={eg:[19.5,17.5,"مصر (الهيئة المصرية)"],mwl:[18,17,"رابطة العالم الإسلامي"],kar:[18,18,"كراتشي"],dub:[18.2,18.2,"دبي / الخليج"]};
+function cur(){const f=+localStorage.rs_fajr||19.5,i=+localStorage.rs_isha||17.5;for(const k in M){if(Math.abs(M[k][0]-f)<.05&&Math.abs(M[k][1]-i)<.05)return k}return "eg"}
+function html(){
+  const c=cur(),a=+localStorage.rs_asr||1;
+  return '<div class="pmc"><h4>طريقة حساب المواقيت</h4><p>لو المواقيت مش مظبوطة مع مسجدك، غيّر الطريقة والفرق هيظهر على طول.</p><div class="pms">'+
+    Object.keys(M).map(k=>'<button data-pm="'+k+'" class="'+(k===c?'on':'')+'">'+M[k][2]+'</button>').join('')+
+    '</div><div class="pms" style="margin-top:9px"><button data-pa="1" class="'+(a===1?'on':'')+'">العصر: الجمهور</button><button data-pa="2" class="'+(a===2?'on':'')+'">العصر: الحنفي</button></div></div>';
+}
+function mount(){
+  const v=document.getElementById("v-salah");if(!v)return;
+  if(v.querySelector(".pmc"))return;
+  const host=v.querySelector(".w")||v;
+  const d=document.createElement("div");d.innerHTML=html();
+  host.appendChild(d.firstChild);
+}
+document.addEventListener("click",function(e){
+  const b=e.target.closest&&e.target.closest("[data-pm],[data-pa]");
+  if(!b)return;
+  if(b.hasAttribute("data-pm")){
+    const m=M[b.getAttribute("data-pm")];
+    localStorage.rs_fajr=m[0];localStorage.rs_isha=m[1];
+  }else{
+    localStorage.rs_asr=b.getAttribute("data-pa");
+  }
+  try{if(navigator.vibrate)navigator.vibrate(10)}catch(x){}
+  const box=b.closest(".pmc");
+  if(box){box.outerHTML=html()}
+  setTimeout(function(){try{A.show("salah")}catch(x){}setTimeout(mount,120)},60);
+},true);
+setInterval(mount,1500);
 })();
 
 </script>
