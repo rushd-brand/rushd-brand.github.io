@@ -5289,7 +5289,7 @@ if(window.__d80)return;window.__d80=1;
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>';
 function fix(){
   const sec=document.getElementById("v-quran");if(!sec||!sec.classList.contains("on"))return;
-  const p=sec.querySelector(".grid > .empty");
+  let p=null;sec.querySelectorAll(".empty").forEach(x=>{if(!p&&/مفيش سور مفضلة/.test(x.textContent||""))p=x});
   if(p&&!p.dataset.q80&&/مفيش سور مفضلة/.test(p.textContent||"")){
     const d=document.createElement("div");d.className="q80e";d.dataset.q80="1";
     d.innerHTML='<span class="q80i">'+STAR+'</span><b>لسه مفيش سور في المفضلة</b>'
