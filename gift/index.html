@@ -2322,4 +2322,22 @@ document.head.appendChild(st);
 })();
 
 </script>
+<script id="ph33">
+(()=>{
+if(window.__d33)return;window.__d33=1;
+const st=document.createElement("style");st.id="d33";st.textContent="#v-quran .qs{cursor:pointer}\n#v-quran .qs:active{transform:scale(.99)}";
+document.head.appendChild(st);
+document.addEventListener("click",function(e){
+  try{
+    const card=e.target.closest&&e.target.closest("#v-quran .qs");
+    if(!card)return;
+    if(e.target.closest("button"))return;
+    const b=card.querySelector('[data-a="qplay"]');
+    const n=b?parseInt(b.getAttribute("data-v"),10):0;
+    if(n&&window.A&&typeof A.qgo==="function"){e.preventDefault();e.stopPropagation();A.qgo(n)}
+  }catch(x){}
+},true);
+})();
+
+</script>
 </body></html>
