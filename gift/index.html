@@ -3290,4 +3290,42 @@ clean3();
 })();
 </script>
 
+<script id="ph52">
+(()=>{
+if(window.__d52)return;window.__d52=1;
+const ST=document.createElement("style");ST.id="d52css";ST.textContent=`
+/* deen hub tiles: cream cards, readable ink */
+#v-deen .ht,#v-deen button.ht{background-image:linear-gradient(160deg,#FFFDF9,#F5E9D8)!important;color:#3E2A1E!important;border:1px solid #E6D5BE!important;box-shadow:0 10px 24px rgba(125,90,68,.10)!important}
+#v-deen .ht b{color:#3E2A1E!important;font-weight:800}
+#v-deen .ht small{color:#8A7358!important}
+#v-deen .ht .he{filter:none}
+html.dk #v-deen .ht,html.dk #v-deen button.ht{background-image:linear-gradient(160deg,#2A2018,#1F1710)!important;color:#F2E4D2!important;border-color:#3D2F24!important}
+html.dk #v-deen .ht b{color:#F5E6D0!important}
+html.dk #v-deen .ht small{color:#B39D84!important}
+/* profile: brand links, no blue, no underline */
+#v-me a{color:#7D5A44!important;text-decoration:none!important;border-bottom:0!important}
+#v-me a:hover{color:#5A3B28!important}
+html.dk #v-me a{color:#D8B993!important}
+#v-me button[data-a="adel"]{color:#7D5A44!important;border-color:#C9A57E!important}
+/* status chip in header: brand instead of red */
+.st-off,.offline,[class*="offline"]{background:#7D5A4422!important;color:#7D5A44!important;border-color:#C9A57E!important}
+html.dk .st-off,html.dk .offline,html.dk [class*="offline"]{background:#C9A57E22!important;color:#D8B993!important}
+`;
+document.head.appendChild(ST);
+const fix=()=>{
+  try{
+    document.querySelectorAll('span,b,em,small,div').forEach(e=>{
+      if(e.children.length===0&&/^\s*غير متصل\s*$/.test(e.textContent||"")){
+        const p=e.parentElement;
+        [e,p].forEach(x=>{if(x){x.style.setProperty("background","#7D5A4422","important");x.style.setProperty("color","#7D5A44","important");x.style.setProperty("border-color","#C9A57E","important")}});
+      }
+    });
+  }catch(e){}
+};
+const oRr=window.rr;window.rr=function(){const r=oRr.apply(this,arguments);setTimeout(fix,60);return r};
+setInterval(fix,1500);
+fix();
+})();
+</script>
+
 </body></html>
