@@ -300,6 +300,7 @@ body.tfull #hd,body.tfull #tb{display:none!important}body.tfull #app{padding-top
 .dk #bkb{background:#1E1410}.dk #bkb button{background:#2A1D16}
 @media(max-width:380px){.hubg{gap:8px}.ht{padding:12px;min-height:96px}}
 </style>
+<link rel="preload" as="image" href="a/mosque.webp" fetchpriority="high">
 </head><body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="wm" viewBox="0 0 1180 530"><path fill="currentColor" fill-rule="evenodd" d="M1086 160L1082 164L1058 203L1074 222L1094 250L1114 288L1122 314L1122 333L1119 344L1107 367L1091 387L1067 409L1040 428L1002 448L980 457L933 471L910 475L949 515L981 507L1013 495L1040 482L1069 464L1095 443L1113 424L1132 397L1141 378L1149 353L1153 327L1153 294L1146 257L1137 233L1120 202L1100 175ZM22 325L25 338L35 354L41 359L60 367L74 370L98 372L179 371L217 364L241 352L253 339L259 327L263 313L263 307L265 306L292 335L305 345L325 357L344 365L368 371L408 372L421 370L444 363L472 347L488 334L507 315L541 277L551 271L559 271L564 277L570 318L575 332L584 347L595 358L615 369L629 372L652 372L676 365L691 355L704 341L712 329L728 297L740 278L748 271L760 270L766 273L773 280L808 329L818 340L836 355L862 368L882 372L903 372L920 369L940 360L951 352L962 341L969 331L978 310L982 291L982 269L979 251L973 231L958 199L940 172L918 148L894 187L893 191L916 220L934 252L942 278L942 294L939 304L930 315L920 321L911 324L884 325L871 321L859 314L838 294L810 256L790 235L777 227L761 223L745 224L725 233L709 250L674 309L662 320L653 324L631 324L621 319L611 309L604 297L598 280L591 238L584 228L574 224L557 224L542 228L534 232L516 245L461 300L443 313L429 320L405 326L382 326L370 324L344 315L329 306L300 279L286 260L265 223L247 184L217 104L210 80L208 80L173 113L173 117L186 154L221 236L232 266L236 284L236 295L231 308L218 317L190 323L166 325L90 324L72 320L64 316L57 309L54 301L54 290L56 282L30 281L23 304ZM767 76L761 80L742 100L740 104L740 110L762 133L768 137L771 137L776 134L793 117L799 109L799 104L796 99L777 80L771 76ZM694 76L667 103L667 110L693 136L698 137L722 115L726 108L726 103L703 79L698 76ZM730 13L703 40L702 44L706 51L730 74L735 74L753 58L760 50L763 43L760 37L737 14Z"/></symbol></defs></svg>
 <canvas id="fx"></canvas><div id="cur"></div>
@@ -1976,7 +1977,7 @@ setTimeout(()=>fixNums(document),900);
 if(window.__d22)return;window.__d22=1;
 const sty=document.createElement("style");sty.id="d22";sty.textContent=`
 /* real photography */
-.hero2{background:linear-gradient(150deg,rgba(38,24,16,.86) 0%,rgba(62,39,26,.68) 46%,rgba(92,60,38,.46) 100%),url(a/hall.jpg) center 32%/cover no-repeat!important}
+.hero2{background:linear-gradient(150deg,rgba(38,24,16,.86) 0%,rgba(62,39,26,.68) 46%,rgba(92,60,38,.46) 100%),url(a/hall.webp) center 32%/cover no-repeat!important}
 .hero2:after{display:none!important}
 .hero2:before{background:linear-gradient(90deg,transparent,rgba(255,240,214,.10),transparent)}
 .h2top .av{background:rgba(255,246,234,.18)}
@@ -2009,13 +2010,13 @@ try{
  const oa=R.athkar;
  R.athkar=()=>{let h=oa();try{
    if(h.indexOf('class="pband"')<0&&h.indexOf('<div class="az-hero">')>-1){
-     h=h.replace('<div class="az-hero">','<div class="pband"><img src="a/mosque.jpg" alt=""><b>أذكارك اليومية<small>صباح · مساء · نوم · بعد الصلاة · كرب ودين</small></b></div><div class="az-hero">');
+     h=h.replace('<div class="az-hero">','<div class="pband"><img src="a/mosque.webp" alt=""><b>أذكارك اليومية<small>صباح · مساء · نوم · بعد الصلاة · كرب ودين</small></b></div><div class="az-hero">');
    }}catch(e){}return h};
 }catch(e){}
 try{
  const oq=R.quran;
  if(oq)R.quran=()=>{let h=oq();try{
-   if(h.indexOf('class="pband"')<0){h=h.replace('<div class="w">','<div class="w"><div class="pband" style="height:118px"><img src="a/quran.jpg" alt=""><b>القرآن الكريم<small>اقرأ وردك اليومي</small></b></div>')}
+   if(h.indexOf('class="pband"')<0){h=h.replace('<div class="w">','<div class="w"><div class="pband" style="height:118px"><img src="a/quran.webp" alt=""><b>القرآن الكريم<small>اقرأ وردك اليومي</small></b></div>')}
  }catch(e){}return h};
 }catch(e){}
 })();
@@ -2095,7 +2096,7 @@ try{
 if(window.__d25)return;window.__d25=1;
 const SN=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 const st=document.createElement("style");st.id="d25";st.textContent=`
-.qgo{position:relative;overflow:hidden;display:block;text-decoration:none;color:#FFF6EA;border-radius:24px;padding:16px;margin-bottom:14px;background:linear-gradient(150deg,rgba(38,26,18,.9),rgba(72,50,32,.72)),url(a/quran.jpg) center 40%/cover no-repeat;box-shadow:0 14px 32px rgba(46,31,24,.24)}
+.qgo{position:relative;overflow:hidden;display:block;text-decoration:none;color:#FFF6EA;border-radius:24px;padding:16px;margin-bottom:14px;background:linear-gradient(150deg,rgba(38,26,18,.9),rgba(72,50,32,.72)),url(a/quran.webp) center 40%/cover no-repeat;box-shadow:0 14px 32px rgba(46,31,24,.24)}
 .qgo small{display:block;font-size:11.5px;opacity:.8;margin-bottom:4px}
 .qgo b{display:block;font-size:19px;font-weight:800;letter-spacing:-.2px}
 .qgo span{display:block;font-size:12px;opacity:.85;margin-top:3px}
@@ -2128,7 +2129,7 @@ try{
 (()=>{
 if(window.__d26)return;window.__d26=1;
 const st=document.createElement("style");st.id="d26";st.textContent=`
-#gate{background:linear-gradient(160deg,rgba(30,20,14,.86),rgba(58,38,26,.72) 46%,rgba(92,60,38,.5)),url(a/mosque.jpg) center/cover no-repeat!important}
+#gate{background:linear-gradient(160deg,rgba(30,20,14,.86),rgba(58,38,26,.72) 46%,rgba(92,60,38,.5)),url(a/mosque.webp) center/cover no-repeat!important}
 #gate .gc{background:rgba(255,250,242,.93);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:30px;padding:26px 20px 22px;box-shadow:0 26px 60px rgba(20,12,8,.4),inset 0 0 0 1px rgba(255,255,255,.5)}
 #gate .gc svg{width:150px;height:auto;margin:0 auto 6px;display:block}
 #gate h1{font-size:23px;letter-spacing:-.3px;margin:6px 0 4px}
@@ -2155,13 +2156,13 @@ try{
 if(window.__d27)return;window.__d27=1;
 const st=document.createElement("style");st.id="d27";st.textContent=`
 /* notes + progress heroes */
-#v-nb .card.hero{background:linear-gradient(150deg,rgba(34,23,16,.92),rgba(64,44,29,.72) 55%,rgba(96,64,40,.5)),url(a/mosque.jpg) center 40%/cover no-repeat!important;border-radius:26px;box-shadow:0 16px 36px rgba(46,31,24,.26);color:#FFF6EA;border:0}
+#v-nb .card.hero{background:linear-gradient(150deg,rgba(34,23,16,.92),rgba(64,44,29,.72) 55%,rgba(96,64,40,.5)),url(a/mosque.webp) center 40%/cover no-repeat!important;border-radius:26px;box-shadow:0 16px 36px rgba(46,31,24,.26);color:#FFF6EA;border:0}
 #v-nb .card.hero small{color:rgba(255,246,234,.78)}
 #v-nb .card.hero .big{font-size:38px;letter-spacing:-1px}
 #v-nb .card.hero .mut{color:rgba(255,246,234,.75)}
 #v-nb .card.hero .dots7 i{border:1.5px solid rgba(255,246,234,.4)}
-.pg-hero{background:linear-gradient(150deg,rgba(32,22,15,.92),rgba(60,41,27,.72) 55%,rgba(92,60,38,.5)),url(a/hall.jpg) center 30%/cover no-repeat!important;border-radius:26px;box-shadow:0 16px 36px rgba(46,31,24,.26)}
-html.dk .pg-hero{background:linear-gradient(150deg,rgba(24,17,12,.94),rgba(46,31,21,.8)),url(a/hall.jpg) center 30%/cover no-repeat!important}
+.pg-hero{background:linear-gradient(150deg,rgba(32,22,15,.92),rgba(60,41,27,.72) 55%,rgba(92,60,38,.5)),url(a/hall.webp) center 30%/cover no-repeat!important;border-radius:26px;box-shadow:0 16px 36px rgba(46,31,24,.26)}
+html.dk .pg-hero{background:linear-gradient(150deg,rgba(24,17,12,.94),rgba(46,31,21,.8)),url(a/hall.webp) center 30%/cover no-repeat!important}
 /* progress badges */
 .pg-b{border-radius:20px!important}
 .pg-stat div{border-radius:16px}
@@ -2398,7 +2399,7 @@ setInterval(function(){
 (()=>{
 if(window.__d36)return;window.__d36=1;
 const st=document.createElement("style");st.id="d36";st.textContent=`
-.one{position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;padding:16px 16px;border-radius:22px;margin:0 0 14px;text-decoration:none;color:#FFF7EC;background:linear-gradient(140deg,rgba(30,22,16,.94),rgba(74,52,34,.86)),url(a/quran.jpg) center 45%/cover no-repeat;box-shadow:0 12px 28px rgba(46,31,24,.26)}
+.one{position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;padding:16px 16px;border-radius:22px;margin:0 0 14px;text-decoration:none;color:#FFF7EC;background:linear-gradient(140deg,rgba(30,22,16,.94),rgba(74,52,34,.86)),url(a/quran.webp) center 45%/cover no-repeat;box-shadow:0 12px 28px rgba(46,31,24,.26)}
 .one .oi{width:46px;height:46px;border-radius:15px;background:rgba(255,247,236,.16);display:grid;place-items:center;flex:0 0 auto;border:1px solid rgba(255,247,236,.22)}
 .one .oi svg{width:23px;height:23px;fill:none;stroke:#FFF7EC;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .one .ot{flex:1;min-width:0}
@@ -2575,7 +2576,7 @@ html.dk #v-athkar .az2-tabs button{background:rgba(44,38,34,.7);border-color:rgb
 #v-athkar .az2-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut);margin-bottom:7px}
 #v-athkar .az2-prog{height:6px;border-radius:99px;background:rgba(60,122,87,.14);overflow:hidden;margin-bottom:14px}
 #v-athkar .az2-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3C7A57,#78B389);transition:width .4s ease}
-#v-athkar .az2-card{position:relative;border-radius:26px;padding:20px 18px 18px;min-height:50vh;display:flex;flex-direction:column;color:#FFF6EA;background:linear-gradient(155deg,rgba(32,23,16,.93),rgba(78,55,36,.82)),url(a/hall.jpg) center/cover no-repeat;box-shadow:0 18px 40px rgba(46,31,24,.28);animation:azIn .34s cubic-bezier(.22,.9,.28,1)}
+#v-athkar .az2-card{position:relative;border-radius:26px;padding:20px 18px 18px;min-height:50vh;display:flex;flex-direction:column;color:#FFF6EA;background:linear-gradient(155deg,rgba(32,23,16,.93),rgba(78,55,36,.82)),url(a/hall.webp) center/cover no-repeat;box-shadow:0 18px 40px rgba(46,31,24,.28);animation:azIn .34s cubic-bezier(.22,.9,.28,1)}
 @keyframes azIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 #v-athkar .az2-n{font-size:11.5px;opacity:.7;margin-bottom:10px}
 #v-athkar .az2-txt{flex:1;font-size:18.5px;line-height:2.15;text-align:justify;white-space:pre-wrap;overflow-y:auto;max-height:44vh;padding-left:2px}
@@ -2742,7 +2743,7 @@ if(window.__d43)return;window.__d43=1;
 const NM={fajr:"الفجر",sunrise:"الشروق",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"};
 const ORD=["fajr","sunrise","dhuhr","asr","maghrib","isha"];
 const st=document.createElement("style");st.id="d43";st.textContent=`
-.nhero{position:relative;overflow:hidden;border-radius:26px;padding:18px 16px 16px;margin:0 0 12px;color:#FFF7EC;background:linear-gradient(160deg,rgba(30,21,15,.94),rgba(76,53,34,.84)),url(a/mosque.jpg) center 35%/cover no-repeat;box-shadow:0 16px 38px rgba(46,31,24,.3)}
+.nhero{position:relative;overflow:hidden;border-radius:26px;padding:18px 16px 16px;margin:0 0 12px;color:#FFF7EC;background:linear-gradient(160deg,rgba(30,21,15,.94),rgba(76,53,34,.84)),url(a/mosque.webp) center 35%/cover no-repeat;box-shadow:0 16px 38px rgba(46,31,24,.3)}
 .nhero .nht{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;opacity:.82}
 .nhero .nhc{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px}
 .nhero .nhc b{font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums}
