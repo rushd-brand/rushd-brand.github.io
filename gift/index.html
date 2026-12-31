@@ -1414,4 +1414,102 @@ try{rr()}catch(e){}
 })();
 </script>
 <script src="gift/rs-fx.js" defer></script>
+<script id="ph16">
+(()=>{
+if(window.__pg)return;window.__pg=1;
+const Q=s=>document.querySelector(s);
+const st=document.createElement("style");st.id="pgcss";st.textContent=`
+.pg-hero{background:linear-gradient(155deg,#7D5A44 0%,#5C3F2E 100%);color:#fff;border-radius:26px;padding:20px;display:flex;gap:16px;align-items:center;box-shadow:0 14px 34px #5c3f2e33;position:relative;overflow:hidden}
+.pg-hero::after{content:"";position:absolute;inset-inline-start:-40px;top:-60px;width:180px;height:180px;border-radius:50%;background:#ffffff14}
+.pg-ring{position:relative;width:104px;height:104px;flex:0 0 auto}
+.pg-ring svg{transform:rotate(-90deg);display:block}
+.pg-ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pg-ring .in b{font-size:26px;line-height:1;color:#fff}
+.pg-ring .in small{font-size:11px;color:#fff;opacity:.85;margin-top:3px}
+.pg-info{flex:1;min-width:0}
+.pg-info h3{margin:0 0 3px;font-size:19px;color:#fff}
+.pg-info p{margin:0 0 10px;font-size:13px;color:#fff;opacity:.85}
+.pg-bar{height:9px;border-radius:99px;background:#ffffff2b;overflow:hidden}
+.pg-bar i{display:block;height:100%;border-radius:99px;background:#F5E6D0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.pg-mini{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pg-chip{background:#ffffff1f;border-radius:99px;padding:5px 11px;font-size:12px;color:#fff}
+.pg-week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:12px}
+.pg-day{text-align:center;font-size:11px;color:var(--mut)}
+.pg-day i{display:flex;align-items:center;justify-content:center;height:38px;border-radius:14px;border:1px solid var(--line);margin-bottom:4px;font-style:normal;font-size:15px;transition:transform .25s,background .25s}
+.pg-day.on i{background:#7D5A44;border-color:#7D5A44;color:#fff;box-shadow:0 6px 14px #7d5a4433}
+.pg-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;margin-top:6px}
+.pg-b{position:relative;text-align:center;padding:14px 8px;border-radius:18px;border:1px solid var(--line);background:var(--card,#fff);transition:transform .25s,box-shadow .25s}
+.pg-b b{display:block;font-size:26px;margin-bottom:6px;line-height:1}
+.pg-b span{font-size:12px;display:block;line-height:1.35}
+.pg-b.on{box-shadow:0 8px 20px #7d5a4421;border-color:#7d5a4455}
+.pg-b.on:hover{transform:translateY(-3px)}
+.pg-b.off{opacity:.42;filter:grayscale(1)}
+.pg-b.off::after{content:"🔒";position:absolute;top:7px;inset-inline-end:9px;font-size:11px}
+.pg-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pg-head small{color:var(--mut);font-size:12px}
+.pg-num{font-size:32px;line-height:1;font-weight:700}
+.pg-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.pg-stat div{text-align:center;padding:10px 6px;border-radius:16px;background:var(--soft,#f7f1e8)}
+.pg-stat b{display:block;font-size:19px}
+.pg-stat span{font-size:11px;color:var(--mut)}
+@media(max-width:420px){.pg-hero{gap:12px;padding:16px}.pg-ring{width:92px;height:92px}}
+@media(prefers-reduced-motion:reduce){.pg-bar i,.pg-day i,.pg-b{transition:none}}
+`;
+document.head.appendChild(st);
+const dkOff=o=>{const d=new Date(Date.now()-o*864e5);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const WD=["ح","ن","ث","ر","خ","ج","س"];
+const active=k=>{try{const a=g("act",{});if(a[k])return true;if(nbD().includes(k))return true;const p=g("p_pd",{});if(p[k])return true;const hb=g("hab",[]);if(hb.some(x=>x.d.includes(k)))return true}catch(e){}return false};
+const best=()=>{const a=g("act",{}),ks=Object.keys(a).sort();let b=0,run=0,prev="";for(const k of ks){if(prev&&Math.round((new Date(k+"T00:00:00")-new Date(prev+"T00:00:00"))/864e5)===1)run++;else run=1;if(run>b)b=run;prev=k}return b};
+const badges=()=>{try{return ACH.map(a=>({i:a[0],n:a[1],on:!!a[2]()}))}catch(e){return[]}};
+const wkDays=()=>Array.from({length:7},(_,i)=>{const k=dkOff(6-i);const d=new Date(k+"T00:00:00");return{k,l:WD[d.getDay()],on:active(k)}});
+R.progress=()=>{
+  const x=XPv(),{l,p,nm}=lv(),nxt=100-p,bs=badges(),un=bs.filter(b=>b.on).length,st7=streak(),bst=best(),days=wkDays();
+  const C=2*Math.PI*44,off=C*(1-p/100);
+  const nbd=g("nbd",[]);const wkStart=dkOff(((new Date().getDay()+1)%7));const nbWeek=nbd.filter(d=>d>=wkStart).length;const nbGoal=4;
+  return `<div class="w">
+  <div class="hd"><h2>تقدمي</h2><p>كل خطوة صغيرة بتتحسب · ${new Date().toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"})}</p></div>
+  <div class="pg-hero">
+    <div class="pg-ring">
+      <svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true">
+        <circle cx="52" cy="52" r="44" fill="none" stroke="#ffffff33" stroke-width="9"/>
+        <circle cx="52" cy="52" r="44" fill="none" stroke="#F5E6D0" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>
+      </svg>
+      <div class="in"><b>${l+1}</b><small>المستوى</small></div>
+    </div>
+    <div class="pg-info">
+      <h3>${nm}</h3>
+      <p>${p>=100?"وصلت للمستوى الجاي 🎉":"باقي ${nxt} نقطة وتوصل للمستوى ${l+2}"}</p>
+      <div class="pg-bar"><i style="width:${Math.min(100,p)}%"></i></div>
+      <div class="pg-mini"><span class="pg-chip">⭐ ${x} نقطة</span><span class="pg-chip">🔥 ${st7} يوم ورا بعض</span><span class="pg-chip">🏅 ${un}/${bs.length} شارة</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="pg-head"><h3 style="margin:0">سلسلة الأسبوع</h3><small>أطول سلسلة: ${bst} يوم</small></div>
+    <div class="pg-week">${days.map(d=>`<div class="pg-day ${d.on?"on":""}"><i>${d.on?"🔥":"·"}</i>${d.l}</div>`).join("")}</div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="pg-head"><h3 style="margin:0">مهمة الأسبوع</h3><small>${nbWeek}/${nbGoal} أيام</small></div>
+    <p class="mut" style="margin:8px 0 10px">اكتب في نوتتك ٤ أيام من الأسبوع ده.</p>
+    <div class="pg-bar" style="background:#00000012"><i style="width:${Math.min(100,nbWeek/nbGoal*100)}%;background:#7D5A44"></i></div>
+    <div class="pg-stat">
+      <div><b>${st7}</b><span>سلسلة حالية</span></div>
+      <div><b>${bst}</b><span>أطول سلسلة</span></div>
+      <div><b>${un}</b><span>شارات مفتوحة</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="pg-head"><h3 style="margin:0">الشارات</h3><small>${un} من ${bs.length}</small></div>
+    <div class="pg-badges">${bs.map(b=>`<div class="pg-b ${b.on?"on":"off"}"><b>${b.i}</b><span>${esc(b.n)}</span></div>`).join("")}</div>
+  </div>
+  </div>`;
+};
+V.push("progress");BT.progress="تقدمي";
+const sec=document.createElement("section");sec.className="v";sec.id="v-progress";Q("#app").appendChild(sec);
+const oh=R.home;R.home=()=>oh().replace('<div class="w">',`<div class="w"><a class="card tile" href="#progress" style="margin-top:10px;display:flex;align-items:center;gap:12px"><span style="font-size:26px">🏆</span><span style="flex:1"><b>تقدمي</b><span class="mut" style="display:block;font-size:12px">مستواك ${lv().l+1} · ${XPv()} نقطة · ${badges().filter(b=>b.on).length} شارة</span></span><span class="mut">‹</span></a>`);
+const xc=Q("#xc");if(xc){xc.style.cursor="pointer";xc.title="تقدمي";xc.onclick=()=>{location.hash="#progress"}}
+})();
+</script>
 </body></html>
