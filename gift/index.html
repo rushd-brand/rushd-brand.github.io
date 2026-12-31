@@ -1478,7 +1478,7 @@ R.progress=()=>{
     </div>
     <div class="pg-info">
       <h3>${nm}</h3>
-      <p>${p>=100?"وصلت للمستوى الجاي 🎉":"باقي ${nxt} نقطة وتوصل للمستوى ${l+2}"}</p>
+      <p>${p>=100?"وصلت للمستوى الجاي 🎉":("باقي "+nxt+" نقطة وتوصل للمستوى "+(l+2))}</p>
       <div class="pg-bar"><i style="width:${Math.min(100,p)}%"></i></div>
       <div class="pg-mini"><span class="pg-chip">⭐ ${x} نقطة</span><span class="pg-chip">🔥 ${st7} يوم ورا بعض</span><span class="pg-chip">🏅 ${un}/${bs.length} شارة</span></div>
     </div>
@@ -1506,17 +1506,19 @@ R.progress=()=>{
   </div>
   </div>`;
 };
+const TILE=`<div class="w"><a class="card tile" href="#progress" style="margin-top:10px;display:flex;align-items:center;gap:12px"><span style="font-size:26px">🏆</span><span style="flex:1"><b>تقدمي</b><span class="mut" style="display:block;font-size:12px">مستواك ${lv().l+1} · ${XPv()} نقطة · ${badges().filter(b=>b.on).length} شارة</span></span><span class="mut">‹</span></a>`;
 const mk=()=>{const a=Q("#app");if(!a)return null;let sec=Q("#v-progress");if(!sec){sec=document.createElement("section");sec.className="v";sec.id="v-progress";a.appendChild(sec)}return sec};
+const wrapHome=()=>{if(!R.home||R.home.__pg)return;const oh=R.home;const nw=()=>oh().replace('<div class="w">',TILE);nw.__pg=1;R.home=nw};
 const setup=()=>{
   if(!V.includes("progress"))V.push("progress");BT.progress="تقدمي";
-  if(!window.__pgHome){window.__pgHome=1;const oh=R.home;R.home=()=>oh().replace('<div class="w">',`<div class="w"><a class="card tile" href="#progress" style="margin-top:10px;display:flex;align-items:center;gap:12px"><span style="font-size:26px">🏆</span><span style="flex:1"><b>تقدمي</b><span class="mut" style="display:block;font-size:12px">مستواك ${lv().l+1} · ${XPv()} نقطة · ${badges().filter(b=>b.on).length} شارة</span></span><span class="mut">‹</span></a>`)}
+  wrapHome();mk();
   const xc=Q("#xc");if(xc){xc.style.cursor="pointer";xc.title="تقدمي";xc.onclick=()=>{location.hash="#progress"}}
-  mk();
 };
-const oShow=window.show;window.show=function(){mk();const r=oShow.apply(this,arguments);const sec=Q("#v-progress");if(sec)sec.classList.toggle("on",vOf()==="progress");return r};
-const oRr=window.rr;window.rr=function(){mk();const r=oRr.apply(this,arguments);const sec=Q("#v-progress");if(sec)sec.classList.toggle("on",vOf()==="progress");return r};
-if(document.readyState==="complete"){setTimeout(()=>{setup();try{rr()}catch(e){}},400)}
-else window.addEventListener("load",()=>setTimeout(()=>{setup();try{rr()}catch(e){}},400));
+const oShow=window.show;window.show=function(){mk();wrapHome();return oShow.apply(this,arguments)};
+const oRr=window.rr;window.rr=function(){mk();wrapHome();return oRr.apply(this,arguments)};
+setup();
+if(document.readyState==="complete"){setTimeout(()=>{setup();try{rr()}catch(e){}},500)}
+else window.addEventListener("load",()=>setTimeout(()=>{setup();try{rr()}catch(e){}},500));
 })();
 </script>
 </body></html>
