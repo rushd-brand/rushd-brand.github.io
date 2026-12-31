@@ -3068,4 +3068,56 @@ setTimeout(()=>{try{hook();addBtn();tick()}catch(e){}},700);
 })();
 </script>
 
+<script id="ph46">
+(()=>{
+if(window.__d46)return;window.__d46=1;
+const Q=s=>document.querySelector(s);
+const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
+const AY=[
+ ["وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا","الطلاق","٢"],
+ ["فَإِنَّ مَعَ الْعُسْرِ يُسْرًا · إِنَّ مَعَ الْعُسْرِ يُسْرًا","الشرح","٥-٦"],
+ ["وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ","البقرة","١٨٦"],
+ ["أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ","الرعد","٢٨"],
+ ["وَقُل رَّبِّ زِدْنِي عِلْمًا","طه","١١٤"],
+ ["إِنَّ اللَّهَ مَعَ الصَّابِرِينَ","البقرة","١٥٣"],
+ ["وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ","هود","٨٨"],
+ ["لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا","البقرة","٢٨٦"],
+ ["وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ","الطلاق","٣"],
+ ["رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً","البقرة","٢٠١"],
+ ["وَأَقِمِ الصَّلَاةَ لِذِكْرِي","طه","١٤"],
+ ["لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ","إبراهيم","٧"]
+];
+const idx=()=>Math.floor(Date.now()/864e5)%AY.length;
+const ST=document.createElement("style");ST.id="d46css";ST.textContent=`
+@keyframes vIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+section.v.on{animation:vIn .4s cubic-bezier(.22,.9,.24,1) both}
+section.v.on > *{animation:vIn .5s cubic-bezier(.22,.9,.24,1) both}
+section.v.on > *:nth-child(2){animation-delay:.05s}
+section.v.on > *:nth-child(3){animation-delay:.09s}
+.ay-card{position:relative;overflow:hidden;border-radius:22px;padding:18px 18px 15px;margin-top:12px;color:#3E2A1E;background:linear-gradient(155deg,#FFF8EC,#F3E4CD);border:1px solid #e3cba8;box-shadow:0 10px 24px #7d5a4414}
+.ay-card:before{content:"﴿";position:absolute;inset-inline-start:14px;top:2px;font-size:40px;color:#c9a57e55;line-height:1}
+.ay-card p{margin:0 0 8px;font-size:16.5px;line-height:1.85;text-align:center;font-weight:600}
+.ay-card small{display:block;text-align:center;font-size:11.5px;color:#8a7358}
+.ay-card .go{position:absolute;inset-inline-end:14px;bottom:12px;font-size:11.5px;color:#7D5A44;text-decoration:none}
+html.dk .ay-card{background:linear-gradient(155deg,#2A2018,#1F1710);border-color:#3d2f24;color:#F2E4D2}
+html.dk .ay-card small{color:#b39d84}
+html.dk .ay-card .go{color:#D8B993}
+@media(prefers-reduced-motion:reduce){section.v.on,section.v.on > *{animation:none!important}}
+`;
+document.head.appendChild(ST);
+const card=()=>{const a=AY[idx()];return `<div class="ay-card"><p>﴿${a[0]}﴾</p><small>سورة ${a[1]} · آية ${a[2]}</small><a class="go" href="#quran">اقرأ وردك ›</a></div>`};
+const ins=()=>{
+  const h=Q("#v-home .w");if(!h||h.querySelector(".ay-card"))return;
+  const one=h.querySelector(".one"),hero2=h.querySelector(".hero2");
+  const d=document.createElement("div");d.innerHTML=card();
+  if(one&&one.parentNode===h)h.insertBefore(d.firstChild,one.nextSibling);
+  else if(hero2&&hero2.parentNode===h)h.insertBefore(d.firstChild,hero2.nextSibling);
+  else h.appendChild(d.firstChild);
+};
+const oRr=window.rr;window.rr=function(){const r=oRr.apply(this,arguments);try{ins()}catch(e){}return r};
+const oShow=window.show;window.show=function(){const r=oShow.apply(this,arguments);setTimeout(()=>{try{ins()}catch(e){}},120);return r};
+setTimeout(()=>{try{ins()}catch(e){}},900);
+})();
+</script>
+
 </body></html>
