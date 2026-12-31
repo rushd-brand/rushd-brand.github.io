@@ -5018,7 +5018,7 @@ function screen(){
         ${ticks()}
         <div class="q7-needle" id="q7n" style="transform:rotate(${rot.toFixed(1)}deg)">
           <div class="q7-arm"></div>
-          <div class="q7-kaaba"><svg width="30" height="30" viewBox="0 0 30 30"><rect x="4" y="8" width="22" height="17" rx="2.4" fill="#2B1E17" stroke="#E7C58C" stroke-width="1.7"/><rect x="4" y="12.4" width="22" height="3.2" fill="#C79A5B"/><rect x="13" y="17" width="4" height="8" rx="1.2" fill="#C79A5B"/></svg></div>
+          <div class="q7-kaaba" id="q7k" style="transform:rotate(${(-rot).toFixed(1)}deg)"><svg width="30" height="30" viewBox="0 0 30 30"><rect x="4" y="8" width="22" height="17" rx="2.4" fill="#2B1E17" stroke="#E7C58C" stroke-width="1.7"/><rect x="4" y="12.4" width="22" height="3.2" fill="#C79A5B"/><rect x="13" y="17" width="4" height="8" rx="1.2" fill="#C79A5B"/></svg></div>
         </div>
         <div class="q7-hub"><div class="q7-hubin"><div class="q7-deg"><bdi dir="ltr">${A75(Math.round(B))}°</bdi><small>اتجاه القبلة</small></div></div></div>
       </div>
@@ -5038,7 +5038,7 @@ function screen(){
 const O75=R.qibla;
 function Q75(){try{return `<div class="w">${screen()}</div>`}catch(e){window.__e75=e.message;return O75()}}
 R.qibla=Q75;
-function paint(){const n=document.getElementById("q7n");if(n)n.style.transform="rotate("+((H===null?bearing():bearing()-H)).toFixed(1)+"deg)"}
+function paint(){const r=(H===null?bearing():bearing()-H);const n=document.getElementById("q7n");if(n)n.style.transform="rotate("+r.toFixed(1)+"deg)";const k=document.getElementById("q7k");if(k)k.style.transform="rotate("+(-r).toFixed(1)+"deg)"}
 function onOri(e){
   let h=null;
   if(typeof e.webkitCompassHeading==="number"&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;
