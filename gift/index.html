@@ -2957,7 +2957,7 @@ R.progress=()=>{
   </div></div>`;
 };
 const mk=()=>{const a=Q("#app");if(!a)return;let s=Q("#v-progress");if(!s){s=document.createElement("section");s.className="v";s.id="v-progress";a.appendChild(s)}};
-const hook=()=>{mk();if(!V.includes("progress"))V.push("progress");BT.progress="تقدمي"};
+const hook=()=>{try{mk();if(!V.includes("progress"))V.push("progress");BT.progress="تقدمي"}catch(e){}};
 const oShow=window.show;window.show=function(){hook();return oShow.apply(this,arguments)};
 hook();
 setTimeout(()=>{try{hook();if(location.hash==="#progress")rr()}catch(e){}},600);
