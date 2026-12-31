@@ -5213,4 +5213,61 @@ setInterval(fix,400);
 })();
 </script>
 
+<style id="ph79css">
+#qm{position:fixed!important;top:auto!important;bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;left:50%!important;translate:-50% 0!important;width:min(430px,94vw)!important;display:block!important;background:linear-gradient(160deg,#5C4130,#3B2A20 62%,#2B1E17)!important;color:#FBF3E3!important;border-radius:22px!important;padding:12px 14px 13px!important;box-shadow:0 24px 52px -18px rgba(24,16,11,.85)!important;border:1px solid rgba(243,230,211,.12)!important;backdrop-filter:blur(10px)}
+#qm[hidden]{display:none!important}
+#qm .q79-top{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+#qm .q79-badge{font-size:9.5px;padding:3px 8px;border-radius:999px;background:rgba(231,197,140,.16);color:#E7C58C;border:1px solid rgba(231,197,140,.28);white-space:nowrap}
+#qm #qmt{flex:1;min-width:0;font-size:13.5px;font-weight:700;color:#FBF3E3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qm #qcl{width:26px;height:26px;border-radius:9px;background:rgba(255,248,235,.1);border:1px solid rgba(243,230,211,.16);color:#EFE0C9;font-size:14px;line-height:1;display:grid;place-items:center;padding:0}
+#qm #qmr{width:100%;height:4px;margin:0 0 6px;accent-color:#E7C58C;background:rgba(255,248,235,.2);border-radius:99px}
+#qm .q79-time{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#qm #qmc{font-size:10.5px;color:#CDB89C;font-variant-numeric:tabular-nums}
+#qm .q79-ctr{display:flex;align-items:center;justify-content:center;gap:10px}
+#qm .q79-ctr button{border:1px solid rgba(243,230,211,.18);background:rgba(255,248,235,.08);color:#F3E6D2;border-radius:14px;width:42px;height:42px;display:grid;place-items:center;padding:0;font-family:inherit;font-size:12px}
+#qm .q79-ctr button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#qm .q79-ctr #qpp{width:54px;height:54px;border-radius:50%;background:linear-gradient(150deg,#E7C58C,#C79A5B);border:0;color:#2B1E17;box-shadow:0 10px 24px -8px rgba(231,197,140,.6)}
+#qm .q79-ctr #qpp svg{width:22px;height:22px;fill:#2B1E17;stroke:none}
+#qm .q79-ctr #qsp,#qm .q79-ctr #qsl{font-size:11.5px;font-weight:700}
+#qm .q79-ctr #qsl svg{width:17px;height:17px}
+html.dk #qm{background:linear-gradient(160deg,#3A2A20,#241812)!important}
+</style>
+<script id="ph79">
+(()=>{
+if(window.__d79)return;window.__d79=1;
+const S='<svg viewBox="0 0 24 24">',E='</svg>';
+const PLAY=S+'<path d="M8 5.5l11 6.5-11 6.5z" fill="currentColor" stroke="none"/>'+E;
+const PAUSE=S+'<rect x="7" y="5" width="4" height="14" rx="1.4" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1.4" fill="currentColor" stroke="none"/>'+E;
+const PREV=S+'<path d="M18 6v12L9 12z" fill="currentColor" stroke="none"/><path d="M6 5v14"/>'+E;
+const NEXT=S+'<path d="M6 6v12l9-6z" fill="currentColor" stroke="none"/><path d="M18 5v14"/>'+E;
+const MOON=S+'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'+E;
+function build(){
+  const m=document.getElementById("qm");if(!m)return;
+  m.innerHTML='<div class="q79-top"><span class="q79-badge">تلاوة</span><b id="qmt">جاري التحضير…</b><button id="qcl" data-a="qcl" aria-label="إغلاق">×</button></div>'
+   +'<input type="range" id="qmr" min="0" max="1000" value="0" aria-label="موضع التلاوة">'
+   +'<div class="q79-time"><small id="qmc">٠:٠٠</small><span></span></div>'
+   +'<div class="q79-ctr"><button data-a="qpv" aria-label="السابقة">'+PREV+'</button>'
+   +'<button id="qpp" data-a="qpp" aria-label="تشغيل">'+PLAY+'</button>'
+   +'<button data-a="qnx" aria-label="التالية">'+NEXT+'</button>'
+   +'<button id="qsp" data-a="qsp">1×</button>'
+   +'<button id="qsl" data-a="qsl" aria-label="مؤقت النوم">'+MOON+'</button></div>';
+  hook();
+}
+function hook(){
+  try{
+    if(window.QA){
+      QA.onplay=()=>{const b=document.getElementById("qpp");if(b)b.innerHTML=PAUSE};
+      QA.onpause=()=>{const b=document.getElementById("qpp");if(b)b.innerHTML=PLAY};
+    }
+  }catch(e){}
+}
+function ensure(){
+  const m=document.getElementById("qm");
+  if(m&&!m.querySelector(".q79-ctr")){build()}
+}
+build();
+setInterval(ensure,700);
+})();
+</script>
+
 </body></html>
