@@ -784,6 +784,7 @@ A.ploc=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{PV
 A.poff=v=>{PV("poff",PK("poff",0)+ +v);rr()};
 A.prd=k=>{const r=PK("pr",{}),d=r[dk()]||{};d[k]?delete d[k]:d[k]=1;r[dk()]=d;PV("pr",r);if(d[k])add(2,"صلاة");rr()};
 let hd=null;addEventListener("deviceorientationabsolute",e=>{hd=e.alpha;const a=$("#qa");if(a&&hd!=null)a.style.transform="rotate("+(qib()-(360-hd))+"deg)"});
+try{window.__p={pT:pT,nxt:nxt}}catch(e){}
 function rSalah(){const t=pT(new Date()),n=nxt(),d=PK("pr",{})[dk()]||{},B=qib();return `<div class="grid"><div class="card"><h3>مواعيد الصلاة · ${loc().n}</h3>${[["fajr","الفجر"],["sunrise","الشروق"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]].map(([k,v])=>`<div class="row pr${n[0]==k?" nx":""}"><span>${v}</span>${k=="sunrise"?"<span></span>":`<label class="ck" style="margin:0"><input type="checkbox" data-a="prd" data-v="${k}" ${d[k]?"checked":""}>تمت</label>`}<b>${hm(t[k])}</b></div>`).join("")}<div class="fr"><button class="o" data-a="ploc">📍 حدّد موقعي</button><button class="o" data-a="poff" data-v="-1">−١د</button><button class="o" data-a="poff" data-v="1">+١د</button></div><small class="mut">حساب بطريقة الهيئة المصرية (فجر ١٩٫٥° وعشاء ١٧٫٥°) والمواعيد تقريبية، اضبطها بالدقايق حسب مسجدك. التعديل الحالي: ${PK("poff",0)} د.</small></div>
 ${card("🧭 اتجاه القبلة",`<div class="ring" style="width:150px;height:150px"><div id="qa" class="qa" style="transform:rotate(${B}deg)">🕋</div></div><p class="m" style="text-align:center">${Math.round(B)}° من الشمال الحقيقي</p><small class="mut">على الموبايل بيتحرك السهم مع البوصلة لو الجهاز بيدعمها.</small>`)}</div>
 ${card("📅 صلواتي آخر ٧ أيام",`<div class="hm" style="grid-template-columns:repeat(7,1fr)">${Array.from({length:7},(_,i)=>{const c=Object.keys(PK("pr",{})[dk(6-i)]||{}).length;return `<i data-h="${c?Math.min(3,Math.ceil(c/2)):0}" title="${c}/5" style="display:grid;place-items:center;font-size:13px">${c}</i>`}).join("")}</div>`)}`}
@@ -1822,6 +1823,109 @@ R.home=()=>{try{let h=OH();
 /* deen hub entry */
 try{if(typeof HUB!=="undefined"&&HUB.deen&&HUB.deen.tools&&!HUB.deen.tools.some(t=>t[1]==="ختمة القرآن")){HUB.deen.tools.unshift(["📗","ختمة القرآن","٣٠ جزء وتقدمك في الختمة",()=>{location.hash="#kh"}])}}catch(e){}
 setTimeout(()=>{try{mkKh();rr()}catch(e){}},800);
+})();
+
+</script>
+<script id="ph20">
+(()=>{
+if(window.__d20)return;window.__d20=1;
+/* ================= atmosphere ================= */
+const amb=document.createElement("div");amb.id="amb";document.body.insertBefore(amb,document.body.firstChild);
+amb.innerHTML='<span class="orb a"></span><span class="orb b"></span><span class="sil"></span><span class="beam"></span>';
+const st=document.createElement("style");st.id="d20";st.textContent=`
+#amb{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#app,#hd,#tb{position:relative;z-index:1}
+#amb .orb{position:absolute;border-radius:50%;filter:blur(24px)}
+#amb .orb.a{top:-18vh;right:-16vw;width:74vw;height:74vw;background:radial-gradient(circle,rgba(226,172,104,.30),transparent 66%);animation:drift1 30s ease-in-out infinite alternate}
+#amb .orb.b{bottom:-16vh;left:-18vw;width:66vw;height:66vw;background:radial-gradient(circle,rgba(47,107,79,.16),transparent 66%);animation:drift2 38s ease-in-out infinite alternate}
+#amb .sil{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,104vw);height:44vh;background:var(--minaret) center bottom/contain no-repeat;opacity:.055}
+#amb .beam{position:absolute;top:-10vh;left:8vw;width:44vw;height:120vh;background:linear-gradient(180deg,rgba(255,236,205,.30),transparent 62%);transform:rotate(14deg);filter:blur(18px);opacity:.5}
+html.dk #amb .orb.a{background:radial-gradient(circle,rgba(201,165,126,.22),transparent 66%)}
+html.dk #amb .orb.b{background:radial-gradient(circle,rgba(60,122,87,.20),transparent 66%)}
+html.dk #amb .sil{opacity:.10;filter:invert(1) brightness(1.7)}
+html.dk #amb .beam{background:linear-gradient(180deg,rgba(201,165,126,.14),transparent 62%);opacity:.7}
+@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-6vw,5vh,0) scale(1.12)}}
+@keyframes drift2{from{transform:translate3d(0,0,0) scale(1.06)}to{transform:translate3d(5vw,-4vh,0) scale(.96)}}
+/* hero polish */
+.hero2:before{content:"";position:absolute;top:-70%;left:-30%;width:52%;height:240%;background:linear-gradient(90deg,transparent,rgba(255,246,234,.13),transparent);transform:rotate(16deg);animation:sweep 11s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%,62%{transform:translateX(-80%) rotate(16deg)}100%{transform:translateX(300%) rotate(16deg)}}
+.h2side{align-items:flex-start}
+.h2chip{width:auto;max-width:100%;align-self:flex-start}
+.h2top .av{box-shadow:0 0 0 2px rgba(242,206,150,.45),0 6px 16px rgba(0,0,0,.18)}
+/* tab bar + fabs */
+#tb{padding:9px 6px calc(13px + var(--sa))}
+#tb a{padding:4px 0;line-height:1.25}
+#tb a svg{width:22px;height:22px;margin-bottom:2px}
+.fab{background:linear-gradient(150deg,#4A342A,#2E1F18)!important;color:#F2CE96!important;box-shadow:0 10px 24px rgba(46,31,24,.32),0 0 0 1px rgba(242,206,150,.22)!important;border:0!important}
+html.dk .fab{background:linear-gradient(150deg,#3A2A20,#241A14)!important;color:#E3C49A!important}
+/* sound chip */
+.sndc{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:transparent;color:var(--c3);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600}
+.sndc svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sndc.off{opacity:.5}
+.sndc.off svg{opacity:.6}
+@media(prefers-reduced-motion:reduce){#amb .orb,#amb .beam,.hero2:before{animation:none}}
+`;
+document.head.appendChild(st);
+/* ================= soft sounds ================= */
+let AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}return AC}
+function sfx(kind){
+  try{
+    if(!g("snd",1))return;
+    const a=ac();if(!a)return;if(a.state==="suspended")a.resume();
+    const t=a.currentTime;
+    const seq=kind==="done"?[[523.25,0],[659.25,.08],[783.99,.16]]:kind==="target"?[[659.25,0],[987.77,.1]]:[[740,0]];
+    seq.forEach(([f,d])=>{
+      const o=a.createOscillator(),gn=a.createGain();
+      o.type="sine";o.frequency.value=f;
+      gn.gain.setValueAtTime(0.0001,t+d);
+      gn.gain.exponentialRampToValueAtTime(kind==="tap"?0.028:0.05,t+d+0.012);
+      gn.gain.exponentialRampToValueAtTime(0.0001,t+d+0.36);
+      o.connect(gn);gn.connect(a.destination);
+      o.start(t+d);o.stop(t+d+0.4);
+    });
+  }catch(e){}
+}
+/* hook counters */
+try{const o=A.azc;A.azc=function(v,el){const r=o.apply(this,arguments);try{sfx(el&&el.classList&&el.classList.contains("full")?"done":"tap")}catch(e){}return r}}catch(e){}
+try{const o=A.tsb;A.tsb=function(){const r=o.apply(this,arguments);try{const c=g("az",{});sfx((c.t||0)>0&&(c.t%(c.tp||33))===0?"target":"tap")}catch(e){}return r}}catch(e){}
+try{const o=A.kht;A.kht=function(n){const r=o.apply(this,arguments);try{const k=g("kh",{d:[]});sfx(k.d&&k.d.length===30?"done":"tap")}catch(e){}return r}}catch(e){}
+A.sndt=()=>{sv("snd",g("snd",1)?0:1);sfx("tap");rr()};
+/* ================= hero: real prayer countdown ================= */
+function nxP(){
+  try{
+    const P=window.__p;if(!P)return null;
+    const a=P.nxt();const ms=a[2]-Date.now();if(!(ms>0))return null;
+    const h=Math.floor(ms/36e5),m=Math.round(ms%36e5/6e4);
+    const t=new Date(a[2]).toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"});
+    return {name:a[1],time:t,left:(h>0?h+" س ":"")+m+" د"};
+  }catch(e){return null}
+}
+try{
+  const oh2=R.home;
+  R.home=()=>{
+    let h=oh2();
+    try{
+      const np=nxP();
+      h=h.replace(/<div class="h2cd">[^<]*<\/div>/,"");
+      if(np)h=h.replace('<div class="h2bar">',`<div class="h2cd">باقي ${np.left} على ${np.name}</div><div class="h2bar">`);
+    }catch(e){}
+    return h;
+  };
+}catch(e){}
+/* ================= sound chip on athkar screen ================= */
+try{
+  const oa=R.athkar;
+  R.athkar=()=>{
+    let h=oa();
+    try{
+      const on=g("snd",1);
+      const chip=`<button class="sndc${on?"":" off"}" data-a="sndt" style="flex:0 0 auto;margin-inline-start:8px"><svg viewBox="0 0 24 24"><use href="#i-bell"/></svg>${on?"الصوت شغال":"الصوت مقفول"}</button>`;
+      if(h.indexOf('class="az-tabs"')>-1)h=h.replace('<div class="az-tabs">',`<div style="display:flex;align-items:center;gap:8px;padding-bottom:10px">${chip}</div><div class="az-tabs">`);
+    }catch(e){}
+    return h;
+  };
+}catch(e){}
 })();
 
 </script>
