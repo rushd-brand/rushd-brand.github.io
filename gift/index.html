@@ -1506,10 +1506,17 @@ R.progress=()=>{
   </div>
   </div>`;
 };
-V.push("progress");BT.progress="تقدمي";
-const sec=document.createElement("section");sec.className="v";sec.id="v-progress";Q("#app").appendChild(sec);
-const oh=R.home;R.home=()=>oh().replace('<div class="w">',`<div class="w"><a class="card tile" href="#progress" style="margin-top:10px;display:flex;align-items:center;gap:12px"><span style="font-size:26px">🏆</span><span style="flex:1"><b>تقدمي</b><span class="mut" style="display:block;font-size:12px">مستواك ${lv().l+1} · ${XPv()} نقطة · ${badges().filter(b=>b.on).length} شارة</span></span><span class="mut">‹</span></a>`);
-const xc=Q("#xc");if(xc){xc.style.cursor="pointer";xc.title="تقدمي";xc.onclick=()=>{location.hash="#progress"}}
+const mk=()=>{const a=Q("#app");if(!a)return null;let sec=Q("#v-progress");if(!sec){sec=document.createElement("section");sec.className="v";sec.id="v-progress";a.appendChild(sec)}return sec};
+const setup=()=>{
+  if(!V.includes("progress"))V.push("progress");BT.progress="تقدمي";
+  if(!window.__pgHome){window.__pgHome=1;const oh=R.home;R.home=()=>oh().replace('<div class="w">',`<div class="w"><a class="card tile" href="#progress" style="margin-top:10px;display:flex;align-items:center;gap:12px"><span style="font-size:26px">🏆</span><span style="flex:1"><b>تقدمي</b><span class="mut" style="display:block;font-size:12px">مستواك ${lv().l+1} · ${XPv()} نقطة · ${badges().filter(b=>b.on).length} شارة</span></span><span class="mut">‹</span></a>`)}
+  const xc=Q("#xc");if(xc){xc.style.cursor="pointer";xc.title="تقدمي";xc.onclick=()=>{location.hash="#progress"}}
+  mk();
+};
+const oShow=window.show;window.show=function(){mk();const r=oShow.apply(this,arguments);const sec=Q("#v-progress");if(sec)sec.classList.toggle("on",vOf()==="progress");return r};
+const oRr=window.rr;window.rr=function(){mk();const r=oRr.apply(this,arguments);const sec=Q("#v-progress");if(sec)sec.classList.toggle("on",vOf()==="progress");return r};
+if(document.readyState==="complete"){setTimeout(()=>{setup();try{rr()}catch(e){}},400)}
+else window.addEventListener("load",()=>setTimeout(()=>{setup();try{rr()}catch(e){}},400));
 })();
 </script>
 </body></html>
