@@ -3191,4 +3191,41 @@ apply();
 })();
 </script>
 
+<script id="ph49">
+(()=>{
+if(window.__d49)return;window.__d49=1;
+const KILL_NAV=["nb","success","study"];
+const clean=()=>{
+  try{
+    document.querySelectorAll('#tb a,#nv a,#app nav a').forEach(a=>{if(a.dataset&&KILL_NAV.indexOf(a.dataset.v)>-1)a.remove()});
+    const home=document.querySelector('#v-home > .w');
+    if(home)[...home.children].forEach(c=>{
+      const t=(c.textContent||"").replace(/\s+/g," ");
+      if(c.matches('.one,.hero2,.hubg,.ckc')||/تقدمي\s*·\s*المستوى|مهام النهارده|سجّل يومك/.test(t))c.remove();
+    });
+    document.querySelectorAll('#v-home .qgrid a,#v-home .qgrid button').forEach(a=>{
+      if(/تقدمي|ملاحظات|مذاكرة|نجاح/.test(a.textContent||""))a.remove();
+    });
+    document.querySelectorAll('#v-home .qgrid').forEach(g=>{g.style.gridTemplateColumns='repeat(3,1fr)'});
+    document.querySelectorAll('.hd a,.hd span,.hd div').forEach(e=>{
+      if(e.children.length<=1&&/^[\s\u0660-\u0669\d]+\s*نقطة/.test(e.textContent||""))e.style.display="none";
+    });
+    const xc=document.getElementById("xc");if(xc)xc.style.display="none";
+    const h=location.hash.slice(1);
+    if(KILL_NAV.indexOf(h)>-1)location.hash="home";
+  }catch(e){}
+};
+const ST=document.createElement("style");ST.id="d49css";ST.textContent=`
+#v-home .qgrid{grid-template-columns:repeat(3,1fr)!important}
+@media(max-width:420px){#v-home .qgrid{grid-template-columns:repeat(2,1fr)!important}}
+`;
+document.head.appendChild(ST);
+const oRr=window.rr;window.rr=function(){const r=oRr.apply(this,arguments);setTimeout(clean,30);return r};
+const oShow=window.show;window.show=function(){const r=oShow.apply(this,arguments);setTimeout(clean,80);return r};
+try{new MutationObserver(()=>clean()).observe(document.getElementById("app"),{childList:true,subtree:true})}catch(e){}
+setInterval(clean,900);
+clean();
+})();
+</script>
+
 </body></html>
