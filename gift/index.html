@@ -3836,4 +3836,92 @@ setTimeout(ins,800);
   var st=document.createElement('style');st.id='ph62-css';st.textContent=css;document.head.appendChild(st);
 })();
 </script>
+<script id="ph63">
+(function(){
+if(window.__d63)return;window.__d63=1;
+var css=`
+/* ===== khatma rebuild: mushaf spread, brown/cream only ===== */
+#v-kh .kz-hero{position:relative;border-radius:26px;padding:16px 15px 14px;background:linear-gradient(155deg,#5C4130,#3B2A20 62%,#2B1E17);box-shadow:0 18px 40px rgba(58,42,32,.26);overflow:hidden;margin-bottom:14px}
+#v-kh .kz-hero:before{content:"";position:absolute;inset:-40% -20% auto -20%;height:80%;background:radial-gradient(60% 100% at 75% 0%,rgba(214,176,122,.30),transparent 70%);pointer-events:none}
+#v-kh .kz-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#v-kh .kz-t{color:#F8EFDE;font-size:15.5px;font-weight:700}
+#v-kh .kz-chip{font-size:10.5px;padding:4px 10px;border-radius:999px;background:rgba(255,248,235,.13);color:#EFE0C9;border:1px solid rgba(243,230,211,.20);white-space:nowrap}
+#v-kh .kz-mush{position:relative;display:block;width:100%;height:auto;margin:2px 0 10px}
+#v-kh .kz-stats{position:relative;display:flex;gap:6px;margin-bottom:10px}
+#v-kh .kz-st{flex:1;background:rgba(255,248,235,.10);border:1px solid rgba(243,230,211,.16);border-radius:14px;padding:8px 5px;text-align:center}
+#v-kh .kz-st b{display:block;color:#F8EFDE;font-size:16px;font-weight:800;line-height:1.2}
+#v-kh .kz-st span{display:block;color:#D9C6AC;font-size:9.5px;margin-top:2px}
+#v-kh .kz-bar{position:relative;height:9px;border-radius:99px;background:rgba(255,248,235,.14);overflow:hidden}
+#v-kh .kz-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#E7C58C,#C79A5B)}
+#v-kh .kz-note{position:relative;color:#CDB89C;font-size:10.5px;margin:8px 2px 0;line-height:1.6}
+#v-kh .kz-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:15px 14px;margin-bottom:12px}
+#v-kh .kz-card h3{font-size:15px;margin:0 0 3px;color:var(--ink)}
+#v-kh .kz-card p.sub{font-size:11.5px;color:var(--mut);margin:0 0 11px;line-height:1.6}
+#v-kh .kz-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#v-kh .kz-b{aspect-ratio:1;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:12.5px;font-weight:600;font-family:inherit;padding:0}
+#v-kh .kz-b.on{background:linear-gradient(150deg,#8A6242,#5C4130);border-color:transparent;color:#FBF3E3;box-shadow:0 6px 14px rgba(92,65,48,.26)}
+#v-kh .kz-b.nx{border-style:dashed;border-color:#C79A5B}
+#v-kh .kz-plan{display:flex;gap:6px;margin-bottom:11px}
+#v-kh .kz-plan button{flex:1;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-family:inherit;font-size:11.5px;padding:7px 2px}
+#v-kh .kz-plan button[aria-pressed="true"]{background:linear-gradient(150deg,#8A6242,#5C4130);color:#FBF3E3;border-color:transparent}
+#v-kh .kz-out{background:linear-gradient(160deg,#FBF4E6,#F3E8D4);border-radius:16px;padding:12px 13px;display:flex;align-items:center;gap:12px}
+html.dk #v-kh .kz-out{background:linear-gradient(160deg,#3A2C22,#2A201A)}
+#v-kh .kz-out .big{font-size:26px;font-weight:800;color:#5C4130;line-height:1}
+html.dk #v-kh .kz-out .big{color:#E7C58C}
+#v-kh .kz-out .txt{font-size:11.5px;color:var(--mut);line-height:1.7}
+#v-kh .kz-today{display:flex;align-items:center;gap:14px}
+#v-kh .kz-today .n{font-size:34px;font-weight:800;color:#5C4130;line-height:1;min-width:44px;text-align:center}
+html.dk #v-kh .kz-today .n{color:#E7C58C}
+#v-kh .kz-fr{display:flex;gap:8px;margin-top:12px}
+#v-kh .kz-fr>*{flex:1;text-align:center}
+`;
+var st=document.createElement("style");st.id="ph63-css";st.textContent=css;document.head.appendChild(st);
+var ar=function(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})};
+var PER=604/30;
+function KZ(){var k=g("kh",{d:[]})||{};k.d=(k.d||[]).filter(function(n){return n>=1&&n<=30});k.p=+ (k.p||30);return k}
+function lines(x,w0){var s="";for(var i=0;i<9;i++){var w=w0-(i%3===2?14:0)-(i%2?6:0);s+='<rect x="'+x+'" y="'+(38+i*9)+'" width="'+w+'" height="3" rx="1.5" fill="#B98F5E" opacity=".2"/>'}return s}
+R.kh=function(){
+  var k=KZ(),done=k.d,nd=done.length,pct=Math.round(nd/30*100);
+  var plan=k.p,remJuz=30-nd,remPages=Math.round(remJuz*PER);
+  var per=remJuz?Math.max(1,Math.ceil(remPages/plan)):0;
+  var fin=new Date(Date.now()+plan*864e5);
+  var finT=fin.toLocaleDateString("ar-EG",{day:"numeric",month:"long"});
+  var next=1;while(done.indexOf(next)>-1&&next<=30)next++;
+  if(next>30)next=30;
+  var hd="";try{hd=hij()}catch(e){}
+  return '<div class="w"><div class="hd"><h2>ختمة القرآن</h2><p>مصحفك في جيبك: علّم على كل جزء تخلصه، والتطبيق يرتّبلك الخطة.</p></div>'
+  +'<div class="kz-hero">'
+    +'<div class="kz-top"><span class="kz-t">ختمتي</span><span class="kz-chip">'+hd+'</span></div>'
+    +'<svg class="kz-mush" viewBox="0 0 320 146" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+      +'<defs><linearGradient id="kzpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFCF3"/><stop offset="1" stop-color="#F1E4CD"/></linearGradient>'
+      +'<linearGradient id="kzgd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>'
+      +'<path d="M160 30 C122 20 74 22 20 32 L20 126 C74 116 122 114 160 124 Z" fill="url(#kzpg)" stroke="#C9A472" stroke-opacity=".55" stroke-width="1.2"/>'
+      +'<path d="M160 30 C198 20 246 22 300 32 L300 126 C246 116 198 114 160 124 Z" fill="url(#kzpg)" stroke="#C9A472" stroke-opacity=".55" stroke-width="1.2"/>'
+      +lines(34,88)+lines(176,88)
+      +'<rect x="150" y="30" width="20" height="94" fill="url(#kzgd)"/>'
+      +'<rect x="286" y="26" width="9" height="26" rx="2" fill="#8A6242"/>'
+      +'<path d="M286 52 l9 0 l-4.5 10 z" fill="#8A6242"/>'
+      +'</svg>'
+    +'<div class="kz-stats"><div class="kz-st"><b>'+ar(nd)+'</b><span>جزء خلصت</span></div><div class="kz-st"><b>'+ar(30-nd)+'</b><span>جزء فاضل</span></div><div class="kz-st"><b>'+ar(pct)+'٪</b><span>من المصحف</span></div></div>'
+    +'<div class="kz-bar"><i style="width:'+pct+'%"></i></div>'
+    +'<p class="kz-note">'+(nd?('فاضل '+ar(30-nd)+' جزء وتختم القرآن كامل. ربنا يتقبل.'):'لسه ما بدأتش. علّم على أول جزء خلصته وهنبدأ نحسب معاك.')+'</p>'
+  +'</div>'
+  +'<div class="kz-card"><h3>خطة الختمة</h3><p class="sub">اختار المدة اللي تناسبك، واحنا نحسبلك الورد اليومي.</p>'
+    +'<div class="kz-plan">'+[7,15,30,60,90].map(function(d){return '<button data-a="kzp" data-v="'+d+'" aria-pressed="'+(d===plan)+'">'+ar(d)+' يوم</button>'}).join("")+'</div>'
+    +'<div class="kz-out"><div class="big">'+ar(per)+'</div><div class="txt">صفحة في اليوم<br>تبقى ختمتك <b>'+finT+'</b>، بإذن الله.</div></div>'
+  +'</div>'
+  +'<div class="kz-card"><h3>ورد النهارده</h3><p class="sub">'+(nd>=30?'ختمت المصحف كامل. تقبّل الله.':'ده الجزء اللي جاي عليك في الختمة.')+'</p>'
+    +'<div class="kz-today"><div class="n">'+ar(next)+'</div><div class="txt" style="font-size:11.5px;color:var(--mut);line-height:1.7">الجزء '+ar(next)+' من ٣٠<br>حوالي '+ar(Math.round(PER))+' صفحة</div></div>'
+    +'<div class="kz-fr"><a class="btn" href="#quran">افتح المصحف</a><button class="o" data-a="kht" data-v="'+next+'">علّمه خلص</button></div>'
+  +'</div>'
+  +'<div class="kz-card"><h3>الأجزاء الثلاثين</h3><p class="sub">دوس على الجزء اللي خلصته، ودوس تاني لو غلطت.</p><div class="kz-grid">'
+    +Array.from({length:30},function(_,i){var n=i+1;var c="kz-b"+(done.indexOf(n)>-1?" on":"")+(n===next&&done.indexOf(n)<0?" nx":"");return '<button class="'+c+'" data-a="kht" data-v="'+n+'">'+ar(n)+'</button>'}).join("")
+  +'</div></div>'
+  +'<div class="fr" style="justify-content:center"><button class="o" data-a="khr">ابدأ ختمة جديدة</button></div></div>'
+};
+A.kht=function(n){var k=KZ();n=+n;var i=k.d.indexOf(n);if(i<0){k.d.push(n);k.d.sort(function(a,b){return a-b});try{ts("سجّلنا الجزء "+ar(n)+" · باقي "+ar(30-k.d.length))}catch(e){}}else{k.d.splice(i,1);try{ts("شيلنا الجزء "+ar(n))}catch(e){}}sv("kh",k);if(k.d.length===30){try{ts("🎉 ختمت القرآن كامل، ربنا يتقبل")}catch(e){}}rr()};
+A.kzp=function(d){var k=KZ();k.p=+d;sv("kh",k);rr()};
+A.khr=function(){try{if(!confirm("نبدأ ختمة جديدة ونصفّر التقدم؟"))return}catch(e){}var k=KZ();k.d=[];sv("kh",k);rr()};
+})();
+</script>
 </body></html>
