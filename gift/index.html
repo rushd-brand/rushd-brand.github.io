@@ -4900,11 +4900,11 @@ function screen(){
       <div class="k7-ht"><b>ختمتك الحالية</b><span class="k7-hc">${A74(juzDone)} من ٣٠ جزء</span></div>
       <div class="k7-ring">
         <svg viewBox="0 0 172 172"><circle class="bg" cx="86" cy="86" r="76"/><circle class="pr" cx="86" cy="86" r="76" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off}"/></svg>
-        <div class="k7-rin"><b><bdi dir="ltr">${A74(pct)}٪</bdi></b><small>من المصحف</small></div>
+        <div class="k7-rin"><b><bdi dir="ltr">${max?A74(pct)+"٪":"—"}</bdi></b><small>${max?"من المصحف":"لسه ما بدأتش"}</small></div>
       </div>
-      <div class="k7-pg">وصلت لصفحة <b><bdi dir="ltr">${A74(max)}</bdi></b> من <bdi dir="ltr">٦٠٤</bdi></div>
+      <div class="k7-pg">${max?`وصلت لصفحة <b><bdi dir="ltr">${A74(max)}</bdi></b> من <bdi dir="ltr">٦٠٤</bdi>`:`افتح المصحف وابدأ أول صفحة`}</div>
       <div class="k7-stats">
-        <div class="k7-st"><b><bdi dir="ltr">${A74(today)}/${A74(g)}</bdi></b><span>ورد النهارده</span></div>
+        <div class="k7-st"><b><bdi dir="ltr">${today?A74(today)+"/"+A74(g):"—"}</bdi></b><span>ورد النهارده</span></div>
         <div class="k7-st"><b><bdi dir="ltr">${A74(daysLeft)}</bdi></b><span>يوم للختمة</span></div>
         <div class="k7-st"><b><bdi dir="ltr">${A74(left)}</bdi></b><span>صفحة باقية</span></div>
       </div>
