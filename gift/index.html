@@ -4653,12 +4653,12 @@ function wird(){
 }
 function hij(){try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long"}).format(new Date())}catch(e){return""}}
 const T=[
- ["#quran","a/1db58be49c.webp","i-book","المصحف","اقرأ واحفظ علامتك"],
+ ["#quran","a/quran.webp","i-book","المصحف","اقرأ واحفظ علامتك"],
  ["#quran","a/cfc62f6d46.webp","i-mic","استمع للقرآن","تلاوات بدون موسيقى","qtab","listen"],
  ["#salah","a/mosque.webp","i-mosque","مواقيت الصلاة","اليوم كامل والعدّاد"],
  ["#athkar","a/hall.webp","i-beads","أذكار ومسبحة","صباح ومساء ونوم"],
- ["#kh","a/quran.webp","i-gem","ختمة القرآن","٣٠ جزء وتقدمك"],
- ["#pro","a/mosque.webp","i-compass","القبلة","اتجاه الكعبة","pgo","salah"]
+ ["#kh","a/hall.webp","i-gem","ختمة القرآن","٣٠ جزء وتقدمك"],
+ ["#pro","a/1db58be49c.webp","i-compass","القبلة","اتجاه الكعبة","pgo","salah"]
 ];
 function tiles(){
   return `<div class="d72-grid">${T.map(([href,img,ic,t,s,act,v])=>{
