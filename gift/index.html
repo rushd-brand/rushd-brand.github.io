@@ -4754,7 +4754,7 @@ function cards(c){
       <span class="z73-n">${A73(i+1)}</span>
       <p class="z73-t">${it.t}</p>
       <div class="z73-f"><span class="z73-s">${it.s||""}</span>
-      <button class="z73-b${full?" done":""}" data-a="z3c" data-c="${c}" data-i="${i}">${full?"تم ✓":`<bdi dir="ltr">${A73(n)} / ${A73(it.c)}</bdi>`}</button></div>
+      <button class="z73-b${full?" done":""}" data-a="z3c" data-c="${c}" data-i="${i}">${full?"تم ✓":(n>0?`<bdi dir="ltr">${A73(n)} / ${A73(it.c)}</bdi>`:`<bdi dir="ltr">${A73(it.c)}</bdi> مرة`)}</button></div>
     </div>`;
   }).join("");
 }
