@@ -2239,12 +2239,14 @@ setTimeout(injectNf,1200);
 (()=>{
 if(window.__d30)return;window.__d30=1;
 const st=document.createElement("style");st.id="d30";st.textContent=`
-.occ{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;margin:0 0 12px;background:linear-gradient(150deg,rgba(47,107,79,.12),rgba(47,107,79,.05));border:1px solid rgba(47,107,79,.22);color:var(--ink)}
-.occ .oc{width:36px;height:36px;border-radius:12px;background:linear-gradient(150deg,#3C7A57,#2F5F45);display:grid;place-items:center;flex:0 0 auto}
-.occ .oc svg{width:19px;height:19px;fill:none;stroke:#EAF3EA;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.occ b{display:block;font-size:13.5px;font-weight:700}
-.occ small{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
-html.dk .occ{background:linear-gradient(150deg,rgba(60,122,87,.22),rgba(60,122,87,.08));border-color:rgba(127,184,148,.28)}
+.occ{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:18px;margin:0 0 12px;background:linear-gradient(150deg,#FFFDF9,#F6EFE3);border:1px solid rgba(60,122,87,.26);color:#2a2320;box-shadow:0 4px 14px rgba(60,45,25,.07)}
+.occ .oc{width:36px;height:36px;border-radius:12px;background:linear-gradient(150deg,#3C7A57,#2F5F45);display:grid;place-items:center;flex:0 0 auto;box-shadow:0 3px 8px rgba(47,95,69,.25)}
+.occ .oc svg{width:19px;height:19px;fill:none;stroke:#F2F8F1;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.occ b{display:block;font-size:13.5px;font-weight:800;color:#2a2320}
+.occ small{display:block;font-size:11.5px;color:#7d6c58;margin-top:3px}
+html.dk .occ{background:linear-gradient(150deg,#2C2622,#241F1C);border-color:rgba(127,184,148,.3);color:#F2EADC}
+html.dk .occ b{color:#F2EADC}
+html.dk .occ small{color:#BCAD99}
 `;
 document.head.appendChild(st);
 function hijParts(d){try{const f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric"});const p=f.formatToParts(d);const o={};p.forEach(x=>{if(x.type!=="literal")o[x.type]=parseInt(x.value.replace(/[^0-9]/g,""),10)});return o}catch(e){return null}}
