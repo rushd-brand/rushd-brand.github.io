@@ -4738,7 +4738,9 @@ const sv=(k,v)=>{try{const d=JSON.parse(localStorage.rs_data||"{}");d[k]=v;local
 let T32="m";
 function list(c){return (ATH()[c]||[])}
 function doneN(c){const a=st(),L=list(c);let d=0;L.forEach((it,i)=>{if(((a[c]||{})[i]||0)>=it.c)d++});return d}
-function total(){let d=0,t=0;["m","e","s","q"].forEach(c=>{d+=doneN(c);t+=list(c).length});return{d,t}}
+const LBL={m:"صباح",e:"مساء",s:"نوم",p:"بعد الصلاة",w:"استيقاظ",d:"أدعية",k:"أدعية أخرى",dn:"قضاء الدين",is:"الاستخارة",q:"أدعية"};
+const ORD=["m","e","s","p","w","d","k","dn","is"];
+function total(){let d=0,t=0;Object.keys(ATH()).forEach(c=>{d+=doneN(c);t+=list(c).length});return{d,t}}
 function hij(){try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long"}).format(new Date())}catch(e){return""}}
 
 function cards(c){
@@ -4769,8 +4771,10 @@ function tasbih(){
 }
 function screen(){
   const d=total();
-  let cats=CATS().filter(([k])=>k==="t"||list(k).length>0);
-  if(!cats.some(([k])=>k==="t"))cats=cats.concat([["t","سبحة"]]);
+  const have=Object.keys(ATH());
+  let cats=ORD.filter(k=>have.indexOf(k)>-1).map(k=>[k,LBL[k]||k]);
+  Object.keys(ATH()).forEach(k=>{if(!cats.some(c=>c[0]===k))cats.push([k,LBL[k]||k])});
+  cats=cats.concat([["t","سبحة"]]);
   if(!cats.some(([k])=>k===T32))T32="m";
   const body=(T32==="t")?tasbih():cards(T32);
   return `<div class="z73">
