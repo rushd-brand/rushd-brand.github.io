@@ -3314,6 +3314,16 @@ html.dk .st-off,html.dk .offline,html.dk [class*="offline"]{background:#C9A57E22
 document.head.appendChild(ST);
 const fix=()=>{
   try{
+    const redish=(c)=>{const m=/rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c||"");if(!m)return false;const r=+m[1],g=+m[2],b=+m[3];return r>110&&g<95&&b<95&&r-g>40};
+    ["#v-me",".hd",".card.prof"].forEach(sel=>{
+      const root=document.querySelector(sel);if(!root)return;
+      root.querySelectorAll("*").forEach(e=>{
+        try{
+          if(redish(getComputedStyle(e).backgroundColor)){e.style.setProperty("background","#7D5A4433","important");e.style.setProperty("color","#5A3B28","important")}
+          if(redish(getComputedStyle(e).color)&&(e.textContent||"").length<20){e.style.setProperty("color","#7D5A44","important")}
+        }catch(x){}
+      });
+    });
     document.querySelectorAll('span,b,em,small,div').forEach(e=>{
       if(e.children.length===0&&/^\s*غير متصل\s*$/.test(e.textContent||"")){
         const p=e.parentElement;
