@@ -2610,12 +2610,12 @@ function html(){
   const pc=Math.round(done/arr.length*100);
   const head='<div class="az2-tabs">'+tabs+'</div><div class="az2-meta"><span>'+(LBL[S.cat]||"أذكار")+'</span><span>'+done+' من '+arr.length+' · '+pc+'%</span></div><div class="az2-prog"><i style="width:'+pc+'%"></i></div>';
   if(S.i>=arr.length){
-    return '<div class="az2">'+head+'<div class="az2-end"><div class="az2-count">✓</div><b>خلّصت '+(LBL[S.cat]||"الورد")+'</b><p>'+done+' من '+arr.length+' ذكر · ربنا يتقبل 🤲</p><div class="az2-nav"><button data-az2="reset">ابدأ من الأول</button><button data-az2="tab" data-c="'+(keys[(keys.indexOf(S.cat)+1)%keys.length])+'">الورد اللي بعده</button></div></div></div>';
+    return '<div class="az2">'+head+'<div class="az2-end"><div class="az2-count">✓</div><b>خلّصت '+(LBL[S.cat]||"الورد")+'</b><p>'+done+' من '+arr.length+' ذكر · ربنا يتقبل 🤲</p><div class="az2-nav"><button data-az2="tab" data-c="'+(keys[(keys.indexOf(S.cat)+1)%keys.length])+'">الورد اللي بعده</button><button data-az2="reset">ابدأ من الأول</button></div></div></div>';
   }
   const it=arr[S.i];const need=+it.c||1;const got=cnt(S,S.cat,S.i);const left=Math.max(0,need-got);
   const body='<div class="az2-card"><div class="az2-n">'+(S.i+1)+' / '+arr.length+(need>1?' · كرّرها '+need+' مرات':'')+'</div><div class="az2-txt">'+String(it.t||"").replace(/</g,"&lt;")+'</div>'+(it.s?'<div class="az2-src">'+String(it.s).replace(/</g,"&lt;")+'</div>':'')+
     '<button class="az2-count '+(left===0?'done':'')+'" data-az2="count">'+(left===0?'✓':left)+'<small>'+(left===0?'تم':'باقي')+'</small></button></div>'+
-    '<div class="az2-nav"><button data-az2="prev">السابق</button><button data-az2="next">التالي ›</button></div>';
+    '<div class="az2-nav"><button data-az2="next">التالي ‹</button><button data-az2="prev">السابق</button></div>';
   return '<div class="az2">'+head+body+'</div>';
 }
 try{R.athkar=()=>html()}catch(e){}
