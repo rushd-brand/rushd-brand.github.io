@@ -3404,7 +3404,7 @@ setTimeout(ins,800);
     background:rgba(255,247,236,.14);border:1px solid rgba(255,247,236,.22);color:#fff7ec;font-weight:600}
   #v-home .nhero .nhj{font-size:11.5px;color:rgba(255,247,236,.72)}
   #v-home .hrw{position:relative;display:flex;align-items:center;justify-content:center;margin:2px 0 10px}
-  #v-home .hr-ring{position:absolute;width:150px;height:150px;border-radius:50%;
+  #v-home .hr-ring{position:absolute;width:160px;height:160px;border-radius:50%;
     background:conic-gradient(from -90deg,rgba(255,247,236,.9) calc(var(--p,0)*1%),rgba(255,247,236,.12) 0);
     -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
     mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
@@ -3415,7 +3415,7 @@ setTimeout(ins,800);
   #v-home .nhero .nhd{font-size:27px!important;letter-spacing:1.5px;font-variant-numeric:tabular-nums;color:#fff7ec;line-height:1.1}
   #v-home .nhero .nhs{font-size:10.5px;color:rgba(255,247,236,.66);letter-spacing:.6px}
   #v-home .nhero .nhl{margin-top:6px!important;font-size:12.5px!important;color:rgba(255,247,236,.82)!important;text-align:center}
-  #v-home .nhero .nhp{height:4px!important;border-radius:999px;background:rgba(255,247,236,.16)!important;overflow:hidden;margin-top:12px!important}
+  #v-home .nhero .nhp{height:3px!important;border-radius:999px;background:rgba(255,247,236,.13)!important;overflow:hidden;margin-top:12px!important}
   #v-home .nhero .nhp>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f3e2c8,#c9a06a)!important;transition:width .8s ease}
   #v-home .nhero .nhb{gap:8px!important;margin-top:14px!important}
   #v-home .nhero .nhb>button,#v-home .nhero .nhb>a{border-radius:14px!important;height:44px!important;font-size:13.5px!important;
@@ -3440,7 +3440,17 @@ setTimeout(ins,800);
     if(parts&&parts.length>=3){sec=(+parts[parts.length-1])%60}else if(parts&&parts.length===2){sec=(+parts[1])%60}
     if(ring)ring.style.setProperty('--p',(sec/60*100).toFixed(1));
   }
-  setInterval(tick,1000);setTimeout(tick,300);
+  function ensurePrayerBtn(){
+    var b=document.querySelector('#v-home .nhero .nhb');if(!b)return;
+    if(b.querySelector('[data-nh="salah"]'))return;
+    var btn=document.createElement('button');
+    btn.type='button';btn.setAttribute('data-nh','salah');btn.textContent='المواقيت';
+    btn.addEventListener('click',function(ev){ev.preventDefault();
+      try{if(typeof show==='function'){show('salah');return}}catch(e){}
+      location.hash='salah';});
+    b.appendChild(btn);
+  }
+  setInterval(function(){tick();ensurePrayerBtn()},1000);setTimeout(function(){tick();ensurePrayerBtn()},300);
   document.addEventListener('click',function(){setTimeout(tick,120)},true);
 })();
 </script>
