@@ -3435,9 +3435,9 @@ setTimeout(ins,800);
       c.parentNode.insertBefore(w,c);w.appendChild(r);w.appendChild(c);
     }
     var ring=hero.querySelector('.hr-ring');
-    var m=/\d{2}/.exec(d.textContent||'');
-    var sec=0;var parts=(d.textContent||'').match(/\d+/g);
-    if(parts&&parts.length>=3){sec=+parts[2]%60}else if(parts&&parts.length===2){sec=+parts[1]%60}
+    var raw=(d.textContent||'').replace(/[\u0660-\u0669]/g,function(ch){return String(ch.charCodeAt(0)-0x0660)});
+    var parts=raw.match(/\d+/g),sec=0;
+    if(parts&&parts.length>=3){sec=(+parts[parts.length-1])%60}else if(parts&&parts.length===2){sec=(+parts[1])%60}
     if(ring)ring.style.setProperty('--p',(sec/60*100).toFixed(1));
   }
   setInterval(tick,1000);setTimeout(tick,300);
