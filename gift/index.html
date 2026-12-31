@@ -2684,7 +2684,7 @@ function resolve(p){
 function mount(){
   const bar=document.querySelector(".mqbar");
   if(bar&&!bar.querySelector(".ayb")){
-    const b=document.createElement("button");b.className="ayb"+(mode?" on":"");b.type="button";b.title="تشغيل آية آية";b.textContent="🔊";
+    const b=document.createElement("button");b.className="ayb"+(mode?" on":"");b.type="button";b.title="تشغيل آية آية";b.textContent="آية";
     b.addEventListener("click",function(e){e.preventDefault();mode=!mode;try{localStorage.setItem("rs_aym",mode?"1":"0")}catch(x){}b.classList.toggle("on",mode);tip(mode?"وضع آية آية شغال — دوس على أي آية تسمعها":"وضع آية آية اتقفل")});
     bar.appendChild(b);
   }
@@ -2723,7 +2723,7 @@ html.dk .mqw .mqnav button{background:rgba(44,38,34,.85);color:#F2EADC;border-co
 `;
 document.head.appendChild(st);
 function clean(){
-  document.querySelectorAll(".mqw .mqbar button").forEach(b=>{
+  document.querySelectorAll(".mqw .mqbar button:not(.ayb)").forEach(b=>{
     [...b.childNodes].forEach(n=>{
       if(n.nodeType===3){
         const t=n.nodeValue.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,"").replace(/\s+/g," ").trim();
