@@ -2968,14 +2968,21 @@ setTimeout(()=>{try{hook();if(location.hash==="#progress")rr()}catch(e){}},600);
 if(window.__d45)return;window.__d45=1;
 const Q=s=>document.querySelector(s);
 const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
+const p2=n=>String(n).padStart(2,"0");
+const fmt=ms=>{const d=new Date(ms);return AR(p2(d.getHours())+":"+p2(d.getMinutes()))};
+const cd=ms=>{const s=Math.max(0,Math.round(ms/1000));return AR(p2(Math.floor(s/3600))+":"+p2(Math.floor(s%3600/60))+":"+p2(s%60))};
+const tm=()=>{try{return window.__p.pT(new Date())}catch(e){return null}};
+const nx=()=>{try{return window.__p.nxt()}catch(e){return ["fajr","الفجر",Date.now()]}};
+const PR=[["fajr","الفجر"],["sunrise","الشروق"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
+const done=()=>{try{return (JSON.parse(localStorage.rs_data||"{}").pr||{})[ (()=>{const d=new Date();return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())})() ]||{}}catch(e){return{}}};
 const ST=document.createElement("style");ST.id="d45css";ST.textContent=`
 .sl-hero{position:relative;overflow:hidden;border-radius:26px;padding:20px;color:#FBF3E7;background:linear-gradient(140deg,#4A3325,#7D5A44 60%,#A98163);box-shadow:0 18px 38px #4a332533;margin-bottom:14px}
 .sl-hero:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 86% 0%,#ffffff24,transparent 62%);pointer-events:none}
 .sl-hero .lbl{font-size:12.5px;opacity:.85;position:relative;z-index:1}
-.sl-hero .big{font-size:44px;font-weight:800;line-height:1.05;margin:6px 0 4px;letter-spacing:.5px;position:relative;z-index:1;font-variant-numeric:tabular-nums}
+.sl-hero .big{font-size:46px;font-weight:800;line-height:1.05;margin:6px 0 4px;letter-spacing:.5px;position:relative;z-index:1;font-variant-numeric:tabular-nums}
 .sl-hero .sub{font-size:13px;opacity:.9;position:relative;z-index:1}
 .sl-hero .acts{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1;flex-wrap:wrap}
-.sl-hero .acts button,.sl-hero .acts a{flex:1;min-width:120px;border:1px solid #ffffff33;background:#ffffff1f;color:#FBF3E7;border-radius:14px;padding:10px 12px;font:inherit;font-size:12.5px;cursor:pointer;text-decoration:none;text-align:center}
+.sl-hero .acts button,.sl-hero .acts a{flex:1;min-width:110px;border:1px solid #ffffff33;background:#ffffff1f;color:#FBF3E7;border-radius:14px;padding:10px 12px;font:inherit;font-size:12.5px;cursor:pointer;text-decoration:none;text-align:center}
 .sl-hero .acts .on{background:#F5E6D0;color:#4A3325;border-color:transparent;font-weight:700}
 .sl-m{padding:15px;border-radius:20px;background:var(--card,#FFFDF9);border:1px solid var(--line,#e8dccb);margin-bottom:14px}
 .sl-m h4{margin:0 0 4px;font-size:14.5px}
@@ -2984,35 +2991,51 @@ const ST=document.createElement("style");ST.id="d45css";ST.textContent=`
 .sl-m button{padding:9px 13px;border-radius:12px;border:1px solid #dcc3a5;background:transparent;color:var(--ink,#3E2A1E);font:inherit;font-size:12.5px;cursor:pointer}
 .sl-m button.on{background:linear-gradient(150deg,#5A3B28,#3E2A1E);color:#F5D9A8;border-color:transparent;font-weight:700}
 .sl-m .sep{margin-top:10px;padding-top:10px;border-top:1px solid var(--line,#eee1cf)}
+.sl-list{background:var(--card,#FFFDF9);border:1px solid var(--line,#e8dccb);border-radius:22px;padding:8px 14px}
+.sl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line,#f0e5d6)}
+.sl-row:last-child{border-bottom:0}
+.sl-row b{font-size:15px}
+.sl-row .t{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.sl-row.nx b,.sl-row.nx .t{color:#7D5A44}
+.sl-row.nx{position:relative}
+.sl-row .tag{font-size:10px;background:#7D5A44;color:#FFF6EA;border-radius:999px;padding:2px 8px;margin-inline-start:8px;vertical-align:middle}
+.sl-row label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut,#8a7a68)}
 html.dk .sl-m{background:#241C16;border-color:#3a2d23}
 html.dk .sl-m button{border-color:#4a382b;color:#F0E3D2}
 html.dk .sl-m button.on{background:linear-gradient(150deg,#8A6446,#5A3B28);color:#FFF3E1}
+html.dk .sl-list{background:#241C16;border-color:#3a2d23}
+html.dk .sl-row{border-color:#33271f}
 @media(prefers-reduced-motion:reduce){.sl-hero *{transition:none}}
 `;
 document.head.appendChild(ST);
 const M={eg:[19.5,17.5,"الهيئة المصرية"],mwl:[18,17,"رابطة العالم الإسلامي"],kar:[18,18,"كراتشي"],dub:[18.2,18.2,"دبي والخليج"],makkah:[18.5,18.5,"أم القرى"]};
 const curM=()=>{const f=+localStorage.rs_fajr||19.5,i=+localStorage.rs_isha||17.5;for(const k in M){if(Math.abs(M[k][0]-f)<.05&&Math.abs(M[k][1]-i)<.05)return k}return "eg"};
+const nfOn=()=>{try{return !!(JSON.parse(localStorage.rs_data||"{}").pnf)&&("Notification"in window)&&Notification.permission==="granted"}catch(e){return false}};
 const panel=()=>{
-  const c=curM(),a=+localStorage.rs_asr||1,on=(typeof nfOn==="function")?nfOn():false;
-  return `<div class="sl-m"><h4>طريقة الحساب</h4><p>لو المواقيت فرقت عن مسجدك بدقيقة أو دقيقتين، غيّر الطريقة والمواقيت بتتحدّث على طول.</p>
+  const c=curM(),a=+localStorage.rs_asr||1,on=nfOn();
+  return `<div class="sl-m"><h4>طريقة الحساب</h4><p>لو المواقيت فرقت عن مسجدك دقيقة أو دقيقتين، غيّر الطريقة والمواقيت بتتحدّث على طول.</p>
   <div class="row2">${Object.keys(M).map(k=>`<button data-sl="m" data-v="${k}" class="${k===c?"on":""}">${M[k][2]}</button>`).join("")}</div>
   <div class="row2 sep"><button data-sl="a" data-v="1" class="${a===1?"on":""}">العصر: الجمهور</button><button data-sl="a" data-v="2" class="${a===2?"on":""}">العصر: الحنفي</button></div>
   <div class="row2 sep"><button data-a="pnf" class="${on?"on":""}">${on?"🔔 التنبيه شغّال ✓":"🔔 شغّل تنبيه الصلاة"}</button></div>
   <p style="margin:10px 0 0">الفجر ${AR((+localStorage.rs_fajr||19.5).toFixed(1))}° · العشاء ${AR((+localStorage.rs_isha||17.5).toFixed(1))}° · ${a===2?"العصر حنفي":"العصر جمهور"}</p></div>`;
 };
+const list=()=>{
+  const t=tm()||{},d=done(),n=nx();
+  return `<div class="sl-list">${PR.map(([k,v])=>`<div class="sl-row ${n[0]===k?"nx":""}"><span><b>${v}</b>${n[0]===k?'<span class="tag">الجاية</span>':""}</span><span style="display:flex;align-items:center;gap:12px">${k==="sunrise"?"":`<label><input type="checkbox" data-a="prd" data-v="${k}" ${d[k]?"checked":""}>تمت</label>`}<span class="t">${t[k]?fmt(t[k]):"—"}</span></span></div>`).join("")}</div>`;
+};
 R.salah=()=>{
-  let n=["fajr","الفجر",Date.now()];try{n=nxt()}catch(e){}
-  const left=Math.max(0,n[2]-Date.now());
-  const on=(typeof nfOn==="function")?nfOn():false;
-  return `<div class="w"><div class="hd"><h2>مواقيت الصلاة</h2><p>${(typeof loc==="function"?loc().n:"")} · ${(typeof hjs==="function"?hjs():"")}</p></div>
+  const n=nx(),on=nfOn();
+  return `<div class="w"><div class="hd"><h2>مواقيت الصلاة</h2><p>مواقيت اليوم محسوبة على موقعك، ولو مش مظبوطة غيّر طريقة الحساب تحت.</p></div>
   <div class="sl-hero">
     <div class="lbl">باقي على ${n[1]}</div>
-    <div class="big" id="nxc">${cdn(left)}</div>
-    <div class="sub">${n[1]} · ${hm(n[2])}</div>
+    <div class="big" id="nxc">${cd(n[2]-Date.now())}</div>
+    <div class="sub">${n[1]} · ${fmt(n[2])}</div>
     <div class="acts"><a href="#athkar">أذكار</a><a href="#quran">القرآن</a><button data-a="pnf" class="${on?"on":""}">${on?"التنبيه شغّال":"فعّل التنبيه"}</button></div>
   </div>
+  ${list()}
+  <div style="height:14px"></div>
   ${panel()}
-  ${rSalah()}
+  <p class="mut" style="font-size:11.5px;line-height:1.6;text-align:center">المواقيت تقريبية ومحسوبة فلكيًا. اضبطها على مسجدك بالطريقة اللي فوق، ولو فيه فرق بسيط استخدم إعداد الفرق في تبويب الصلاة.</p>
   </div>`;
 };
 document.addEventListener("click",e=>{
@@ -3022,7 +3045,6 @@ document.addEventListener("click",e=>{
   else{localStorage.rs_asr=b.dataset.v}
   try{navigator.vibrate&&navigator.vibrate(10)}catch(x){}
   try{rr()}catch(x){}
-  setTimeout(()=>{try{rr()}catch(x){}},60);
 },true);
 const addBtn=()=>{
   const h=Q(".nhero");if(!h||h.querySelector(".sl-go"))return;
@@ -3031,9 +3053,9 @@ const addBtn=()=>{
   h.appendChild(a);
 };
 const hook=()=>{
-  if(!V.includes("salah"))V.push("salah");
-  BT.salah="مواقيت الصلاة";
-  const app=Q("#app");if(app&&!Q("#v-salah")){const s=document.createElement("section");s.className="v";s.id="v-salah";app.appendChild(s)}
+  try{if(!V.includes("salah"))V.push("salah")}catch(e){}
+  try{BT.salah="مواقيت الصلاة"}catch(e){}
+  try{const app=Q("#app");if(app&&!Q("#v-salah")){const s=document.createElement("section");s.className="v";s.id="v-salah";app.appendChild(s)}}catch(e){}
   addBtn();
 };
 const oShow=window.show;window.show=function(){hook();return oShow.apply(this,arguments)};
