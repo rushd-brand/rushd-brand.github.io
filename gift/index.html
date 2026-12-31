@@ -3643,4 +3643,139 @@ setTimeout(ins,800);
   setInterval(dock,5000);
 })();
 </script>
+<script id="ph60">
+(function(){
+  if(window.__d60)return;window.__d60=1;
+  var Q=function(s){return document.querySelector(s)};
+  var css=`
+  #v-qibla .qb-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:6px}
+  .qb-compass{position:relative;width:min(78vw,300px);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 50% 38%,#FFFDF8,#F3E8D7 62%,#E7D7C0 100%);
+    box-shadow:0 22px 44px -26px rgba(60,35,20,.65),inset 0 0 0 1px rgba(150,116,84,.35),inset 0 0 0 10px rgba(255,253,248,.55);
+    display:grid;place-items:center;transition:transform .25s ease}
+  body.dk .qb-compass,html.dk .qb-compass{background:radial-gradient(circle at 50% 38%,#2A2018,#1E1710 62%,#161009);box-shadow:0 22px 44px -26px rgba(0,0,0,.8),inset 0 0 0 1px rgba(201,165,126,.28),inset 0 0 0 10px rgba(30,22,16,.6)}
+  .qb-dial{position:absolute;inset:0;border-radius:50%}
+  .qb-tick{position:absolute;left:50%;top:6px;width:2px;height:10px;background:rgba(125,90,68,.5);transform-origin:50% calc(min(78vw,300px)/2 - 6px)}
+  body.dk .qb-tick,html.dk .qb-tick{background:rgba(226,205,175,.45)}
+  .qb-card{position:absolute;font-size:13px;font-weight:700;color:#8A6A52;transform:translate(-50%,-50%)}
+  .qb-card.n{color:#6B4630;font-size:15px}
+  body.dk .qb-card,html.dk .qb-card{color:#C9B49C}
+  .qb-needle{position:absolute;inset:0;border-radius:50%;transition:transform .18s linear;will-change:transform}
+  .qb-arrow{position:absolute;left:50%;top:10%;transform:translateX(-50%);width:0;height:0;
+    border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:0}
+  .qb-arm{position:absolute;left:50%;top:16%;transform:translateX(-50%);width:6px;height:34%;border-radius:6px;
+    background:linear-gradient(180deg,#9C6B49,#5B3A26);box-shadow:0 2px 8px rgba(60,35,20,.3)}
+  .qb-kaaba{position:absolute;left:50%;top:6%;transform:translateX(-50%);width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(180deg,#3A2A20,#171009);box-shadow:0 6px 14px rgba(30,18,10,.45);display:grid;place-items:center;
+    color:#E9C98F;font-size:14px;border:1px solid rgba(233,201,143,.45)}
+  .qb-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;
+    background:rgba(255,253,248,.94);box-shadow:inset 0 0 0 1px rgba(150,116,84,.35),0 10px 22px -14px rgba(60,35,20,.6);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+  body.dk .qb-hub,html.dk .qb-hub{background:rgba(38,29,23,.95);box-shadow:inset 0 0 0 1px rgba(201,165,126,.3)}
+  .qb-hub b{font-size:23px;color:#3E2A1E;line-height:1;font-variant-numeric:tabular-nums}
+  body.dk .qb-hub b,html.dk .qb-hub b{color:#F5E6D0}
+  .qb-hub small{font-size:10px;color:#8A6A52}
+  .qb-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .qb-actions button{height:42px;padding:0 16px;border-radius:13px;border:1px solid rgba(125,90,68,.25);
+    background:#FFFDF8;color:#6B4630;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .qb-actions button.primary{background:linear-gradient(180deg,#9C6B49,#6B4630);color:#FFF7EC;border-color:transparent}
+  .qb-info{width:100%;background:var(--card,#FFFDF9);border:1px solid rgba(125,90,68,.18);border-radius:18px;padding:14px 16px}
+  .qb-info div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:13px;border-bottom:1px dashed rgba(125,90,68,.16)}
+  .qb-info div:last-child{border-bottom:0}
+  .qb-info b{color:#3E2A1E}
+  body.dk .qb-info b,html.dk .qb-info b{color:#F0E3D2}
+  `;
+  var st=document.createElement('style');st.id='ph60-css';st.textContent=css;document.head.appendChild(st);
+
+  function loc(){try{return JSON.parse(localStorage.rs_data||'{}').p_loc||{lat:31.2,lng:29.92,n:'الإسكندرية'}}catch(e){return {lat:31.2,lng:29.92,n:'الإسكندرية'}}}
+  function qib(){var l=loc(),R=Math.PI/180,a=39.8262*R-l.lng*R,y=Math.sin(a),x=Math.cos(l.lat*R)*Math.tan(21.4225*R)-Math.sin(l.lat*R)*Math.cos(a);return (Math.atan2(y,x)/R+360)%360}
+  function dist(){var l=loc(),R=Math.PI/180,la1=l.lat*R,la2=21.4225*R,dla=la2-la1,dlo=(39.8262-l.lng)*R;
+    var h=Math.sin(dla/2)*Math.sin(dla/2)+Math.cos(la1)*Math.cos(la2)*Math.sin(dlo/2)*Math.sin(dlo/2);
+    return Math.round(6371*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h)))}
+  function AR(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+
+  var H=null;
+  function onOri(e){
+    var h=null;
+    if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;
+    else if(typeof e.alpha==='number')h=360-e.alpha;
+    if(h===null||isNaN(h))return;
+    H=h; paint();
+  }
+  function paint(){
+    var n=Q('#qb-needle'),d=Q('#qb-dial'),dg=Q('#qb-deg');
+    var B=qib();
+    var rot=(H===null)?B:(B-H);
+    if(n)n.style.transform='rotate('+rot+'deg)';
+    if(d)d.style.transform='rotate('+(H===null?0:-H)+'deg)';
+    if(dg)dg.textContent=AR(Math.round(rot<0?rot+360:rot))+'°';
+  }
+  window.__qbStart=function(){
+    var done=function(){paint()};
+    try{
+      if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){
+        DeviceOrientationEvent.requestPermission().then(function(r){if(r==='granted'){window.addEventListener('deviceorientationabsolute',onOri,true);window.addEventListener('deviceorientation',onOri,true)}done()}).catch(done);
+      }else{
+        window.addEventListener('deviceorientationabsolute',onOri,true);
+        window.addEventListener('deviceorientation',onOri,true);
+        done();
+      }
+    }catch(e){done()}
+  };
+
+  function section(){
+    var app=document.getElementById('app');if(!app)return null;
+    var s=document.getElementById('v-qibla');
+    if(!s){s=document.createElement('section');s.className='v';s.id='v-qibla';app.appendChild(s)}
+    try{if(typeof V!=='undefined'&&!V.includes('qibla'))V.push('qibla')}catch(e){}
+    return s;
+  }
+
+  function render(){
+    var B=qib(),D=dist(),L=loc();
+    var rot=(H===null)?B:(B-H);
+    var ticks='';
+    for(var i=0;i<72;i++){ticks+='<i class="qb-tick" style="transform:translateX(-50%) rotate('+(i*5)+'deg) translateY(0);opacity:'+(i%9===0?'.9':'.45')+'"></i>'}
+    var cards='';
+    var pos=[['n','ش',0],['e','ق',90],['s','ج',180],['w','غ',270]];
+    pos.forEach(function(p){
+      var a=p[2]*Math.PI/180,r=41;
+      cards+='<span class="qb-card '+p[0]+'" style="left:'+(50+r*Math.sin(a))+'%;top:'+(50-r*Math.cos(a))+'%">'+p[1]+'</span>';
+    });
+    return '<div class="w"><div class="hd"><h2>القبلة</h2><p>وجّه الموبايل على الأرض، والسهم بيوصلك لاتجاه الكعبة من مكانك.</p></div>'
+      +'<div class="qb-wrap">'
+      +'<div class="qb-compass"><div class="qb-dial" id="qb-dial">'+ticks+cards+'</div>'
+      +'<div class="qb-needle" id="qb-needle" style="transform:rotate('+rot+'deg)"><div class="qb-arm"></div><div class="qb-kaaba">🕋</div></div>'
+      +'<div class="qb-hub"><b id="qb-deg">'+AR(Math.round(rot<0?rot+360:rot))+'°</b><small>من الشمال</small></div></div>'
+      +'<div class="qb-actions"><button class="primary" onclick="window.__qbStart&&window.__qbStart()">شغّل البوصلة</button>'
+      +'<button onclick="try{A.ploc()}catch(e){}">حدّد موقعي</button></div>'
+      +'<div class="qb-info"><div><span>المكان</span><b>'+String(L.n||'موقعي')+'</b></div>'
+      +'<div><span>اتجاه القبلة</span><b>'+AR(Math.round(B))+'° من الشمال</b></div>'
+      +'<div><span>المسافة للكعبة</span><b>'+AR(D)+' كم</b></div></div>'
+      +'<p class="mut" style="font-size:11.5px;text-align:center;line-height:1.6">لو السهم مش بيتحرك، اضغط «شغّل البوصلة» ولف الموبايل على شكل ٨ مرة. في الأماكن اللي فيها معادن كتير (عربية، سرداب) البوصلة بتغلط — استخدم درجة الاتجاه المكتوبة.</p>'
+      +'</div></div>';
+  }
+
+  function boot(){
+    if(!section())return;
+    try{R.qibla=render}catch(e){}
+    try{R.after_qibla=function(){paint()}}catch(e){}
+    try{
+      var oRr=window.rr;
+      // no-op: rr is lexical, but paint after render is handled by after_qibla
+    }catch(e){}
+    // add entry links
+    var iv=setInterval(function(){
+      var hero=document.querySelector('#v-salah .sl-hero .acts');
+      if(hero&&!hero.querySelector('[data-qb]')){
+        var a=document.createElement('a');a.href='#qibla';a.setAttribute('data-qb','1');a.textContent='القبلة';
+        hero.appendChild(a);
+      }
+    },900);
+    setTimeout(function(){clearInterval(iv)},30000);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+  setInterval(function(){ if(document.getElementById('v-qibla')&&document.getElementById('v-qibla').classList.contains('on')) paint(); },1500);
+})();
+</script>
 </body></html>
