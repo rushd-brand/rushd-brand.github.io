@@ -3241,7 +3241,7 @@ const clean2=()=>{
         if(/إنجازاتك|نشاطك آخر|مستوى\s*\d|نقطة\s*🔥/.test(t)&&!/بياناتك|الحساب|إعدادات/.test(t))c.remove();
       });
       [...me.querySelectorAll("small,span,b,div")].forEach(e=>{
-        if(e.children.length===0&&/^(مستوى|نقطة|يوم ورا بعض|يوم معانا|عادة|درس|لعبة|تحدي)\s*$/i.test((e.textContent||"").trim()))e.style.display="none";
+        if(e.children.length===0&&/^(مستوى|نقطة|يوم ورا بعض|يوم معانا|عادة|درس|لعبة|تحدي)\s*$/i.test((e.textContent||"").trim())){const p=e.parentElement;if(p&&p!==me&&p.children.length<=3&&(p.textContent||"").length<26)p.style.display="none";else e.style.display="none"}
       });
       [...me.querySelectorAll("*")].forEach(e=>{
         if(e.children.length===0&&/نقطة|يوم ورا بعض|يوم معانا|عادة|درس|لعبة|تحدي/.test(e.textContent||"")&&/^[^\w]{0,4}\s*[\u0660-\u0669\d]/.test((e.textContent||"").trim())){const p=e.parentElement;if(p&&p!==me&&(p.textContent||"").length<40)p.style.display="none";else e.style.display="none"}
