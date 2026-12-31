@@ -2797,6 +2797,7 @@ function mount(){
     const n=build();
     w.insertBefore(n,w.firstChild);
     if(hero2){const one=w.querySelector(".one");if(one&&one.nextSibling)w.insertBefore(hero2,one.nextSibling);else w.appendChild(hero2)}
+    if(hero2&&!hero2.__cd){hero2.__cd=1;[...hero2.querySelectorAll("*")].forEach(n=>{const t=(n.textContent||"").trim();if(t.length>0&&t.length<42&&/باقي/.test(t)&&/على/.test(t)){n.style.display="none"}})}
   }
   tick();
 }
