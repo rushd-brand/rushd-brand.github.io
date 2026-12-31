@@ -4696,6 +4696,8 @@ html.dk .z73-prog{background:#241A14;border-color:#3A2A20;color:#D6BE9C}
 .z73-tabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:0 2px 4px}
 .z73-tabs::-webkit-scrollbar{display:none}
 .z73-tabs button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-size:13px;display:flex;align-items:center;gap:6px}
+#v-athkar .z73-tabs button{background-image:none!important;background-color:var(--card)}
+#v-athkar .z73-tabs button.on{background-image:linear-gradient(150deg,#8A6242,#5C4130)!important;background-color:#5C4130;color:#FBF3E3;border-color:transparent}
 .z73-tabs button.on{background:linear-gradient(150deg,#8A6242,#5C4130);color:#FBF3E3;border-color:transparent}
 .z73-tabs button i{font-style:normal;font-size:10.5px;opacity:.75}
 .z73-tabs button.on i{opacity:.9}
@@ -4752,7 +4754,7 @@ function cards(c){
       <span class="z73-n">${A73(i+1)}</span>
       <p class="z73-t">${it.t}</p>
       <div class="z73-f"><span class="z73-s">${it.s||""}</span>
-      <button class="z73-b${full?" done":""}" data-a="z3c" data-c="${c}" data-i="${i}">${full?"تم ✓":A73(n)+" / "+A73(it.c)}</button></div>
+      <button class="z73-b${full?" done":""}" data-a="z3c" data-c="${c}" data-i="${i}">${full?"تم ✓":`<bdi dir="ltr">${A73(n)} / ${A73(it.c)}</bdi>`}</button></div>
     </div>`;
   }).join("");
 }
@@ -4778,7 +4780,7 @@ function screen(){
   if(!cats.some(([k])=>k===T32))T32="m";
   const body=(T32==="t")?tasbih():cards(T32);
   return `<div class="z73">
-    <div class="z73-top"><div><span class="z73-lb">أذكار اليوم</span><b class="z73-ti">ذكر يطمّن القلب</b></div><div class="z73-prog"><b>${A73(d.d)}</b> من ${A73(d.t)}</div></div>
+    <div class="z73-top"><div><span class="z73-lb">أذكار اليوم</span><b class="z73-ti">ذكر يطمّن القلب</b></div><div class="z73-prog">${d.d===0?`<b><bdi dir="ltr">${A73(d.t)}</bdi></b> ذكرًا`:`<b><bdi dir="ltr">${A73(d.d)}</bdi></b> من <bdi dir="ltr">${A73(d.t)}</bdi>`}</div></div>
     <div class="z73-tabs">${cats.map(([k,lb])=>{
       const dd=(k==="t")?null:doneN(k),tot=(k==="t")?null:list(k).length;
       return `<button data-a="z3tab" data-v="${k}" class="${T32===k?"on":""}">${lb}${dd!==null?` <i>${A73(dd)}/${A73(tot)}</i>`:""}</button>`
