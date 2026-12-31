@@ -2286,4 +2286,22 @@ try{
 })();
 
 </script>
+<script id="ph31">
+(()=>{
+if(window.__d31)return;window.__d31=1;
+try{
+document.addEventListener("click",function(e){try{if(e.target.closest&&e.target.closest('[data-a="qtx"]'))window.__userdl=Date.now()}catch(x){}},true);
+const ots=window.ts;
+if(typeof ots==="function"){
+  window.ts=function(m){
+    const s=String(m||"");
+    const manual=(Date.now()-(window.__userdl||0))<120000;
+    if(!manual&&/المصحف كله|فشل التحميل، جرّب تاني على نت أحسن/.test(s))return;
+    return ots.apply(this,arguments);
+  };
+}
+}catch(e){}
+})();
+
+</script>
 </body></html>
