@@ -4897,7 +4897,7 @@ function screen(){
   return `<div class="k7">
     <div class="k7-top"><div><span class="k7-lb">ختمة القرآن</span><b class="k7-ti">صفحة بصفحة، لحد الختام</b></div><div class="k7-chip">${left<=0?"تمت الختمة ✓":A74(left)+" صفحة باقية"}</div></div>
     <div class="k7-hero">
-      <div class="k7-ht"><b>ختمتك الحالية</b><span class="k7-hc">${A74(juzDone)} من ٣٠ جزء</span></div>
+      <div class="k7-ht"><b>ختمتك الحالية</b><span class="k7-hc">${juzDone?`<bdi dir="ltr">${A74(juzDone)}</bdi> من ٣٠ جزء`:"لسه في البداية"}</span></div>
       <div class="k7-ring">
         <svg viewBox="0 0 172 172"><circle class="bg" cx="86" cy="86" r="76"/><circle class="pr" cx="86" cy="86" r="76" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off}"/></svg>
         <div class="k7-rin"><b><bdi dir="ltr">${max?A74(pct)+"٪":"—"}</bdi></b><small>${max?"من المصحف":"لسه ما بدأتش"}</small></div>
