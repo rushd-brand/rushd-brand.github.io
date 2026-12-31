@@ -1508,7 +1508,7 @@ R.progress=()=>{
 };
 const TILE=`<a class="card" href="#progress" style="display:flex;align-items:center;gap:12px;padding:14px 16px;margin-top:12px;border-radius:20px;text-decoration:none;color:var(--ink)"><span style="width:40px;height:40px;border-radius:13px;background:#7D5A44;color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 auto">🏆</span><span style="flex:1;min-width:0"><b style="display:block;font-size:15px">تقدمي · المستوى ${lv().l+1} ${lv().nm}</b><span class="mut" style="display:block;font-size:12px;margin-top:2px">${XPv()} نقطة · ${badges().filter(b=>b.on).length} شارة · 🔥 ${streak()} يوم</span></span><span class="mut" style="font-size:20px;flex:0 0 auto">‹</span></a>`;
 const mk=()=>{const a=Q("#app");if(!a)return null;let sec=Q("#v-progress");if(!sec){sec=document.createElement("section");sec.className="v";sec.id="v-progress";a.appendChild(sec)}return sec};
-const wrapHome=()=>{if(!R.home||R.home.__pg)return;const oh=R.home;const nw=()=>{const h=oh();if(h.includes('<div class="card ckc">'))return h.replace('<div class="card ckc">',TILE+'<div class="card ckc">');return h.replace('<div class="w">','<div class="w">'+TILE)};nw.__pg=1;R.home=nw}}catch(e){window.__azE1=e.message};
+const wrapHome=()=>{if(!R.home||R.home.__pg)return;const oh=R.home;const nw=()=>{const h=oh();if(h.includes('<div class="card ckc">'))return h.replace('<div class="card ckc">',TILE+'<div class="card ckc">');return h.replace('<div class="w">','<div class="w">'+TILE)};nw.__pg=1;R.home=nw};
 const setup=()=>{
   if(!V.includes("progress"))V.push("progress");BT.progress="تقدمي";
   wrapHome();mk();
@@ -1619,14 +1619,11 @@ A.aztr=()=>{const a=st();a.t=0;sv("az",a);rr()};
 /* entries: deen hub tile + home card */
 try{if(typeof HUB!=="undefined"&&HUB.deen&&HUB.deen.tools&&!HUB.deen.tools.some(t=>t[1]==="أذكار")){HUB.deen.tools.unshift(["📿","أذكار وورد اليوم","صباح ومساء ونوم وسبحة",()=>{AZT="m";location.hash="#athkar";go&&go("athkar","deen","أذكار")}])}}catch(e){}
 const AZCARD=`<a class="card" href="#athkar" style="display:flex;align-items:center;gap:12px;padding:14px 16px;margin-top:12px;border-radius:20px;text-decoration:none;color:var(--ink)"><span style="width:40px;height:40px;border-radius:13px;background:#2f6b4f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 auto">🕌</span><span style="flex:1;min-width:0"><b style="display:block;font-size:15px">أذكار النهارده</b><span class="mut" style="display:block;font-size:12px;margin-top:2px">صباح ${doneN("m")}/${L("m").length} · مساء ${doneN("e")}/${L("e").length} · نوم ${doneN("s")}/${L("s").length}</span></span><span class="mut" style="font-size:20px;flex:0 0 auto">‹</span></a>`;
-try{
-if(!window.__azHome){window.__azHome=1;const orr=window.rr;window.rr=function(){const r=orr.apply(this,arguments);return r};
-  const oh=R.home;const nw=()=>{const h=oh();if(h.indexOf("أذكار النهارده")>-1)return h;return h.replace('<div class="card ckc">',AZCARD+'<div class="card ckc">')};nw.__pg=1;R.home=nw}
-const mkSec=()=>{const a=Q("#app");if(a&&!Q("#v-athkar")){const s=document.createElement("section");s.className="v";s.id="v-athkar";a.appendChild(s)}};
-const os=window.show;window.show=function(){mkSec();return os.apply(this,arguments)};
-mkSec();
-if(document.readyState==="complete"){setTimeout(()=>{mkSec();try{rr()}catch(e){}},600)}
-else window.addEventListener("load",()=>setTimeout(()=>{mkSec();try{rr()}catch(e){}},600));
+const mkSec=()=>{const a=Q("#app");if(a&&!Q("#v-athkar")){const sc=document.createElement("section");sc.className="v";sc.id="v-athkar";a.appendChild(sc)}};
+try{if(!window.__azHome){window.__azHome=1;const oh=R.home;const nw=()=>{const h=oh();if(h.indexOf("أذكار النهارده")>-1)return h;return h.replace('<div class="card ckc">',AZCARD+'<div class="card ckc">')};nw.__pg=1;R.home=nw}}catch(e){window.__azE1=e.message}
+try{const os=window.show;window.show=function(){mkSec();return os.apply(this,arguments)}}catch(e){window.__azE2=e.message}
+try{mkSec()}catch(e){}
+setTimeout(()=>{try{mkSec();rr()}catch(e){}},700);
 })();
 </script>
 </body></html>
