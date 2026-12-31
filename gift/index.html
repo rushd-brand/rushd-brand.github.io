@@ -4696,7 +4696,7 @@ html.dk .z73-prog{background:#241A14;border-color:#3A2A20;color:#D6BE9C}
 .z73-tabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:0 2px 4px}
 .z73-tabs::-webkit-scrollbar{display:none}
 .z73-tabs button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-size:13px;display:flex;align-items:center;gap:6px}
-#v-athkar .z73-tabs{padding:4px 2px 8px;align-items:center}
+#v-athkar .z73-tabs{padding:4px 2px 8px;align-items:center;-webkit-mask-image:linear-gradient(to left,#000 82%,rgba(0,0,0,.15));mask-image:linear-gradient(to left,#000 82%,rgba(0,0,0,.15))}
 #v-athkar .z73-tabs button{background-image:none!important;background-color:var(--card);overflow:visible;line-height:1.5;font-size:14px;min-height:40px;padding:9px 15px}
 #v-athkar .z73-tabs button.on{background-image:linear-gradient(150deg,#8A6242,#5C4130)!important;background-color:#5C4130;color:#FBF3E3;border-color:transparent}
 .z73-tabs button.on{background:linear-gradient(150deg,#8A6242,#5C4130);color:#FBF3E3;border-color:transparent}
@@ -4734,7 +4734,7 @@ html.dk .z73-t{color:#F2E4D0}
 (()=>{
 if(window.__d73)return;window.__d73=1;
 try{window.ach=()=>{}}catch(e){}
-setTimeout(()=>{try{new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&/إنجاز جديد|دروس/.test(n.textContent||"")){n.remove()}}))}).observe(document.body,{childList:true,subtree:true})}catch(e){}},300);
+setTimeout(()=>{try{new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(/إنجاز جديد|دروس/.test((n.textContent||""))){const p=n.nodeType===1?n:(n.parentElement||n);try{p.remove()}catch(e){}}}))}).observe(document.body,{childList:true,subtree:true})}catch(e){}},300);
 const A73=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
 const CATS=()=>{try{return (window.__CATS||[["m","صباح"],["e","مساء"],["s","نوم"],["q","أدعية"],["t","سبحة"]])}catch(e){return[]}};
 const ATH=()=>window.__ATH||{};
@@ -4786,7 +4786,7 @@ function screen(){
     <div class="z73-top"><div><span class="z73-lb">أذكار اليوم</span><b class="z73-ti">ذكر يطمّن القلب</b></div><div class="z73-prog">${d.d===0?`<b><bdi dir="ltr">${A73(d.t)}</bdi></b> ذكرًا`:`<b><bdi dir="ltr">${A73(d.d)}</bdi></b> من <bdi dir="ltr">${A73(d.t)}</bdi>`}</div></div>
     <div class="z73-tabs">${cats.map(([k,lb])=>{
       const dd=(k==="t")?null:doneN(k),tot=(k==="t")?null:list(k).length;
-      return `<button data-a="z3tab" data-v="${k}" class="${T32===k?"on":""}">${lb}${dd!==null?` <i>${A73(dd)}/${A73(tot)}</i>`:""}</button>`
+      return `<button data-a="z3tab" data-v="${k}" class="${T32===k?"on":""}">${lb}${dd?` <i><bdi dir="ltr">${A73(dd)}/${A73(tot)}</bdi></i>`:""}</button>`
     }).join("")}</div>
     <div class="z73-list">${body}</div>
   </div>`;
