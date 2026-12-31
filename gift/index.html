@@ -335,7 +335,7 @@ body.tfull #hd,body.tfull #tb{display:none!important}body.tfull #app{padding-top
 <main id="app" hidden><section class="v" id="v-home"></section><section class="v" id="v-nb"></section><section class="v" id="v-habits"></section><section class="v" id="v-learn"></section><section class="v" id="v-play"></section><section class="v" id="v-tools"></section><section class="v" id="v-svc"></section><section class="v" id="v-dn"></section><section class="v" id="v-me"></section></main>
 <div id="tb" hidden><a href="#home" data-v="home"><svg viewBox="0 0 24 24"><use href="#i-home"/></svg>الرئيسية</a><a href="#nb" data-v="nb"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg>ملاحظاتي</a><a href="#habits" data-v="habits"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>العادات</a><a href="#quran" data-v="quran"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg>القرآن</a><button type="button" class="tbm" id="tmore" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><use href="#i-more"/></svg>الأقسام</button></div><div id="mr" hidden><div class="sh"><a href="#learn" data-v="learn"><svg viewBox="0 0 24 24"><use href="#i-trend"/></svg>تطوّر</a><a href="#dn" data-v="dn"><svg viewBox="0 0 24 24"><use href="#i-mosque"/></svg>إيمان</a><a href="#me" data-v="me"><svg viewBox="0 0 24 24"><use href="#i-user"/></svg>ملفي</a></div></div>
 <dialog id="gm"><div id="gb"></div><button class="o" id="gx">→ رجوع</button></dialog><dialog id="tour"></dialog>
-<div id="kp"><div class="kb"><input id="kpi" placeholder="دوّر على درس أو لعبة أو أداة.." autocomplete="off"><div id="kpl"></div></div></div><div id="ts" popover="manual" role="status"></div>
+<div id="kp"><div class="kb"><input id="kpi" placeholder="دوّر على سورة أو ذكر أو دعاء.." autocomplete="off"><div id="kpl"></div></div></div><div id="ts" popover="manual" role="status"></div>
 <script>
 const LES=[
 ["ابدأ بالصغير","العادة الكبيرة بتتبني من خطوة صغيرة بتتكرر. لو مش قادر تكمّل، يبقى الخطوة كبيرة قوي.","صغّر عادة من عاداتك لحاجة تخلص في دقيقتين."],
@@ -3261,6 +3261,32 @@ const oRr=window.rr;window.rr=function(){const r=oRr.apply(this,arguments);setTi
 try{new MutationObserver(()=>clean2()).observe(document.getElementById("app"),{childList:true,subtree:true})}catch(e){}
 setInterval(clean2,1000);
 clean2();
+})();
+</script>
+
+<script id="ph51">
+(()=>{
+if(window.__d51)return;window.__d51=1;
+const BAD=/تقدمي|ملاحظاتي|مذاكرة|نجاح|المستوى|نقطة|شارة|لعبة|درس|تحدي|يوميات/;
+const clean3=()=>{
+  try{
+    const me=document.getElementById("v-me");
+    if(me){
+      me.querySelectorAll(".card.stat").forEach(e=>e.style.display="none");
+      me.querySelectorAll(".grid.sm").forEach(g=>{if(!g.querySelector(".card.stat:not([style*='none'])"))g.style.display="none"});
+      me.querySelectorAll("a[href='#progress'],a[href='#nb'],a[href='#journey'],a[href='#inbox'],a[href='#tools'],a[href='#play']").forEach(a=>a.style.display="none");
+    }
+    const kpl=document.getElementById("kpl");
+    if(kpl)kpl.querySelectorAll(".kpx").forEach(d=>{if(BAD.test(d.textContent||""))d.remove()});
+    const kpi=document.getElementById("kpi");
+    if(kpi&&/لعبة|أداة/.test(kpi.placeholder||""))kpi.placeholder="دوّر على سورة أو ذكر أو دعاء..";
+  }catch(e){}
+};
+const oRr=window.rr;window.rr=function(){const r=oRr.apply(this,arguments);setTimeout(clean3,70);return r};
+const oShow=window.show;window.show=function(){const r=oShow.apply(this,arguments);setTimeout(clean3,120);return r};
+try{new MutationObserver(()=>clean3()).observe(document.body,{childList:true,subtree:true})}catch(e){}
+setInterval(clean3,1100);
+clean3();
 })();
 </script>
 
