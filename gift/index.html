@@ -5172,48 +5172,38 @@ html.dk #v-quran .qs .qsa button{border-color:#3E2D22;color:#D6BE9C}
 (()=>{
 if(window.__d78)return;window.__d78=1;
 const A78=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
-const S='<svg viewBox="0 0 24 24">',E='</svg>';
-const IC={play:S+'<path d="M8 5.5l11 6.5-11 6.5z"/>'+E,
- read:S+'<path d="M12 6.5C10.5 5 8 4.5 4 4.8v13c4-.3 6.5.2 8 1.7 1.5-1.5 4-2 8-1.7v-13c-4-.3-6.5.2-8 1.7z"/><path d="M12 6.5v13"/>'+E,
- star:S+'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>'+E,
- starOn:S+'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="currentColor"/>'+E,
- dl:S+'<path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/>'+E,
- ok:S+'<path d="M5 13l4 4L19 7"/>'+E};
+const L78=t=>String(t).replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
 function meta(n){
   try{
     const a=(window.SXM||[])[n-1];if(!a)return"";
     const c=a[0],mk=a[1]===1;
     const w=c===1?"آية واحدة":c===2?"آيتان":(c>=3&&c<=10?"آيات":"آية");
-    return (mk?"مكية":"مدنية")+" · "+'<bdi dir=\'ltr\'>'+A78(c)+"</bdi> "+w;
+    return (mk?"مكية":"مدنية")+' · <bdi dir="ltr">'+A78(c)+'</bdi> '+w;
   }catch(e){return""}
 }
+function numOf(card){
+  const b=card.querySelector("[data-v]");
+  if(b&&/^[0-9]+$/.test(b.dataset.v))return +b.dataset.v;
+  const qb=card.querySelector(".qb span")||card.querySelector(".qb");
+  if(qb){const t=L78(qb.textContent.trim());if(/^[0-9]+$/.test(t))return +t}
+  return 0;
+}
 function fix(){
-  const sec=document.getElementById('v-quran');if(!sec||!sec.classList.contains('on'))return;
-  sec.querySelectorAll('.qs').forEach(card=>{
-    if(card.dataset.q78)return;
-    const qb=card.querySelector('.qb span');const n=qb?+qb.textContent.trim():0;
-    if(!n)return;
-    if(qb)qb.innerHTML='<bdi dir="ltr">'+A78(n)+'</bdi>';
-    const h=card.querySelector('h3');
-    if(h&&!card.querySelector('.q7n')){
-      const wrap=document.createElement('div');wrap.className='q7n';
-      card.insertBefore(wrap,h);wrap.appendChild(h);
-      const m=document.createElement('small');m.className='q7m';m.innerHTML=meta(n);wrap.appendChild(m);
+  const sec=document.getElementById("v-quran");if(!sec||!sec.classList.contains("on"))return;
+  sec.querySelectorAll(".qs").forEach(card=>{
+    const n=numOf(card);if(!n)return;
+    const qb=card.querySelector(".qb span");
+    if(qb&&qb.dataset.q78!=="1"){qb.innerHTML='<bdi dir="ltr">'+A78(n)+"</bdi>";qb.dataset.q78="1"}
+    const html=meta(n);if(!html)return;
+    let m=card.querySelector(".sxm")||card.querySelector(".q7m");
+    if(m){if(m.dataset.q78!==html){m.innerHTML=html;m.dataset.q78=html}}
+    else{
+      const host=card.querySelector(".qmid")||card;
+      m=document.createElement("small");m.className="q7m";m.innerHTML=html;m.dataset.q78=html;host.appendChild(m);
     }
-    const btns=[...card.querySelectorAll(':scope > button')];
-    if(btns.length){
-      const box=document.createElement('div');box.className='qsa';
-      btns.forEach(b=>{
-        const a=b.dataset.a;
-        b.innerHTML=a==='qplay'?IC.play:a==='qrd'?IC.read:a==='qfav'?(b.textContent.indexOf('⭐')>=0?IC.starOn:IC.star):a==='qdl'?(b.textContent.indexOf('✓')>=0?IC.ok:IC.dl):b.innerHTML;
-        box.appendChild(b);
-      });
-      card.appendChild(box);
-    }
-    card.dataset.q78="1";
   });
 }
-setInterval(fix,450);
+setInterval(fix,400);
 })();
 </script>
 
