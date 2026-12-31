@@ -4007,6 +4007,26 @@ R.athkar=function(){
   return '<div class="w">'+hd+hero+grid+tabs+body+'</div>';
 };
 A.aztab=function(v){AZ=v;try{rr();scrollTo(0,0)}catch(e){}};
+var oAzc=A.azc;
+A.azc=function(v,el){
+  var r=oAzc.apply(this,arguments);
+  try{
+    var t=AZ||curTab(),p=prog(t);
+    var hd=document.querySelector('#v-athkar .az-head small');
+    if(hd)hd.textContent=p.t?(ar(p.d)+' من '+ar(p.t)+(p.d===p.t?' · خلصت ✓':'')):'';
+    var h=new Date().getHours(),hc=(h>=4&&h<16)?'m':'e';
+    if(t===hc){
+      var hero=document.querySelector('#v-athkar .azh');
+      if(hero){
+        var ph=prog(hc),em=hero.querySelector('em'),pc=hero.querySelector('.rg .p'),pp=hero.querySelector('p');
+        if(em)em.textContent=ar(ph.p)+'٪';
+        if(pc)pc.style.strokeDashoffset=100.5*(1-ph.p/100);
+        if(pp)pp.textContent=(ph.d===ph.t&&ph.t)?'خلصتها النهارده، تقبّل الله.':'فاضل '+ar(ph.t-ph.d)+' ذكر · دوس تكمّل وردك.';
+      }
+    }
+  }catch(e){}
+  return r;
+};
 })();
 </script>
 </body></html>
