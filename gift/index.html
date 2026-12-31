@@ -2379,6 +2379,7 @@ function render(){
   const hits=[];
   SN.forEach((n,i)=>{if(norm(n).indexOf(nq)>=0)hits.push([i+1,n])});
   if(!hits.length&&!CATS.some(c=>norm(c[1]).indexOf(nq)>=0)&&!PAGES.some(p=>norm(p[0]).indexOf(nq)>=0))return;
+  [...kpl.querySelectorAll("p")].forEach(p=>{if(!p.classList.contains("kph")&&/مفيش/.test(p.textContent))p.remove()});
   const head=document.createElement("p");head.className="kph";head.textContent="من التطبيق";head.style.cssText="padding:12px 22px 6px;font-size:12px;color:var(--mut);margin:0;font-weight:700";
   kpl.appendChild(head);
   CATS.forEach(c=>{if(norm(c[1]).indexOf(nq)>=0)add(kpl,c[1],()=>{closeKp();try{A.aztab(c[0])}catch(e){}open("athkar")},"أذكار")});
