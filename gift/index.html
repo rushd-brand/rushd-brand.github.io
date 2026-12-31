@@ -3550,8 +3550,19 @@ setTimeout(ins,800);
     if(a<0.15)return false;
     return g>r+12 && g>b+12 && g>60;
   }
+  function greenInImg(img){
+    if(!img||img==='none')return false;
+    var re=/rgba?\((\d+),\s*(\d+),\s*(\d+)/g,m;
+    while((m=re.exec(img))){ if(+m[2]>+m[1]+10 && +m[2]>+m[3]+10) return true; }
+    return false;
+  }
   function fix(el){
     var cs=getComputedStyle(el);
+    if(greenInImg(cs.backgroundImage)){
+      el.style.setProperty('background-image','linear-gradient(180deg,#9C6B49,#6B4630)','important');
+      el.style.setProperty('border-color','#5B3A26','important');
+      el.style.setProperty('color','#FFF7EC','important');
+    }
     if(isGreen(cs.backgroundColor)){
       el.style.setProperty('background',BR,'important');
       el.style.setProperty('border-color','#5B3A26','important');
@@ -3571,10 +3582,8 @@ setTimeout(ins,800);
     var els=root.querySelectorAll('button,a,[class],svg *');
     for(var i=0;i<els.length;i++){
       var el=els[i];
-      if(el.dataset&&el.dataset.c57)continue;
       if(el.tagName==='path'||el.tagName==='use'){continue}
       fix(el);
-      if(el.dataset)el.dataset.c57='1';
     }
   }
   var n=0;
