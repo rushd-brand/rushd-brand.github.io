@@ -3228,4 +3228,35 @@ clean();
 })();
 </script>
 
+<script id="ph50">
+(()=>{
+if(window.__d50)return;window.__d50=1;
+const clean2=()=>{
+  try{
+    const me=document.getElementById("v-me");
+    if(me){
+      me.querySelectorAll(".card,.card *").forEach(()=>{});
+      [...me.querySelectorAll(".card")].forEach(c=>{
+        const t=(c.textContent||"").replace(/\s+/g," ");
+        if(/إنجازاتك|نشاطك آخر|مستوى\s*\d|نقطة\s*🔥/.test(t)&&!/بياناتك|الحساب|إعدادات/.test(t))c.remove();
+      });
+      [...me.querySelectorAll("small,span,b,div")].forEach(e=>{
+        if(e.children.length===0&&/^(مستوى|نقطة|يوم ورا بعض|يوم معانا|عادة|درس|لعبة|تحدي)\s*$/i.test((e.textContent||"").trim()))e.style.display="none";
+      });
+      [...me.querySelectorAll("div")].forEach(e=>{
+        if(e.children.length<=1&&/^\s*[\u0660-\u0669\d]+\s*(مستوى|نقطة|يوم|عادة|درس|لعبة|تحدي)/.test(e.textContent||""))e.style.display="none";
+      });
+    }
+    document.querySelectorAll('.kp-item,.kpi,.pal-item,[data-kp]').forEach(e=>{
+      if(/تقدمي|ملاحظاتي|مذاكرة|نجاح/.test(e.textContent||""))e.remove();
+    });
+  }catch(e){}
+};
+const oRr=window.rr;window.rr=function(){const r=oRr.apply(this,arguments);setTimeout(clean2,60);return r};
+try{new MutationObserver(()=>clean2()).observe(document.getElementById("app"),{childList:true,subtree:true})}catch(e){}
+setInterval(clean2,1000);
+clean2();
+})();
+</script>
+
 </body></html>
