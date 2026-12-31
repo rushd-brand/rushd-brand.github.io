@@ -1,4 +1,4 @@
-const CACHE = "rushd-gift-v177";
+const CACHE = "rushd-gift-v178";
 const QT = "rushd-quran-text";
 const QTU = "https://api.alquran.cloud/v1/quran/quran-uthmani";
 const ASSETS = ["./", "index.html", "a/f/thm-Light.woff2", "a/f/thm-Regular.woff2", "a/f/thm-Medium.woff2", "a/f/thm-Bold.woff2", "a/f/thm-Black.woff2", "a/f/lama-Regular.woff", "a/f/lama-Medium.woff", "a/f/lama-SemiBold.woff", "a/f/lama-Bold.woff", "a/f/amiri-quran-ar.woff2", "manifest.webmanifest", "privacy.html", "journey.json", "a/9ad38d9743.otf", "a/dafbd0eb5b.ttf", "a/cfc62f6d46.webp", "a/51a5c835dd.webp", "a/1db58be49c.webp", "a/hall.jpg", "a/mosque.jpg", "a/quran.jpg", "icon-180.png", "badge-96.png", "icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png", "favicon.ico"];
