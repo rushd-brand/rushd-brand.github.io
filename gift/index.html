@@ -3028,7 +3028,7 @@ R.salah=()=>{
   return `<div class="w"><div class="hd"><h2>مواقيت الصلاة</h2><p>مواقيت اليوم محسوبة على موقعك، ولو مش مظبوطة غيّر طريقة الحساب تحت.</p></div>
   <div class="sl-hero">
     <div class="lbl">باقي على ${n[1]}</div>
-    <div class="big" id="nxc">${cd(n[2]-Date.now())}</div>
+    <div class="big" id="slcd">${cd(n[2]-Date.now())}</div>
     <div class="sub">${n[1]} · ${fmt(n[2])}</div>
     <div class="acts"><a href="#athkar">أذكار</a><a href="#quran">القرآن</a><button data-a="pnf" class="${on?"on":""}">${on?"التنبيه شغّال":"فعّل التنبيه"}</button></div>
   </div>
@@ -3060,8 +3060,10 @@ const hook=()=>{
 };
 const oShow=window.show;window.show=function(){hook();return oShow.apply(this,arguments)};
 const oRr=window.rr;window.rr=function(){const r=oRr.apply(this,arguments);try{addBtn()}catch(e){}return r};
+const tick=()=>{const e=Q("#slcd");if(!e)return;const n=nx();e.textContent=cd(n[2]-Date.now())};
+setInterval(tick,1000);
 hook();
-setTimeout(()=>{try{hook();addBtn()}catch(e){}},700);
+setTimeout(()=>{try{hook();addBtn();tick()}catch(e){}},700);
 })();
 </script>
 
