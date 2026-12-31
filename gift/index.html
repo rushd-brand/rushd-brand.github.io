@@ -2963,4 +2963,84 @@ setTimeout(()=>{try{hook();if(location.hash==="#progress")rr()}catch(e){}},600);
 })();
 </script>
 
+<script id="ph45">
+(()=>{
+if(window.__d45)return;window.__d45=1;
+const Q=s=>document.querySelector(s);
+const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
+const ST=document.createElement("style");ST.id="d45css";ST.textContent=`
+.sl-hero{position:relative;overflow:hidden;border-radius:26px;padding:20px;color:#FBF3E7;background:linear-gradient(140deg,#4A3325,#7D5A44 60%,#A98163);box-shadow:0 18px 38px #4a332533;margin-bottom:14px}
+.sl-hero:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 86% 0%,#ffffff24,transparent 62%);pointer-events:none}
+.sl-hero .lbl{font-size:12.5px;opacity:.85;position:relative;z-index:1}
+.sl-hero .big{font-size:44px;font-weight:800;line-height:1.05;margin:6px 0 4px;letter-spacing:.5px;position:relative;z-index:1;font-variant-numeric:tabular-nums}
+.sl-hero .sub{font-size:13px;opacity:.9;position:relative;z-index:1}
+.sl-hero .acts{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1;flex-wrap:wrap}
+.sl-hero .acts button,.sl-hero .acts a{flex:1;min-width:120px;border:1px solid #ffffff33;background:#ffffff1f;color:#FBF3E7;border-radius:14px;padding:10px 12px;font:inherit;font-size:12.5px;cursor:pointer;text-decoration:none;text-align:center}
+.sl-hero .acts .on{background:#F5E6D0;color:#4A3325;border-color:transparent;font-weight:700}
+.sl-m{padding:15px;border-radius:20px;background:var(--card,#FFFDF9);border:1px solid var(--line,#e8dccb);margin-bottom:14px}
+.sl-m h4{margin:0 0 4px;font-size:14.5px}
+.sl-m p{margin:0 0 11px;font-size:11.5px;color:var(--mut,#8a7a68);line-height:1.5}
+.sl-m .row2{display:flex;flex-wrap:wrap;gap:7px}
+.sl-m button{padding:9px 13px;border-radius:12px;border:1px solid #dcc3a5;background:transparent;color:var(--ink,#3E2A1E);font:inherit;font-size:12.5px;cursor:pointer}
+.sl-m button.on{background:linear-gradient(150deg,#5A3B28,#3E2A1E);color:#F5D9A8;border-color:transparent;font-weight:700}
+.sl-m .sep{margin-top:10px;padding-top:10px;border-top:1px solid var(--line,#eee1cf)}
+html.dk .sl-m{background:#241C16;border-color:#3a2d23}
+html.dk .sl-m button{border-color:#4a382b;color:#F0E3D2}
+html.dk .sl-m button.on{background:linear-gradient(150deg,#8A6446,#5A3B28);color:#FFF3E1}
+@media(prefers-reduced-motion:reduce){.sl-hero *{transition:none}}
+`;
+document.head.appendChild(ST);
+const M={eg:[19.5,17.5,"الهيئة المصرية"],mwl:[18,17,"رابطة العالم الإسلامي"],kar:[18,18,"كراتشي"],dub:[18.2,18.2,"دبي والخليج"],makkah:[18.5,18.5,"أم القرى"]};
+const curM=()=>{const f=+localStorage.rs_fajr||19.5,i=+localStorage.rs_isha||17.5;for(const k in M){if(Math.abs(M[k][0]-f)<.05&&Math.abs(M[k][1]-i)<.05)return k}return "eg"};
+const panel=()=>{
+  const c=curM(),a=+localStorage.rs_asr||1,on=(typeof nfOn==="function")?nfOn():false;
+  return `<div class="sl-m"><h4>طريقة الحساب</h4><p>لو المواقيت فرقت عن مسجدك بدقيقة أو دقيقتين، غيّر الطريقة والمواقيت بتتحدّث على طول.</p>
+  <div class="row2">${Object.keys(M).map(k=>`<button data-sl="m" data-v="${k}" class="${k===c?"on":""}">${M[k][2]}</button>`).join("")}</div>
+  <div class="row2 sep"><button data-sl="a" data-v="1" class="${a===1?"on":""}">العصر: الجمهور</button><button data-sl="a" data-v="2" class="${a===2?"on":""}">العصر: الحنفي</button></div>
+  <div class="row2 sep"><button data-a="pnf" class="${on?"on":""}">${on?"🔔 التنبيه شغّال ✓":"🔔 شغّل تنبيه الصلاة"}</button></div>
+  <p style="margin:10px 0 0">الفجر ${AR((+localStorage.rs_fajr||19.5).toFixed(1))}° · العشاء ${AR((+localStorage.rs_isha||17.5).toFixed(1))}° · ${a===2?"العصر حنفي":"العصر جمهور"}</p></div>`;
+};
+R.salah=()=>{
+  let n=["fajr","الفجر",Date.now()];try{n=nxt()}catch(e){}
+  const left=Math.max(0,n[2]-Date.now());
+  const on=(typeof nfOn==="function")?nfOn():false;
+  return `<div class="w"><div class="hd"><h2>مواقيت الصلاة</h2><p>${(typeof loc==="function"?loc().n:"")} · ${(typeof hjs==="function"?hjs():"")}</p></div>
+  <div class="sl-hero">
+    <div class="lbl">باقي على ${n[1]}</div>
+    <div class="big" id="nxc">${cdn(left)}</div>
+    <div class="sub">${n[1]} · ${hm(n[2])}</div>
+    <div class="acts"><a href="#athkar">أذكار</a><a href="#quran">القرآن</a><button data-a="pnf" class="${on?"on":""}">${on?"التنبيه شغّال":"فعّل التنبيه"}</button></div>
+  </div>
+  ${panel()}
+  ${rSalah()}
+  </div>`;
+};
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-sl]");if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  if(b.dataset.sl==="m"){const m=M[b.dataset.v];localStorage.rs_fajr=m[0];localStorage.rs_isha=m[1]}
+  else{localStorage.rs_asr=b.dataset.v}
+  try{navigator.vibrate&&navigator.vibrate(10)}catch(x){}
+  try{rr()}catch(x){}
+  setTimeout(()=>{try{rr()}catch(x){}},60);
+},true);
+const addBtn=()=>{
+  const h=Q(".nhero");if(!h||h.querySelector(".sl-go"))return;
+  const a=document.createElement("a");a.className="sl-go";a.href="#salah";a.textContent="المواقيت ›";
+  a.style.cssText="position:absolute;top:14px;inset-inline-start:16px;font-size:11.5px;color:#F5E6D0;background:#ffffff26;border:1px solid #ffffff33;border-radius:999px;padding:4px 10px;text-decoration:none;z-index:3";
+  h.appendChild(a);
+};
+const hook=()=>{
+  if(!V.includes("salah"))V.push("salah");
+  BT.salah="مواقيت الصلاة";
+  const app=Q("#app");if(app&&!Q("#v-salah")){const s=document.createElement("section");s.className="v";s.id="v-salah";app.appendChild(s)}
+  addBtn();
+};
+const oShow=window.show;window.show=function(){hook();return oShow.apply(this,arguments)};
+const oRr=window.rr;window.rr=function(){const r=oRr.apply(this,arguments);try{addBtn()}catch(e){}return r};
+hook();
+setTimeout(()=>{try{hook();addBtn()}catch(e){}},700);
+})();
+</script>
+
 </body></html>
