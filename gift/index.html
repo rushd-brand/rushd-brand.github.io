@@ -2355,4 +2355,42 @@ document.head.appendChild(st);
 })();
 
 </script>
+<script id="ph35">
+(()=>{
+if(window.__d35)return;window.__d35=1;
+const SN=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+const CATS=[["m","أذكار الصباح"],["e","أذكار المساء"],["s","أذكار النوم"],["q","أدعية"],["t","سبحة"]];
+const PAGES=[["مواقيت الصلاة","salah"],["القبلة","qibla"],["القرآن","quran"],["الأذكار","athkar"],["تقدمي","progress"],["الختمة","khatma"]];
+const norm=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ـ/g,"");
+function closeKp(){const k=document.getElementById("kp");if(k)k.classList.remove("on")}
+function open(view){try{closeKp();if(window.A&&A.show)A.show(view);else location.hash="#"+view}catch(e){try{location.hash="#"+view}catch(x){}}}
+function add(kpl,label,fn,sub){
+  const d=document.createElement("div");d.className="kpx";
+  d.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:10px";
+  d.innerHTML='<span>'+label+'</span><small style="font-size:11.5px;opacity:.55">'+sub+'</small>';
+  d.addEventListener("click",fn);kpl.appendChild(d);return d;
+}
+function render(){
+  const kpl=document.getElementById("kpl");if(!kpl)return;
+  kpl.querySelectorAll(".kpx,.kph").forEach(e=>e.remove());
+  const el=document.getElementById("kpi");const q=el?el.value.trim():"";
+  if(q.length<2)return;
+  const nq=norm(q);
+  const hits=[];
+  SN.forEach((n,i)=>{if(norm(n).indexOf(nq)>=0)hits.push([i+1,n])});
+  if(!hits.length&&!CATS.some(c=>norm(c[1]).indexOf(nq)>=0)&&!PAGES.some(p=>norm(p[0]).indexOf(nq)>=0))return;
+  const head=document.createElement("p");head.className="kph";head.textContent="من التطبيق";head.style.cssText="padding:12px 22px 6px;font-size:12px;color:var(--mut);margin:0;font-weight:700";
+  kpl.appendChild(head);
+  CATS.forEach(c=>{if(norm(c[1]).indexOf(nq)>=0)add(kpl,c[1],()=>{closeKp();try{A.aztab(c[0])}catch(e){}open("athkar")},"أذكار")});
+  PAGES.forEach(p=>{if(norm(p[0]).indexOf(nq)>=0)add(kpl,p[0],()=>open(p[1]),"صفحة")});
+  hits.slice(0,6).forEach(h=>add(kpl,"سورة "+h[1],()=>{closeKp();try{A.qrd(h[0])}catch(e){open("quran")}},"قرآن"));
+}
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="kpi")setTimeout(render,10)},true);
+setInterval(function(){
+  const el=document.getElementById("kpi");
+  if(el&&el.placeholder!=="دوّر على سورة، ذكر، دعاء، أو صفحة..")el.placeholder="دوّر على سورة، ذكر، دعاء، أو صفحة..";
+},1200);
+})();
+
+</script>
 </body></html>
