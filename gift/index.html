@@ -5254,12 +5254,14 @@ function build(){
   hook();
 }
 function hook(){
-  try{
-    if(window.QA){
-      QA.onplay=()=>{const b=document.getElementById("qpp");if(b)b.innerHTML=PAUSE};
-      QA.onpause=()=>{const b=document.getElementById("qpp");if(b)b.innerHTML=PLAY};
-    }
-  }catch(e){}
+  const b=document.getElementById("qpp");if(!b||b.dataset.q79)return;b.dataset.q79="1";
+  const sync=()=>{
+    const t=(b.textContent||"").trim();
+    if(t.indexOf("⏸")>=0&&b.dataset.st!=="p"){b.dataset.st="p";b.innerHTML=PAUSE}
+    else if(t.indexOf("▶")>=0&&b.dataset.st!=="r"){b.dataset.st="r";b.innerHTML=PLAY}
+  };
+  try{new MutationObserver(sync).observe(b,{childList:true,characterData:true,subtree:true})}catch(e){}
+  sync();
 }
 function ensure(){
   const m=document.getElementById("qm");
