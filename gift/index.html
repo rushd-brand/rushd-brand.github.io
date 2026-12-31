@@ -3924,4 +3924,88 @@ A.kzp=function(d){var k=KZ();k.p=+d;sv("kh",k);rr()};
 A.khr=function(){try{if(!confirm("نبدأ ختمة جديدة ونصفّر التقدم؟"))return}catch(e){}var k=KZ();k.d=[];sv("kh",k);rr()};
 })();
 </script>
+<script id="ph64">
+(function(){
+if(window.__d64)return;window.__d64=1;
+var css=`
+/* ===== athkar rebuild: photo hero + tiles + Quranic list ===== */
+#v-athkar .azh{position:relative;display:block;text-decoration:none;border-radius:26px;overflow:hidden;padding:18px 17px;margin-bottom:14px;min-height:128px;background:#2E211B center/cover no-repeat;box-shadow:0 16px 34px rgba(46,33,27,.28);color:#FBF3E3}
+#v-athkar .azh:after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(26,18,13,.94),rgba(26,18,13,.55) 52%,rgba(26,18,13,.18))}
+#v-athkar .azh>*{position:relative;z-index:1}
+#v-athkar .azh .k{font-size:10.5px;letter-spacing:.4px;color:#E7C58C;margin-bottom:6px;display:block}
+#v-athkar .azh h3{font-size:20px;margin:0 0 4px;color:#FBF3E3}
+#v-athkar .azh p{margin:0;font-size:12px;color:#E4D3BE;line-height:1.6;max-width:70%}
+#v-athkar .azh .rg{position:absolute;left:14px;bottom:16px;width:52px;height:52px;z-index:2}
+#v-athkar .azh .rg svg{width:100%;height:100%;transform:rotate(-90deg)}
+#v-athkar .azh .rg .b{fill:none;stroke:rgba(251,243,227,.22);stroke-width:4}
+#v-athkar .azh .rg .p{fill:none;stroke:#E7C58C;stroke-width:4;stroke-linecap:round}
+#v-athkar .azh .rg em{position:absolute;inset:0;display:grid;place-content:center;font-style:normal;font-size:11px;font-weight:700;color:#FBF3E3}
+#v-athkar .azg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+#v-athkar .azt{position:relative;display:block;height:100px;border-radius:20px;overflow:hidden;text-decoration:none;background:#3B2A20 center/cover no-repeat;box-shadow:0 10px 22px rgba(46,33,27,.16)}
+#v-athkar .azt:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(24,16,12,.88),rgba(24,16,12,.15) 62%)}
+#v-athkar .azt b{position:absolute;bottom:10px;right:12px;z-index:2;color:#FBF3E3;font-size:14px;font-weight:700}
+#v-athkar .azt i{position:absolute;top:9px;left:9px;z-index:2;font-style:normal;font-size:10px;color:#F6EBDA;background:rgba(20,13,9,.45);border:1px solid rgba(246,235,218,.25);border-radius:999px;padding:3px 8px;backdrop-filter:blur(2px)}
+#v-athkar .az-tabs{display:flex;gap:7px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
+#v-athkar .az-tabs::-webkit-scrollbar{display:none}
+#v-athkar .az-tabs button{flex:0 0 auto;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 15px;font:inherit;font-size:12.5px}
+#v-athkar .az-tabs button.on{background:linear-gradient(150deg,#8A6242,#5C4130);color:#FBF3E3;border-color:transparent;box-shadow:0 6px 14px rgba(92,65,48,.24)}
+#v-athkar .az-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 10px}
+#v-athkar .az-head b{font-size:16px;color:var(--ink)}
+#v-athkar .az-head small{font-size:11px;color:var(--mut)}
+#v-athkar .az-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px 14px;margin-bottom:10px;transition:background .3s}
+#v-athkar .az-card.done{background:linear-gradient(160deg,#FBF4E6,#F3E8D4);border-color:rgba(150,116,84,.28)}
+html.dk #v-athkar .az-card.done{background:linear-gradient(160deg,#3A2C22,#2A201A)}
+#v-athkar .az-txt{font-family:"Amiri Quran","Amiri",serif;font-size:18px;line-height:2.1;margin:0 0 12px;color:var(--ink)}
+#v-athkar .az-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#v-athkar .az-src{font-size:10px;color:var(--mut);line-height:1.55;max-width:60%}
+#v-athkar .az-pill{border:1.5px solid #C79A5B;background:transparent;color:#8A6242;border-radius:999px;padding:8px 15px;font:inherit;font-size:12px;font-weight:700;white-space:nowrap}
+html.dk #v-athkar .az-pill{color:#E7C58C;border-color:#8A6242}
+#v-athkar .az-pill.full{background:linear-gradient(150deg,#8A6242,#5C4130);color:#FBF3E3;border-color:transparent}
+#v-athkar .az-ring2{width:196px;height:196px;margin:8px auto 14px;border-radius:50%;background:radial-gradient(circle at 50% 32%,#7A5136,#2E2119 74%);color:#FBF3E3;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;user-select:none;box-shadow:0 18px 38px rgba(46,33,25,.32);animation:azGlow 3.4s infinite}
+#v-athkar .az-ring2:active{transform:scale(.97)}
+#v-athkar .az-ring2 b{font-size:54px;line-height:1;font-weight:700}
+#v-athkar .az-ring2 span{font-size:12px;opacity:.8;margin-top:8px}
+#v-athkar .az-pre{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+#v-athkar .az-pre button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 17px;font:inherit;font-size:12.5px}
+#v-athkar .az-pre button.on{background:linear-gradient(150deg,#8A6242,#5C4130);color:#FBF3E3;border-color:transparent}
+@media(prefers-reduced-motion:reduce){#v-athkar .az-ring2{animation:none!important}}
+`;
+var st=document.createElement("style");st.id="ph64-css";st.textContent=css;document.head.appendChild(st);
+var ar=function(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})};
+var AZ=null;
+function CATS(){return window.__CATS||[["m","صباح"],["e","مساء"],["s","نوم"],["q","أدعية"],["t","سبحة"]]}
+function items(c){return ((window.__ATH||{})[c])||[]}
+function prog(c){var a=g("az",{})||{},it=items(c),d=0;it.forEach(function(x,i){if(((a[c]||{})[i]||0)>=x.c)d++});return {d:d,t:it.length,p:it.length?Math.round(d/it.length*100):0}}
+function curTab(){if(AZ)return AZ;var h=new Date().getHours();return (h>=4&&h<16)?"m":"e"}
+function tile(v,label,img){var p=prog(v);return '<a class="azt" href="#athkar" data-a="aztab" data-v="'+v+'" style="background-image:linear-gradient(to top,rgba(24,16,12,.2),rgba(24,16,12,.2)),url('+img+')"><i>'+(p.t?ar(p.d)+' من '+ar(p.t):'لسه')+'</i><b>'+label+'</b></a>'}
+R.athkar=function(){
+  var a=g("az",{})||{},t=curTab(),C=CATS(),c1=C.filter(function(c){return c[0]===t})[0]||C[0];
+  var p1=prog(c1[0]);
+  var hd='<div class="hd"><h2>أذكار</h2><p>وردك اليومي · '+new Date().toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"})+'</p></div>';
+  var hero='<a class="azh" href="#athkar" data-a="aztab" data-v="'+c1[0]+'" style="background-image:url('+(c1[0]==="e"?"a/hall.webp":"a/mosque.webp")+')">'
+    +'<span class="k">'+(t==="m"?"ابدأ يومك":"اقفل يومك")+'</span><h3>أذكار '+c1[1]+'</h3>'
+    +'<p>'+(p1.d===p1.t&&p1.t?'خلصتها النهارده، تقبّل الله.':'فاضل '+ar(p1.t-p1.d)+' ذكر · دوس تكمّل وردك.')+'</p>'
+    +'<span class="rg"><svg viewBox="0 0 40 40"><circle class="b" cx="20" cy="20" r="16"/><circle class="p" cx="20" cy="20" r="16" style="stroke-dasharray:100.5;stroke-dashoffset:'+(100.5*(1-p1.p/100))+'"/></svg><em>'+ar(p1.p)+'٪</em></span></a>';
+  var grid='<div class="azg">'+tile("m","أذكار الصباح","a/mosque.webp")+tile("e","أذكار المساء","a/hall.webp")+tile("s","أذكار النوم","a/51a5c835dd.webp")+tile("q","أدعية","a/quran.webp")+'</div>';
+  var tabs='<div class="az-tabs">'+C.map(function(c){return '<button class="'+(t===c[0]?"on":"")+'" data-a="aztab" data-v="'+c[0]+'">'+c[1]+(c[0]==="t"?" ("+ar(a.t||0)+")":"")+'</button>'}).join("")+'</div>';
+  var body="";
+  if(t==="t"){
+    var tp=a.tp||33,tt=a.t||0;
+    body='<div style="text-align:center;padding:6px 0 4px"><div class="az-ring2" data-a="aztb" role="button" tabindex="0" aria-label="عدّ التسبيح"><b id="aztn">'+ar(tt)+'</b><span>دوس للتسبيح</span></div>'
+      +'<div class="az-pre">'+[33,99,100].map(function(n){return '<button class="'+(tp===n?"on":"")+'" data-a="azts" data-v="'+n+'">'+ar(n)+'</button>'}).join("")+'</div>'
+      +'<p style="font-size:12px;color:var(--mut);margin:8px 0 0">هدف الجلسة '+ar(tp)+' · باقي '+ar(Math.max(0,tp-(tt%tp)))+'</p>'
+      +'<button class="o" data-a="aztr" style="margin-top:14px">صفّر العدّاد</button></div>';
+  } else {
+    var it=items(t),p=prog(t);
+    body='<div class="az-head"><b>'+c1[1]+'</b><small>'+(p.t?(ar(p.d)+' من '+ar(p.t)+(p.d===p.t?' · خلصت ✓':'')):'')+'</small></div>'
+      +it.map(function(x,i){var n=(a[t]||{})[i]||0,full=n>=x.c;
+        return '<div class="az-card'+(full?" done":"")+'"><p class="az-txt">'+x.t+'</p><div class="az-foot"><span class="az-src">'+(x.s||"").slice(0,80)+'</span><button class="az-pill'+(full?" full":"")+'" data-a="azc" data-c="'+t+'" data-i="'+i+'">'+(full?"تم ✓":ar(n)+" من "+ar(x.c))+'</button></div></div>'}).join("")
+      +(p.t&&p.d===p.t?'<p style="text-align:center;font-size:12.5px;color:var(--mut);margin:8px 0 12px">خلصت '+c1[1]+' النهارده ✓</p>':'')
+      +'<button class="o" data-a="azr" data-v="'+t+'" style="width:100%;margin-top:4px">ابدأ من الأول</button>';
+  }
+  return '<div class="w">'+hd+hero+grid+tabs+body+'</div>';
+};
+A.aztab=function(v){AZ=v;try{rr();scrollTo(0,0)}catch(e){}};
+})();
+</script>
 </body></html>
