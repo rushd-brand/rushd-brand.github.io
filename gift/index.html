@@ -4769,7 +4769,9 @@ function tasbih(){
 }
 function screen(){
   const d=total();
-  const cats=CATS();
+  let cats=CATS().filter(([k])=>k==="t"||list(k).length>0);
+  if(!cats.some(([k])=>k==="t"))cats=cats.concat([["t","سبحة"]]);
+  if(!cats.some(([k])=>k===T32))T32="m";
   const body=(T32==="t")?tasbih():cards(T32);
   return `<div class="z73">
     <div class="z73-top"><div><span class="z73-lb">أذكار اليوم</span><b class="z73-ti">ذكر يطمّن القلب</b></div><div class="z73-prog"><b>${A73(d.d)}</b> من ${A73(d.t)}</div></div>
