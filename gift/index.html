@@ -3037,7 +3037,7 @@ const panel=()=>{
 };
 const list=()=>{
   const t=tm()||{},d=done(),n=nx();
-  return `<div class="sl-list">${PR.map(([k,v])=>`<div class="sl-row ${n[0]===k?"nx":""}"><span><b>${v}</b>${n[0]===k?'<span class="tag">الجاية</span>':""}</span><span style="display:flex;align-items:center;gap:12px">${k==="sunrise"?"":`<label><input type="checkbox" data-a="prd" data-v="${k}" ${d[k]?"checked":""}>تمت</label>`}<span class="t">${t[k]?fmt(t[k]):"—"}</span></span></div>`).join("")}</div>`;
+  return `<div class="sl-list">${PR.map(([k,v])=>{const nxk=n[0]===k;return `<div class="sl-row ${nxk?"nx":""}"><span class="sl-n"><b>${v}</b>${nxk?'<span class="tag">الجاية</span>':""}</span><span class="sl-r"><bdi dir="ltr" class="t">${t[k]?fmt(t[k]):"—"}</bdi>${k==="sunrise"?"":`<label class="sl-ck"><input type="checkbox" data-a="prd" data-v="${k}" ${d[k]?"checked":""}><i></i></label>`}</span></div>`}).join("")}</div>`;
 };
 R.salah=()=>{
   const n=nx(),on=nfOn();
@@ -5540,4 +5540,24 @@ html.dk #v-dn .z50-ic svg{stroke:#E8D3B4}
  setInterval(apply,250); apply();
 })();
 </script>
+<style id="ph51">
+#v-salah .sl-list{padding:6px 14px!important;border-radius:22px!important}
+#v-salah .sl-row{padding:13px 0!important;align-items:center!important}
+#v-salah .sl-n{display:flex;align-items:center;gap:8px;min-width:0}
+#v-salah .sl-n b{font-size:15.5px;font-weight:800}
+#v-salah .sl-r{display:flex;align-items:center;gap:14px}
+#v-salah .sl-row .t{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.2px;min-width:74px;text-align:end}
+#v-salah .sl-row.nx{background:linear-gradient(90deg,rgba(201,160,106,.14),transparent);border-radius:14px;padding-inline:10px!important;margin-inline:-10px}
+html.dk #v-salah .sl-row.nx{background:linear-gradient(90deg,rgba(224,190,138,.12),transparent)}
+#v-salah .sl-ck{position:relative;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 auto}
+#v-salah .sl-ck input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+#v-salah .sl-ck i{width:22px;height:22px;border-radius:50%;border:1.8px solid rgba(138,98,66,.45);display:block;transition:background .18s,border-color .18s;position:relative}
+#v-salah .sl-ck input:checked+i{background:linear-gradient(135deg,#8A6242,#5A3D28);border-color:transparent}
+#v-salah .sl-ck input:checked+i:after{content:"";position:absolute;left:6.5px;top:3px;width:5px;height:10px;border:2px solid #FBF5EC;border-top:0;border-inline-start:0;transform:rotate(42deg)}
+html.dk #v-salah .sl-ck i{border-color:rgba(224,190,138,.45)}
+html.dk #v-salah .sl-ck input:checked+i{background:linear-gradient(135deg,#C9A06A,#8A6242)}
+html.dk #v-salah .sl-ck input:checked+i:after{border-color:#2A1B12}
+#v-salah .sl-row .tag{font-size:10px;padding:3px 9px;border-radius:99px;background:linear-gradient(135deg,#8A6242,#5A3D28);color:#FBF5EC;margin:0}
+html.dk #v-salah .sl-row .tag{background:linear-gradient(135deg,#C9A06A,#8A6242);color:#2A1B12}
+</style>
 </body></html>
