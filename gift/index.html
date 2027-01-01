@@ -4408,7 +4408,7 @@ html.dk .h70-t i svg{stroke:#E4C79B}
 .h70-kin{position:relative;z-index:2;padding:18px;color:#F5E9D8;text-align:right;width:100%}
 .h70-kin small{font-size:11px;color:#E3C79E;letter-spacing:.6px}
 .h70-kin h4{font-family:Lama,Thm,sans-serif;font-size:20px;margin:5px 0 3px;font-weight:700}
-.h70-kin p{font-size:11.5px;opacity:.82;margin:0 0 10px}
+.h70-kin p{font-size:12.5px;opacity:1;color:#F0E2CC;margin:0 0 10px;line-height:1.65;text-shadow:0 1px 6px rgba(20,12,8,.55)}
 .h70-kin a{display:inline-block;font-size:12.5px;padding:8px 18px;border-radius:999px;background:#F3E3C9;color:#3A271C;text-decoration:none}
 @media(min-width:821px){.h70-g4{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){.h70-pr i{transition:none}}
@@ -4490,11 +4490,11 @@ function home70(){
   <div class="h70-g4">
     <a class="h70-t" href="#quran"><i><svg viewBox="0 0 24 24"><use href="#i-book"/></svg></i><div><b>القرآن</b><span>${(()=>{try{const q=JSON.parse(localStorage.getItem("rs_qm")||"{}")||{};return "صفحة "+A70(q.pg||1)}catch(e){return "١١٤ سورة"}})()}</span></div></a>
     <a class="h70-t" href="#athkar"><i><svg viewBox="0 0 24 24"><use href="#i-beads"/></svg></i><div><b>الأذكار</b><span>خلصت <span class="ltrn">${A70(athkarPct())}٪</span></span></div></a>
-    <a class="h70-t" href="#kh"><i><svg viewBox="0 0 24 24"><use href="#i-gem"/></svg></i><div><b>الختمة</b><span>${(()=>{try{const k=g("kh",{d:[]})||{};const n=(k.d||[]).length;return n?A70(n)+" / ٣٠ جزء":"٣٠ جزء"}catch(e){return "٣٠ جزء"}})()}</span></div></a>
+    <a class="h70-t" href="#kh"><i><svg viewBox="0 0 24 24"><use href="#i-gem"/></svg></i><div><b>الختمة</b><span>${(()=>{try{const r=(window.__rw?__rw():{})||{};const mx=Math.min(604,+r.max||0);const j=Math.floor(mx/(604/30));return mx?(j?A70(j)+" من ٣٠ جزء":"أول جزء"):"ابدأ ختمتك"}catch(e){return "ابدأ ختمتك"}})()}</span></div></a>
     <a class="h70-t" href="#pro" data-a="pgo" data-v="salah"><i><svg viewBox="0 0 24 24"><use href="#i-compass"/></svg></i><div><b>القبلة</b><span>اتجاه الكعبة</span></div></a>
   </div>
 
-  ${isFri?`<div class="h70-kahf"><img src="a/quran.webp" alt=""><div class="h70-kin"><span class="h70-kchip">يوم الجمعة</span><h4>سُنّة قراءة سورة الكهف</h4><p>نوّر جمعتك بقراءة السورة كاملة — ١١٠ آيات.</p><div class="h70-kb"><a href="#quran" data-a="qrd" data-v="18">اقرأ سورة الكهف</a><a class="o" href="#quran" data-a="qplay" data-v="18">اسمعها</a></div></div></div>`:""}
+  ${isFri?`<div class="h70-kahf"><img src="a/quran.webp" alt=""><div class="h70-kin"><span class="h70-kchip">يوم الجمعة</span><h4>سُنّة قراءة سورة الكهف</h4><p>نوّر جمعتك بقراءة السورة كاملة · ١١٠ آيات.</p><div class="h70-kb"><a href="#quran" data-a="qrd" data-v="18">اقرأ سورة الكهف</a><a class="o" href="#quran" data-a="qplay" data-v="18">اسمعها</a></div></div></div>`:""}
   </div>`;
 }
 const OH70=R.home;
