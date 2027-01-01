@@ -4470,7 +4470,7 @@ function HOME70(){try{const h=home70();return `<div class="w">${h}</div>`}catch(
 R.home=HOME70;
 let _t70=0;
 function clean70(){try{const w=document.querySelector("#v-home .w");if(!w)return;const h=w.querySelector(".h70");if(!h)return;[...w.children].forEach(c=>{if(c!==h)c.remove()})}catch(e){}}
-const _i70=setInterval(()=>{if(R.home!==HOME70){R.home=HOME70;try{rr()}catch(e){}}clean70();if(++_t70>80)clearInterval(_i70)},500);
+const _i70=setInterval(()=>{if(!window.__h70set&&R.home!==HOME70){window.__h70set=1;R.home=HOME70;try{rr()}catch(e){}}try{clean70()}catch(e){}if(++_t70>24)clearInterval(_i70)},500);
 document.addEventListener("click",()=>setTimeout(clean70,300),true);
 /* live ticker */
 function tick(){
