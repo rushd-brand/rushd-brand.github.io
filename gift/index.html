@@ -6059,6 +6059,7 @@ function nmOn(){try{return !!JSON.parse(localStorage.rs_data||"{}").pnf&&("Notif
 function mins(){try{var v=JSON.parse(localStorage.rs_data||"{}").pnm;return v?+v:15}catch(e){return 15}}
 function nextP(){var t=PT();if(!t)return null;var now=Date.now();for(var i=0;i<NM.length;i++){var k=NM[i][0];if(t[k]>now)return{k:k,lb:NM[i][1],t:t[k]}}var tm=window.__p.pT(new Date(now+864e5));return{k:"fajr",lb:"الفجر",t:tm.fajr}}
 function prevP(n,t){if(!n||!t)return null;var idx=-1;NM.forEach(function(x,i){if(x[0]===n.k)idx=i});if(idx<=0)return t.fajr-(t.isha-t.fajr);return t[NM[idx-1][0]]}
+function prevName(n){if(!n)return "";var idx=-1;NM.forEach(function(x,i){if(x[0]===n.k)idx=i});return NM[(idx<=0?NM.length:idx)-1][1]}
 function hij(){try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long"}).format(new Date())}catch(e){return""}}
 function dayName(){try{return new Intl.DateTimeFormat("ar-EG",{weekday:"long"}).format(new Date())}catch(e){return""}}
 function city(){try{var l=g("p_loc",{})||{};return l.n||"الإسكندرية"}catch(e){return"الإسكندرية"}}
@@ -6079,7 +6080,7 @@ function screen(){
    '<div class="s72-top"><div><span class="s72-lb">مواقيت الصلاة</span><b class="s72-city">'+city()+'</b></div><div class="s72-hj">'+dayName()+(hij()?" · "+hij():"")+'</div></div>'+
    '<div class="s72-hero"><div class="s72-nx"><small>الصلاة الجاية</small><b>'+(n?n.lb:"—")+'</b><i>'+(n?hhmm(n.t):"")+'</i><div class="s72-cd" id="s72cd">'+(n?hhmmss(n.t-Date.now()):"--")+'</div></div>'+
    '<div class="s72-bar"><i id="s72bar" style="width:'+Math.round(f*100)+'%"></i></div>'+
-   '<div class="s72-meta"><span>'+(n?("باقي "+gap(n.t-Date.now())):"")+'</span><span>من الفجر للعشاء</span></div></div>'+
+   '<div class="s72-meta"><span>'+(n?("من "+prevName(n)+" لـ "+n.lb):"")+'</span><span id="s72rem2">'+(n?("باقي "+gap(n.t-Date.now())):"")+'</span></div></div>'+
    '<div class="s72-tl">'+rows(t,n,dn)+'</div>'+
    '<div class="s71-rem"><div class="s71-remh"><div><b>نبّهني قبل الأذان</b><span>'+(on?"التنبيه شغّال":"التنبيه مقفول — دوس عشان تشغّله")+'</span></div><button class="s71-sw'+(on?" on":"")+'" data-a="s71n" aria-label="تنبيه الأذان"></button></div>'+
    '<div class="s71-mins">'+[5,10,15,20].map(function(m){return '<button data-a="s71m" data-v="'+m+'" class="'+(mm===m?"on":"")+'">'+A73(m)+' دقيقة</button>'}).join("")+'</div>'+warn+'</div>'+
@@ -6099,7 +6100,7 @@ setInterval(function(){
     if(bar)bar.style.width=Math.round(f*100)+"%";
     var rem=document.getElementById("s72rem");
     if(rem)rem.textContent="باقي "+gap(n.t-Date.now());
-    var meta=document.querySelector("#v-salah .s72-meta span");
+    var meta=document.getElementById("s72rem2");
     if(meta)meta.textContent="باقي "+gap(n.t-Date.now());
   }catch(e){}
 },1000);
