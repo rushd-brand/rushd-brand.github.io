@@ -4417,7 +4417,7 @@ function home70(){
   </div>
 
   <div class="h70-g4">
-    <a class="h70-t" href="#quran"><i><svg viewBox="0 0 24 24"><use href="#i-book"/></svg></i><div><b>القرآن</b><span>${(()=>{try{const q=ls("rs_qm",{})||{};return "صفحة "+A70(q.pg||1)+" من ٦٠٤"}catch(e){return "١١٤ سورة"}})()}</span></div></a>
+    <a class="h70-t" href="#quran"><i><svg viewBox="0 0 24 24"><use href="#i-book"/></svg></i><div><b>القرآن</b><span>${(()=>{try{const q=JSON.parse(localStorage.getItem("rs_qm")||"{}")||{};return "صفحة "+A70(q.pg||1)+" من ٦٠٤"}catch(e){return "١١٤ سورة"}})()}</span></div></a>
     <a class="h70-t" href="#athkar"><i><svg viewBox="0 0 24 24"><use href="#i-beads"/></svg></i><div><b>الأذكار</b><span>خلصت ${A70(athkarPct())}٪</span></div></a>
     <a class="h70-t" href="#kh"><i><svg viewBox="0 0 24 24"><use href="#i-gem"/></svg></i><div><b>الختمة</b><span>${(()=>{try{const k=g("kh",{d:[]})||{};return A70((k.d||[]).length)+" من ٣٠ جزء"}catch(e){return "٣٠ جزء"}})()}</span></div></a>
     <a class="h70-t" href="#pro" data-a="pgo" data-v="salah"><i><svg viewBox="0 0 24 24"><use href="#i-compass"/></svg></i><div><b>القبلة</b><span>اتجاه الكعبة</span></div></a>
