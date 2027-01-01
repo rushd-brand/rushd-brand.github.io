@@ -4418,7 +4418,7 @@ function strip(s){
   }).join("")}</div>`;
 }
 function name(){try{return (String(S.name||"").split(" ")[0])||"صاحبي"}catch(e){return "صاحبي"}}
-function greet(){const h=new Date().getHours();return h<5?"لسه سهران":h<12?"صباح الفل":h<18?"نهارك فل":"مساء الفل"}
+function greet(){const h=new Date().getHours();return h<5?"ليلة هادية":h<12?"صباح الخير":h<18?"نهارك سعيد":"مساء الخير"}
 function athkarPct(){try{const A=window.__ATH||{},a=g("az",{})||{};let d=0,t=0;["m","e"].forEach(c=>{const L=A[c]||[];L.forEach((it,i)=>{t++;if(((a[c]||{})[i]||0)>=it.c)d++})});return t?Math.round(d/t*100):0}catch(e){return 0}}
 
 function azLeft70(c){try{const A=window.__ATH||{},a=g("az",{})||{},L=A[c]||[];let left=0;L.forEach(function(it,i){if(((a[c]||{})[i]||0)<it.c)left++});return left?("فاضل "+A70(left)):"خلصت"}catch(e){return ""}}
@@ -4565,7 +4565,7 @@ const mins=()=>{try{const v=JSON.parse(localStorage.rs_data||"{}").pnm;return v?
 function nextP(){const t=PT();if(!t)return null;const now=Date.now();for(const [k,lb] of NM){if(t[k]>now)return{k,lb,t:t[k]}}const tm=window.__p.pT(new Date(now+864e5));return{k:"fajr",lb:"الفجر",t:tm.fajr}}
 function hij(){try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long"}).format(new Date())}catch(e){return""}}
 function day(){try{return new Intl.DateTimeFormat("ar-EG",{weekday:"long"}).format(new Date())}catch(e){return""}}
-function city(){try{const l=g("p_loc",{})||{};return l.n||"الإسكندرية"}catch(e){return"الإسكندرية"}}
+function city(){try{const l=g("p_loc",{})||{};return l.n||"طنطا"}catch(e){return"طنطا"}}
 function hhmmss(ms){const s=Math.max(0,Math.floor(ms/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return [h,m,x].map((v,i)=>A71(i===0?String(v):String(v).padStart(2,"0"))).join(":")}
 function arcSvg(t,frac){
   const W=300,H=152,cx=150,cy=140,r=116;
@@ -6070,14 +6070,14 @@ function prevP(n,t){if(!n||!t)return null;var idx=-1;NM.forEach(function(x,i){if
 function prevName(n){if(!n)return "";var idx=-1;NM.forEach(function(x,i){if(x[0]===n.k)idx=i});return NM[(idx<=0?NM.length:idx)-1][1]}
 function hij(){try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long"}).format(new Date())}catch(e){return""}}
 function dayName(){try{return new Intl.DateTimeFormat("ar-EG",{weekday:"long"}).format(new Date())}catch(e){return""}}
-function city(){try{var l=g("p_loc",{})||{};return l.n||"الإسكندرية"}catch(e){return"الإسكندرية"}}
+function city(){try{var l=g("p_loc",{})||{};return l.n||"طنطا"}catch(e){return"طنطا"}}
 function fracNow(t,n){var a=prevP(n,t),b=n?n.t:null;if(!a||!b||b<=a)return 0;return Math.min(1,Math.max(0,(Date.now()-a)/(b-a)))}
 function rows(t,n,dn){
   return NM.map(function(x){
     var k=x[0],lb=x[1],isNx=n&&n.k===k,isDone=!!dn[k],passed=!isDone&&t&&t[k]&&t[k]<Date.now();
     var cls="s72-row"+(isNx?" nx":"")+(isDone?" dn":"")+(passed&&!isNx?" ps":"");
     var sub=isDone?"تمت":(isNx?('<span id="s72rem">باقي '+gap(n.t-Date.now())+'</span>'):(passed?"فاتت":""));
-    return '<div class="'+cls+'"><span class="s72-dot"></span><div class="s72-nm"><b>'+lb+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div><span class="s72-t">'+(t?hhmm(t[k]):"")+'</span><button class="s71-ck" data-a="prd" data-v="'+k+'" aria-label="'+lb+'"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button></div>';
+    return '<div class="'+cls+'"><span class="s72-dot"></span><div class="s72-nm"><b>'+lb+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div><span class="s72-t">'+(t?hhmm(t[k]):"")+'</span><button class="s71-ck'+(isDone?' on':'')+'" data-a="prd" data-v="'+k+'" aria-label="'+lb+'">'+(isDone?'<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>':'')+'</button></div>';
   }).join("");
 }
 function screen(){
