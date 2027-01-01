@@ -5877,6 +5877,7 @@ html.dk #v-home .h70-azc.on{background:linear-gradient(150deg,#8A6242,#5C4130)}
 #v-athkar .z73-read svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
 html.dk #v-athkar .z73-read{background:linear-gradient(150deg,#2A211A,#221A15);border-color:#42301F;color:#E7C48D}
 #v-athkar .z73-c .z73-t{cursor:pointer}
+#v-athkar .z73-tabs{flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
 @media (prefers-reduced-motion:reduce){.az8r{animation:none}.az8r-bar i{transition:none}}
 </style>
 <script id="ph96az">
@@ -5906,7 +5907,7 @@ function render(){
   }else{
     out=head+'<div class="az8r-body"><div class="az8r-txt">'+esc(it.t)+'</div>'+(it.s?'<div class="az8r-src">'+esc(it.s)+'</div>':'')+'</div>'+
       '<div class="az8r-foot"><button class="az8r-cnt'+(left===0?' done':'')+'" data-r="count"><b>'+(left===0?'تم':A73(left))+'</b><small>'+(need>1?'من '+A73(need)+' · ':'')+(left===0?'الذكر اللي بعده':'اضغط بعد كل مرة')+'</small></button>'+
-      '<div class="az8r-nav"><button data-r="prev"'+(cur.i===0?' disabled':'')+'>السابق</button><button data-r="next"'+(cur.i>=L.length-1?' disabled':'')+'>التالي ‹</button></div></div>';
+      '<div class="az8r-nav"><button data-r="prev"'+(cur.i===0?' disabled':'')+'>السابق</button><button data-r="next"'+(cur.i>=L.length-1?' disabled':'')+'>التالي</button></div></div>';
   }
   var body=e.querySelector(".az8r-body"),sy=body?body.scrollTop:0;
   e.innerHTML=out;
