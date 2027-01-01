@@ -5852,4 +5852,20 @@ html.dk #v-kh .kh56-b.nx{border-color:#C9A57E;color:#E7CBA8}
 })();
 </script>
 
+<script id="ph93ms">
+(function(){
+ function fix(){
+  try{
+   var root=document.getElementById('v-dn');if(!root)return;
+   var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,hit=[];
+   while(n=w.nextNode()){if(/^[\u0660-\u0669]+\s*من\s*[\u0660-\u0669]+$/.test(n.nodeValue.trim()))hit.push(n)}
+   hit.forEach(function(t){var m=t.nodeValue.trim().match(/^([\u0660-\u0669]+)\s*من\s*([\u0660-\u0669]+)$/);var b=document.createElement('bdi');b.setAttribute('dir','ltr');b.textContent=m[1]+'/'+m[2];t.parentNode.replaceChild(b,t)});
+  }catch(e){}
+ }
+ fix();setTimeout(fix,600);setTimeout(fix,1600);
+ try{new MutationObserver(fix).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}
+ setInterval(fix,1500);
+})();
+</script>
+
 </body></html>
