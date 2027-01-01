@@ -5552,6 +5552,8 @@ html.dk #v-salah .s71-row .cur-tag{background:rgba(224,190,138,.18);color:#F0DFC
 #v-salah .s71-cap span.ps{opacity:.42}
 #v-salah .s71-cap span.nx{opacity:1;font-weight:800}
 #v-salah .s71-rem{border-radius:22px!important}
+#v-salah .s71-extra{font-size:11.5px;line-height:1.7;color:#7A5B44;margin-top:9px;padding-top:9px;border-top:1px dashed rgba(138,98,66,.22)}
+html.dk #v-salah .s71-extra{color:#D9C6AC;border-color:rgba(224,190,138,.2)}
 #v-salah .s71-mins{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px}
 #v-salah .s71-mins button{width:100%;padding:9px 4px!important;font-size:11.5px!important;border-radius:12px!important;min-height:0}
 </style>
@@ -5591,6 +5593,25 @@ html.dk #v-salah .s71-row .cur-tag{background:rgba(224,190,138,.18);color:#F0DFC
     if(isCur&&!tg){tg=document.createElement("span");tg.className="cur-tag";tg.textContent="دلوقتي";nm.appendChild(tg);}
     if(!isCur&&tg)tg.remove();
    }
+  }
+  var rem=v.querySelector(".s71-rem");
+  if(rem){
+   var nxRow=v.querySelector(".s71-row.nx")||rows[0];
+   var nxName=nxRow?nxRow.querySelector(".s71-nm b"):null;
+   var nxT=nxRow?toMin((nxRow.querySelector(".s71-t")||{}).textContent||""):null;
+   var onBtn=rem.querySelector(".s71-mins button.on");
+   var mm=onBtn?parseInt(String(onBtn.textContent).replace(/[٠-٩]/g,function(d){return AR.indexOf(d);}),10):5;
+   if(!mm||isNaN(mm))mm=5;
+   var ex=rem.querySelector(".s71-extra");
+   if(!ex){ex=document.createElement("div");ex.className="s71-extra";rem.appendChild(ex);}
+   var txt="";
+   if(nxName&&nxT!==null){
+    var a=nxT-mm, ah=Math.floor(a/60), am=a%60;
+    var hh=ah%12===0?12:ah%12, per=ah<12?"ص":"م";
+    var clock=AR[hh]+":"+(am<10?"٠":"")+AR[am]+" "+per;
+    txt="تنبيه "+nxName.textContent.trim()+" هيوصلك "+AR[mm]+" دقايق قبل الأذان — حوالي "+clock;
+   }
+   if(ex.textContent!==txt)ex.textContent=txt;
   }
   var caps=v.querySelectorAll(".s71-cap span");
   for(var k=0;k<caps.length;k++){
