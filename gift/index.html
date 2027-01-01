@@ -5713,4 +5713,69 @@ html.dk #v-athkar .z73-tabs button{background-color:rgba(44,38,34,.72)!important
  setTimeout(reveal,2500);
 })();
 </script>
+<style id="ph90m">
+#v-me .me6-st{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+#v-me .me6-st .card{margin:0;padding:15px 12px;text-align:center;border-radius:20px}
+#v-me .me6-st b{display:block;font-size:21px;line-height:1.25;color:#7D5A44;font-variant-numeric:tabular-nums;letter-spacing:0}
+html.dk #v-me .me6-st b{color:#E7CBA8}
+#v-me .me6-st span{font-size:11.5px;color:var(--mut);display:block;margin-top:5px}
+#v-me .me6-pr{display:flex;flex-direction:column;gap:15px;margin-top:14px}
+#v-me .me6-prr{display:flex;flex-direction:column;gap:7px}
+#v-me .me6-prt{display:flex;align-items:baseline;justify-content:space-between;font-size:13.5px}
+#v-me .me6-prt b{font-weight:600;color:#3A271C}
+html.dk #v-me .me6-prt b{color:#F0E4D4}
+#v-me .me6-prt i{font-style:normal;color:#8A6A4F;font-size:12.5px;font-variant-numeric:tabular-nums}
+#v-me .me6-bar{height:7px;border-radius:99px;background:#EADFCF;overflow:hidden}
+html.dk #v-me .me6-bar{background:#3A322C}
+#v-me .me6-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#C09A6E,#7D5A44)}
+#v-me .me6-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line,#EADFCF)}
+#v-me .me6-row:last-child{border-bottom:0;padding-bottom:2px}
+#v-me .me6-row b{font-size:13.5px;font-weight:600;display:block;color:#3A271C}
+html.dk #v-me .me6-row b{color:#F0E4D4}
+#v-me .me6-row small{color:var(--mut);font-size:11.5px;display:block;margin-top:2px}
+#v-me .me6-sw{flex:0 0 auto;width:47px;height:28px;border-radius:99px;border:1.5px solid #C9A57E;background:transparent!important;position:relative;padding:0;box-shadow:none!important;transition:background .18s,border-color .18s}
+#v-me .me6-sw i{position:absolute;top:50%;right:3.5px;transform:translateY(-50%);width:19px;height:19px;border-radius:50%;background:#C9A57E;transition:right .18s,background .18s}
+#v-me .me6-sw.on{background:linear-gradient(150deg,#8A6242,#5C4130)!important;border-color:transparent}
+#v-me .me6-sw.on i{right:calc(100% - 22.5px);background:#FBF3E3}
+#v-me .me6-av svg{display:block}
+</style>
+<script id="ph56s">
+(function(){
+ var z=function(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})};
+ function prNow(){try{var r=PK("pr",{})[dk()]||{};return Object.keys(r).length}catch(e){return 0}}
+ function khtPct(){try{var k=KZ();return Math.round(((k.d||[]).length)/30*100)}catch(e){return 0}}
+ function azPct(){try{return athkarPct()}catch(e){return 0}}
+ function isDk(){return document.body.classList.contains("dk")||document.documentElement.classList.contains("dk")}
+ R.me=function(){
+  var pc=prNow(),kp=khtPct(),ap=azPct(),jn=1;
+  try{jn=days(g("joined",dk()))+1}catch(e){}
+  var row=function(t,p){p=Math.max(0,Math.min(100,p|0));return '<div class="me6-prr"><div class="me6-prt"><b>'+t+'</b><i><bdi>'+z(p)+'٪</bdi></i></div><div class="me6-bar"><i style="width:'+p+'%"></i></div></div>'};
+  return '<div class="w">'
+  +'<div class="card prof"><label class="av me6-av" title="غيّر صورتك">'+avH()+'<em><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.5 8.5h3l1.6-2.2h7.8l1.6 2.2h3v11H3.5z"/><circle cx="12" cy="13.6" r="3.3"/></svg></em><input type="file" class="pf" accept="image/*" hidden></label><div><h2>'+esc(S.name)+'</h2><small class="mut">مع رشد من '+z(jn)+' يوم</small></div></div>'
+  +'<div class="me6-st">'
+  +'<div class="card"><b><bdi dir="ltr">'+z(pc)+'/'+z(5)+'</bdi></b><span>صلوات النهاردة</span></div>'
+  +'<div class="card"><b><bdi>'+z(kp)+'٪</bdi></b><span>الختمة</span></div>'
+  +'<div class="card"><b><bdi>'+z(ap)+'٪</bdi></b><span>أذكار النهاردة</span></div>'
+  +'<div class="card"><b><bdi>'+z(jn)+'</bdi></b><span>يوم مع رشد</span></div>'
+  +'</div>'
+  +'<div class="card"><h3>تقدّمك</h3><div class="me6-pr">'+row("صلوات النهاردة",Math.round(pc/5*100))+row("الختمة",kp)+row("أذكار النهاردة",ap)+'</div></div>'
+  +'<div class="card"><h3>إعداداتك</h3>'
+  +'<div class="me6-row"><div><b>الوضع الليلي</b><small>شكل أهدى للعين بالليل</small></div><button class="me6-sw'+(isDk()?" on":"")+'" data-me6="theme" aria-label="الوضع الليلي"><i></i></button></div>'
+  +'<div class="me6-row"><div><b>الإشعارات</b><small>تنبيه الأذان والأذكار</small></div><button class="me6-sw'+(g("nt","")==="on"?" on":"")+'" data-a="gtn" aria-label="الإشعارات"><i></i></button></div>'
+  +'</div>'
+  +'<div class="card"><h3>اسمك</h3><div class="fr"><input class="fx" value="'+esc(S.name)+'" maxlength="24" data-enter="nmb2"><button id="nmb2" data-a="rn">احفظ</button></div></div>'
+  +'<div class="card"><h3>نسخة احتياطية</h3><p class="mut" style="font-size:12.5px;margin:0 0 12px">بياناتك محفوظة على جهازك. حمّل نسخة لو غيّرت موبايل.</p><div class="fr"><button data-a="bx">حمّل نسخة</button><button class="o" data-a="bi2">استرجع نسخة</button></div><input type="file" id="bf" accept=".json" hidden></div>'
+  +'<div class="card"><h3>عن رشد</h3><div class="fr"><button class="o" data-me6="privacy">سياسة الخصوصية</button><button class="o" data-me6="contact">تواصل معنا</button></div><div class="fr" style="margin-top:10px"><button class="o" data-a="logout">تسجيل خروج</button></div></div>'
+  +'</div>';
+ };
+ document.addEventListener("click",function(e){
+  var t=e.target.closest?e.target.closest("[data-me6]"):null;if(!t)return;
+  var k=t.getAttribute("data-me6");
+  if(k==="theme"){var b=document.getElementById("thm");if(b)b.click();setTimeout(function(){try{rr()}catch(x){}},70)}
+  else if(k==="privacy"){try{location.href="privacy.html"}catch(x){}}
+  else if(k==="contact"){try{window.open("https://wa.me/201101090427","_blank")}catch(x){}}
+ },true);
+})();
+</script>
+
 </body></html>
