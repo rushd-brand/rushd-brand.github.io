@@ -4834,8 +4834,8 @@ function screen(){
 }
 const O73=R.athkar;
 function Z73(){try{return `<div class="w">${screen()}</div>`}catch(e){window.__e73=e.message;return O73()}}
-R.athkar=Z73;
-let c=0;const iv=setInterval(()=>{if(R.athkar!==Z73){R.athkar=Z73}if(++c>80)clearInterval(iv)},500);
+/* Z73 kept as a fallback renderer only; the athkar screen is rebuilt in the az2 layer */
+if(!R.athkar)R.athkar=Z73;
 A.z3tab=v=>{T32=v;try{rr()}catch(e){}};
 A.z3c=(v,el)=>{const c=el.dataset.c,i=+el.dataset.i,it=list(c)[i];if(!it)return;const a=st();a[c]=a[c]||{};const n=a[c][i]||0;if(n>=it.c)return;a[c][i]=n+1;sv("az",a);try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}try{rr()}catch(e){}};
 A.z3t=v=>{const a=st();a.tp=+v;sv("az",a);try{rr()}catch(e){}};
