@@ -4921,6 +4921,7 @@ function screen(){
     <div class="k7-card">
       <h3>كمّل وردك</h3>
       <p class="sub">${today>=g?"ورد النهارده تم ✓ — تقدر تزود براحتك":`فاضل <bdi dir="ltr">${A74(Math.max(0,g-today))}</bdi> صفحات على هدف النهارده`}</p>
+      <div class="k7-tbar"><i style="width:${Math.min(100,Math.round(today/Math.max(1,g)*100))}%"></i><b><bdi dir="ltr">${A74(today)}</bdi> / <bdi dir="ltr">${A74(g)}</bdi></b></div>
       <div class="k7-add">
         <button class="k7-btn solid" data-a="k7n" data-v="1"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>صفحة</button>
         <button class="k7-btn" data-a="k7n" data-v="5"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>٥ صفحات</button>
@@ -5333,5 +5334,13 @@ html.dk #v-qibla .q7-more summary{color:#D6BE9C}
 .z73-bar{height:5px;border-radius:99px;background:rgba(201,165,126,.2);margin:7px 3px 4px;overflow:hidden}
 .z73-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#C9A06A,#8A6242);transition:width .3s}
 html.dk .z73-bar{background:rgba(243,230,211,.13)}
+</style>
+<style id="ph86">
+.k7-tbar{position:relative;height:26px;border-radius:99px;background:rgba(201,165,126,.2);margin:12px 0 10px;overflow:hidden;display:flex;align-items:center}
+.k7-tbar i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:99px;background:linear-gradient(90deg,#C9A06A,#8A6242);transition:width .3s}
+.k7-tbar b{position:relative;margin-inline-start:auto;margin-inline-end:12px;font-size:11px;color:#3A271C;font-weight:800}
+html.dk .k7-tbar{background:rgba(243,230,211,.12)}
+html.dk .k7-tbar i{background:linear-gradient(90deg,#E0BE8A,#A97C55)}
+html.dk .k7-tbar b{color:#F4ECDF}
 </style>
 </body></html>
