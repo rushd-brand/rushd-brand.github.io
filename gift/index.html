@@ -4365,7 +4365,9 @@ html.dk .h70-hj{background:#241A14;border-color:#3A2A20;color:#D6BE9C}
 .h70-in{position:relative;z-index:2;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;color:#F7EDDF;box-sizing:border-box;width:100%;max-width:100%}
 .h70-lb{font-size:11.5px;letter-spacing:1.4px;color:#E3C79E;text-transform:none}
 .h70-big{display:flex;align-items:baseline;gap:10px}
-.h70-big b{font-family:Lama,Thm,sans-serif;font-size:34px;line-height:1.15;font-weight:700;color:#fff}
+.h70-big b{font-family:Lama,Thm,sans-serif;font-size:34px;line-height:1.15;font-weight:700;color:#fff;white-space:nowrap;flex:0 0 auto}
+.h70-lb .h70-dot{font-style:normal;opacity:.45;margin:0 5px}
+.h70-lb #h70tm{color:#F5E9D8;font-size:12.5px;letter-spacing:.4px;white-space:nowrap}
 .h70-big span{font-size:15px;color:#EBD9BE}
 .h70-cd{font-family:Thm,Lama,sans-serif;font-size:41px;line-height:1.05;letter-spacing:0;color:#fff;direction:ltr;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}.h70-cd bdi{unicode-bidi:isolate;direction:ltr;font-variant-numeric:tabular-nums}
 .h70-cd small{font-family:Thm,sans-serif;font-size:11.5px;color:#D9C3A2;letter-spacing:0;order:-1}
@@ -4467,8 +4469,8 @@ function home70(){
   <div class="h70-hero">
     <img class="h70-ph" src="a/mosque.webp" alt="" loading="eager">
     <div class="h70-in">
-      <div class="h70-lb">الصلاة الجاية</div>
-      <div class="h70-big"><b id="h70nm">${s?s.nx.lb:"—"}</b><span id="h70tm">${s?clock(s.nx.t):""}</span></div>
+      <div class="h70-lb">الصلاة الجاية${s?` <i class="h70-dot">·</i> <span id="h70tm">${clock(s.nx.t)}</span>`:""}</div>
+      <div class="h70-big"><b id="h70nm">${s?s.nx.lb:"—"}</b></div>
       <div class="h70-cd"><bdi id="h70cd" dir="ltr">${s?hhmm(s.nx.t-Date.now()):"--"}</bdi><small>باقي</small></div>
       <div class="h70-pr"><i id="h70pb" style="width:${s?Math.round(s.frac*100):0}%"></i></div>
       <div id="h70st">${strip(s)}</div>
