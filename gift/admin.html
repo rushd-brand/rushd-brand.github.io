@@ -359,7 +359,7 @@ const CODES=[
 ["300","hhc1xj-iwuhfh"]
 ];
 const PASS="RUSHD2027";
-const hh=s=>{let a=5381;for(const ch of s){a=((a*33)^ch.charCodeAt(0))>>>0}return a.toString(36)};
+const ph=s=>{let a=5381;for(const ch of s){a=((a*33)^ch.charCodeAt(0))>>>0}return a.toString(36)};
 const $=s=>document.querySelector(s);
 const A=v=>String(v).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const fd=ms=>{if(!ms)return "";const d=new Date(ms);return A(d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear())};
@@ -391,7 +391,7 @@ async function loadAll(){
   await Promise.all([worker(),worker(),worker(),worker(),worker(),worker()]);
   render();
 }
-$("#lb2").onclick=()=>{if(hh($("#pc").value.trim())===hh(PASS)){$("#lock").hidden=true;$("#main").hidden=false;loadAll()}else{$("#pe").textContent="كلمة السر غلط"}};
+$("#lb2").onclick=()=>{if(ph($("#pc").value.trim())===ph(PASS)){$("#lock").hidden=true;$("#main").hidden=false;loadAll()}else{$("#pe").textContent="كلمة السر غلط"}};
 $("#pc").onkeydown=e=>{if(e.key=="Enter")$("#lb2").click()};
 $("#q").oninput=render;
 $("#rf").onclick=loadAll;

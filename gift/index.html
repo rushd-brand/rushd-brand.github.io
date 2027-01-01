@@ -510,7 +510,7 @@ return[...set]};
 const nbFind=v=>nbHash(v).find(x=>OK.includes(hh(x)))||"";
 const dvId=()=>{let d=localStorage.rs_dev;if(!d){d="D"+Math.random().toString(36).slice(2,8).toUpperCase();localStorage.rs_dev=d}return d};
 const dvName=()=>{const u=navigator.userAgent;return /iPhone/.test(u)?"آيفون":/iPad/.test(u)?"آيباد":/Android/.test(u)?"أندرويد":/Windows/.test(u)?"ويندوز":/Mac/.test(u)?"ماك":"متصفح"};
-const regKey=c=>"reg:"+c;
+const regKey=c=>"reg:"+hh(c);
 async function regGet(c){try{const r=await api({t:"load",code:regKey(c),token:"local"});if(r&&r.ok&&r.data){try{return JSON.parse(r.data)}catch(e){return null}}}catch(e){}return null}
 async function regSet(c,o){try{const cur=(await regGet(c))||{};const n=Object.assign({},cur,o,{ver:(cur.ver||0)+1});await api({t:"save",code:regKey(c),token:"local",data:JSON.stringify(n)});return n}catch(e){return null}}
 const fdate=ms=>{try{const d=new Date(ms);return d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear()}catch(e){return""}};
