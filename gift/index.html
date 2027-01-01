@@ -5370,8 +5370,8 @@ html.dk .z87-cnt i{background:rgba(243,230,211,.16)}
  var CK='<svg viewBox="0 0 24 24"><use href="#i-check"/></svg>', MS='<svg viewBox="0 0 24 24"><use href="#i-mosque"/></svg>';
  function tick(){
   var v=document.getElementById("v-dn"); if(!v||v.hidden)return;
-  var st=(window.g?g("dn",{}):{})[dk()]||{p:[0,0,0,0,0]};
-  var p=st.p||[], on=0;
+  var st={};try{st=(g("dn",{})||{})[dk()]||{};}catch(e){st={};}var _p=st.p||[0,0,0,0,0];
+  var p=_p, on=0;
   var tiles=v.querySelectorAll(".card.stat");
   for(var j=0;j<tiles.length;j++){
    var t=tiles[j], done=!!p[j]; if(done)on++;
