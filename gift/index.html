@@ -4421,10 +4421,12 @@ function name(){try{return (String(S.name||"").split(" ")[0])||"صاحبي"}catc
 function greet(){const h=new Date().getHours();return h<5?"لسه سهران":h<12?"صباح الفل":h<18?"نهارك فل":"مساء الفل"}
 function athkarPct(){try{const A=window.__ATH||{},a=g("az",{})||{};let d=0,t=0;["m","e"].forEach(c=>{const L=A[c]||[];L.forEach((it,i)=>{t++;if(((a[c]||{})[i]||0)>=it.c)d++})});return t?Math.round(d/t*100):0}catch(e){return 0}}
 
+function azLeft70(c){try{const A=window.__ATH||{},a=g("az",{})||{},L=A[c]||[];let left=0;L.forEach(function(it,i){if(((a[c]||{})[i]||0)<it.c)left++});return left?("فاضل "+A70(left)):"خلصت"}catch(e){return ""}}
 function home70(){
   const s=st();
   const ay=AY[Math.floor(Date.now()/864e5)%AY.length];
   const isFri=dayName()==="الجمعة";
+  const morning=new Date().getHours()<15;
   const hd=hijri();
   return `<div class="h70">
   <div class="h70-greet"><div><span class="h70-hi">${greet()}</span><b class="h70-nm">${name()}</b></div>${hd?`<div class="h70-hj">${dayName()} · ${hd}</div>`:""}</div>
@@ -4445,6 +4447,11 @@ function home70(){
     <p class="h70-at">﴿ ${ay[0]} ﴾</p>
     <div class="h70-as">سورة ${ay[1]} · آية ${ay[2]}</div>
     <a class="h70-ab" href="#quran">افتح المصحف</a>
+  </div>
+
+  <div class="h70-az">
+    <a class="h70-azc${morning?" on":""}" href="#athkar"><i><svg viewBox="0 0 24 24"><use href="#i-sun"/></svg></i><div><b>أذكار الصباح</b><span>${azLeft70("m")}</span></div></a>
+    <a class="h70-azc${!morning?" on":""}" href="#athkar"><i><svg viewBox="0 0 24 24"><use href="#i-moon"/></svg></i><div><b>أذكار المساء</b><span>${azLeft70("e")}</span></div></a>
   </div>
 
   <div class="h70-g4">
@@ -5817,5 +5824,24 @@ html.dk #v-dn .dn55-t{color:#EADCC9}
  setInterval(fix,1500);
 })();
 </script>
+
+<style id="ph94m">
+#v-home .h70-az{display:flex;gap:10px;margin:14px 2px 4px}
+#v-home .h70-azc{flex:1 1 0;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:18px;background:#FBF3E3;border:1px solid #E8D6BC;text-decoration:none!important;color:#5A3B28;box-shadow:0 12px 24px -22px rgba(90,59,40,.9)}
+#v-home .h70-azc i{flex:0 0 auto;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:#F2E4D0}
+#v-home .h70-azc svg{width:21px;height:21px;stroke:#7D5A44;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#v-home .h70-azc b{display:block;font-size:12.5px;font-weight:600;letter-spacing:0}
+#v-home .h70-azc span{display:block;font-size:11px;color:#8A6A4F;margin-top:2px}
+#v-home .h70-azc.on{background:linear-gradient(150deg,#8A6242,#5C4130);border-color:transparent;box-shadow:0 14px 26px -18px rgba(90,59,40,.9)}
+#v-home .h70-azc.on i{background:rgba(251,243,227,.16)}
+#v-home .h70-azc.on svg{stroke:#FBF3E3}
+#v-home .h70-azc.on b{color:#FBF3E3}
+#v-home .h70-azc.on span{color:#E7D6BF}
+html.dk #v-home .h70-azc{background:#2A211B;border-color:#453427;color:#EADCC9;box-shadow:none}
+html.dk #v-home .h70-azc i{background:#3A2C22}
+html.dk #v-home .h70-azc svg{stroke:#D9C2A6}
+html.dk #v-home .h70-azc span{color:#B79E86}
+html.dk #v-home .h70-azc.on{background:linear-gradient(150deg,#8A6242,#5C4130)}
+</style>
 
 </body></html>
