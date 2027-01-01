@@ -6088,8 +6088,8 @@ function screen(){
 }
 const O97=R.salah;
 function S97(){try{return '<div class="w">'+screen()+'</div>'}catch(e){window.__e97=e.message;try{return O97()}catch(x){return ""}}}
-try{R.salah=S97}catch(e){}
-var c97=0,iv=setInterval(function(){try{if(R.salah!==S97)R.salah=S97}catch(e){}if(++c97>90)clearInterval(iv)},500);
+try{Object.defineProperty(R,"salah",{configurable:true,get:function(){return S97},set:function(v){}})}catch(e){try{R.salah=S97}catch(x){}}
+var c97=0,iv=setInterval(function(){try{if(R.salah!==S97)try{Object.defineProperty(R,"salah",{configurable:true,get:function(){return S97},set:function(v){}})}catch(e){R.salah=S97}}catch(e){}if(++c97>120)clearInterval(iv)},500);
 setInterval(function(){
   try{
     var el=document.getElementById("s72cd");if(!el)return;
