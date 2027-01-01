@@ -5398,9 +5398,7 @@ html.dk .z87-cnt i{background:rgba(243,230,211,.16)}
   var ts=v.querySelectorAll(".card.stat");
   for(var i=0;i<ts.length;i++){(function(t,idx){
     if(t.__z87b)return; t.__z87b=1;
-    t.addEventListener("click",function(){setTimeout(function(){
-      var el=document.getElementById("v-dn"); if(el&&R.dn){el.innerHTML=R.dn();bind();}
-    },0);},false);
+    t.addEventListener("click",function(){setTimeout(function(){tick();},60);},false);
   })(ts[i],i);}
  }
  bind();
