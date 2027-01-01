@@ -4908,7 +4908,7 @@ function screen(){
       <div class="k7-ht"><b>ختمتك الحالية</b><span class="k7-hc">${juzDone?`<bdi dir="ltr">${A74(juzDone)}</bdi> من ٣٠ جزء`:"لسه في البداية"}</span></div>
       <div class="k7-ring">
         <svg viewBox="0 0 172 172"><circle class="bg" cx="86" cy="86" r="76"/><circle class="pr" cx="86" cy="86" r="76" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off}"/></svg>
-        <div class="k7-rin"><b><bdi dir="ltr">${max?A74(pct)+"٪":"—"}</bdi></b><small>${max?"من المصحف":"لسه ما بدأتش"}</small></div>
+        <div class="k7-rin"><b><bdi dir="ltr">${A74(pct)}٪</bdi></b><small>${max?"من المصحف":"لسه ما بدأتش"}</small></div>
       </div>
       <div class="k7-pg">${max?`وصلت لصفحة <b><bdi dir="ltr">${A74(max)}</bdi></b> من <bdi dir="ltr">٦٠٤</bdi>`:`افتح المصحف وابدأ أول صفحة`}</div>
       <div class="k7-stats">
@@ -5036,7 +5036,7 @@ function screen(){
       <div class="q7-info">
         <div class="q7-i"><span>المكان</span><b>${l.n}</b></div>
         <div class="q7-i"><span>اتجاه القبلة</span><b><bdi dir="ltr">${A75(Math.round(B))}°</bdi></b></div>
-        <div class="q7-i"><span>للكعبة</span><b><bdi dir="ltr">${A75(D)}</bdi> كم</b></div>
+        <div class="q7-i"><span>للكعبة</span><b><bdi dir="ltr">${A75(D)}</bdi>&nbsp;كم</b></div>
       </div>
       <div class="q7-act"><button class="q7-btn solid" data-a="q7s"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${on?"البوصلة شغالة":"شغّل البوصلة"}</button></div>
       <details class="q7-more"><summary>إزاي أستخدم البوصلة؟</summary><p class="q7-note">لو السهم ثابت، دوس «شغّل البوصلة» واسمح للمتصفح، ولف الموبايل على شكل ٨ مرة. في العربية أو الأماكن اللي فيها معادن البوصلة بتغلط — استخدم الدرجة المكتوبة (${A75(Math.round(B))}° من الشمال).</p></details>
