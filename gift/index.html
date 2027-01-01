@@ -4931,12 +4931,13 @@ html.dk #v-kh .k7-btn.solid{background:linear-gradient(150deg,#A97C55,#6E4C36);c
 html.dk #v-kh .k7-stp button{border-color:#3E2D22;color:#D6BE9C}
 #v-kh .k7-week{display:flex;align-items:flex-end;gap:7px;height:82px;margin-top:4px}
 #v-kh .k7-day{position:relative}
-#v-kh .k7-day::before{content:"";position:absolute;left:0;right:0;top:0;bottom:22px;border-radius:10px;background:rgba(201,160,106,.09);pointer-events:none}
+#v-kh .k7-day::before{content:"";position:absolute;left:0;right:0;top:0;bottom:22px;border-radius:10px;background:rgba(201,160,106,.055);pointer-events:none}
 html.dk #v-kh .k7-day::before{background:rgba(224,190,138,.07)}
 #v-kh .k7-bar{position:relative;z-index:1}
 #v-kh .k7-day{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
 #v-kh .k7-bar{width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#E7C58C,#C79A5B);min-height:5px}
-#v-kh .k7-bar.z{background:var(--line)}
+#v-kh .k7-bar.z{background:#E9DAC3}
+html.dk #v-kh .k7-bar.z{background:#4A3A2E}
 #v-kh .k7-dl{font-size:9.5px;color:var(--mut)}
 #v-kh .k7-dl.t{color:#8A6242;font-weight:700}
 #v-kh .k7-juz{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:2px}
@@ -5007,7 +5008,7 @@ function screen(){
     <div class="k7-card">
       <h3>آخر ٧ أيام</h3>
       <p class="sub">عدد الصفحات اللي قريتها كل يوم</p>
-      <div class="k7-week">${bars.map(b=>`<div class="k7-day"><div class="k7-bar${b.n?"":" z"}" style="height:${Math.round(b.h/mx*100)}%"></div><span class="k7-dl${b.today?" t":""}">${b.label}</span></div>`).join("")}</div>
+      <div class="k7-week">${bars.map(b=>`<div class="k7-day"><div class="k7-bar${b.n?"":" z"}" style="height:${b.n?Math.round(b.h/mx*100):5}%"></div><span class="k7-dl${b.today?" t":""}">${b.label}</span></div>`).join("")}</div>
     </div>
     <div class="k7-card">
       <h3>الأجزاء</h3>
