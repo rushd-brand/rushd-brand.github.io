@@ -4824,7 +4824,7 @@ function screen(){
   if(!cats.some(([k])=>k===T32))T32="m";
   const body=(T32==="t")?tasbih():cards(T32);
   return `<div class="z73">
-    <div class="z73-top"><div><span class="z73-lb">أذكار اليوم</span><b class="z73-ti">ذكر يطمّن القلب</b></div><div class="z73-prog">${d.d===0?`<b><bdi dir="ltr">${A73(d.t)}</bdi></b> ذكرًا`:`<b><bdi dir="ltr">${A73(d.d)}</bdi></b> من <bdi dir="ltr">${A73(d.t)}</bdi>`}</div></div>
+    <div class="z73-top"><div><span class="z73-lb">أذكار اليوم</span><b class="z73-ti">ذكر يطمّن القلب</b></div><div class="z73-prog">${d.d===0?`<b><bdi dir="ltr">${A73(d.t)}</bdi></b> ذكر`:`<b><bdi dir="ltr">${A73(d.d)}</bdi></b> من <bdi dir="ltr">${A73(d.t)}</bdi>`}</div></div>
     <div class="z73-tabs">${cats.map(([k,lb])=>{
       const dd=(k==="t")?null:doneN(k),tot=(k==="t")?null:list(k).length;
       return `<button data-a="z3tab" data-v="${k}" class="${T32===k?"on":""}">${lb}${dd?` <i><bdi dir="ltr">${A73(dd)}/${A73(tot)}</bdi></i>`:""}</button>`
@@ -5862,12 +5862,12 @@ html.dk #v-home .h70-azc.on{background:linear-gradient(150deg,#8A6242,#5C4130)}
 .az8r-foot{padding-top:10px}
 .az8r-cnt{width:100%;border:0;border-radius:22px;padding:15px;background:linear-gradient(150deg,#8A6242,#5C4130);color:#FFF6EA;font:inherit;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;box-shadow:0 16px 34px -18px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .12s ease,background .2s ease}
 .az8r-cnt:active{transform:scale(.975)}
-.az8r-cnt b{font-family:'Lama Sans','Thmanyah Sans',sans-serif;font-size:24px;font-weight:700;line-height:1.15}
+.az8r-cnt b{font-family:'Lama Sans','Thmanyah Sans',sans-serif;font-size:21px;font-weight:700;line-height:1.25}
 .az8r-cnt small{font-size:10.5px;opacity:.78}
 .az8r-cnt.done{background:linear-gradient(150deg,#F3E3C9,#E2CBAA);color:#3A271C}
 .az8r-nav{display:flex;gap:9px;margin-top:9px}
 .az8r-nav button{flex:1;padding:12px;border-radius:15px;border:1px solid rgba(255,246,234,.16);background:rgba(255,246,234,.06);color:#EFE0C9;font:inherit;font-size:13px;cursor:pointer}
-.az8r-nav button:disabled{opacity:.35}
+.az8r-nav button:disabled{opacity:.3;background:transparent;border-style:dashed;color:#9C8875;cursor:default}
 .az8r-done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:20px}
 .az8r-done b{font-family:'Lama Sans','Thmanyah Sans',sans-serif;font-size:21px;color:#FBF3E3}
 .az8r-done p{margin:0;font-size:13px;color:#C9B49A;line-height:1.8}
@@ -5907,13 +5907,13 @@ function render(){
   var a=az(),L=list(cur.c);if(!L.length){close();return}
   if(cur.i>=L.length){cur.i=L.length-1}
   var st=stats(a,cur.c),it=L[cur.i]||{},need=+it.c||1,got=cnt(a,cur.c,cur.i),left=Math.max(0,need-got);
-  var head='<div class="az8r-top"><button class="az8r-x" data-r="close" aria-label="إغلاق">✕</button><div class="az8r-mid"><b>'+(LBL[cur.c]||"أذكار")+'</b><small>الذكر <bdi>'+A73(cur.i+1)+'</bdi> من <bdi>'+A73(L.length)+'</bdi></small></div><div class="az8r-pct"><bdi>'+A73(st.pc)+'٪</bdi></div></div><div class="az8r-bar"><i style="width:'+st.pc+'%"></i></div>';
+  var head='<div class="az8r-top"><button class="az8r-x" data-r="close" aria-label="إغلاق">✕</button><div class="az8r-mid"><b>'+(LBL[cur.c]||"أذكار")+'</b><small>الذكر <bdi>'+A73(cur.i+1)+'</bdi> من <bdi>'+A73(L.length)+'</bdi></small></div><div class="az8r-pct"><bdi dir="ltr">'+A73(st.pc)+'٪</bdi></div></div><div class="az8r-bar"><i style="width:'+st.pc+'%"></i></div>';
   var out;
   if(st.d>=st.t){
     out=head+'<div class="az8r-done"><b>تم ورد '+(LBL[cur.c]||"الأذكار")+'</b><p>خلصت <bdi>'+A73(st.t)+'</bdi> من <bdi>'+A73(st.t)+'</bdi> — ربنا يتقبل</p><button data-r="close">رجوع للقائمة</button></div><div class="az8r-hint">النصوص من حصن المسلم والصحيحين</div>';
   }else{
     out=head+'<div class="az8r-body"><div class="az8r-txt">'+esc(it.t)+'</div>'+(it.s?'<div class="az8r-src">'+esc(it.s)+'</div>':'')+'</div>'+
-      '<div class="az8r-foot"><button class="az8r-cnt'+(left===0?' done':'')+'" data-r="count"><b>'+(left===0?'تم':A73(left))+'</b><small>'+(need>1?'من '+A73(need)+' · ':'')+(left===0?'الذكر اللي بعده':'اضغط بعد كل مرة')+'</small></button>'+
+      '<div class="az8r-foot"><button class="az8r-cnt'+(left===0?' done':'')+'" data-r="count"><b>'+(left===0?'تم':'باقي <bdi dir="ltr">'+A73(left)+'</bdi>')+'</b><small>'+(need>1?'من '+A73(need)+' · ':'')+(left===0?'الذكر اللي بعده':'اضغط بعد كل مرة')+'</small></button>'+
       '<div class="az8r-nav"><button data-r="prev"'+(cur.i===0?' disabled':'')+'>السابق</button><button data-r="next"'+(cur.i>=L.length-1?' disabled':'')+'>التالي</button></div></div>';
   }
   var body=e.querySelector(".az8r-body"),sy=body?body.scrollTop:0;
@@ -5968,6 +5968,15 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){var el=docu
 function inject(){
   try{
     var z=document.querySelector("#v-athkar .z73");if(!z)return;
+    var pr=z.querySelector(".z73-prog");
+    if(pr){
+      var A0=ATH(),tot=0,dn=0,aa=az();
+      Object.keys(A0).forEach(function(k){var L=A0[k];if(Array.isArray(L)){tot+=L.length;L.forEach(function(it,i){if(cnt(aa,k,i)>=(+it.c||1))dn++})}});
+      if(tot>0){
+        var want=(dn>0)?('<b><bdi dir="ltr">'+A73(dn)+'</bdi></b> من <bdi dir="ltr">'+A73(tot)+'</bdi>'):('<b><bdi dir="ltr">'+A73(tot)+'</bdi></b> ذكر');
+        if(pr.innerHTML.replace(/\s/g,"")!==want.replace(/\s/g,""))pr.innerHTML=want;
+      }
+    }
     if(z.querySelector(".z73-read"))return;
     var top=z.querySelector(".z73-top");if(!top)return;
     var tabs=z.querySelector(".z73-tabs");
