@@ -316,7 +316,7 @@ body.tfull #hd,body.tfull #tb{display:none!important}body.tfull #app{padding-top
 #v-dn h3.sec .z87-cnt,#v-dn h3.sec .z88-sum{background:#F6EBD9!important;color:#4E331F!important;border:1px solid #E2CFB2;box-shadow:0 2px 6px rgba(90,59,40,.10);padding:5px 10px}
 html.dk #v-dn h3.sec .z87-cnt,html.dk #v-dn h3.sec .z88-sum{background:rgba(224,190,138,.22)!important;color:#F4ECDF!important;border-color:rgba(224,190,138,.36)}
 #v-dn .hd h2::after{margin-top:10px}
-</style></head><body><style id="ph55">
+</style><script>window.TANTA={lat:30.7885,lng:31.0019,n:"طنطا"};window.appLoc=function(){try{var d=JSON.parse(localStorage.rs_data||"{}");var l=d.p_loc||d.loc;if(l&&l.lat!=null&&l.lng!=null){var la=+l.lat,ln=+l.lng;var legacy=(Math.abs(la-31.2)<1e-6&&Math.abs(ln-29.92)<1e-6&&(!l.n||l.n==="الإسكندرية"));if(!legacy)return{lat:la,lng:ln,n:l.n||window.TANTA.n}}}catch(e){}return{lat:window.TANTA.lat,lng:window.TANTA.lng,n:window.TANTA.n}};</script></head><body><style id="ph55">
 html:not(.rdy55) *{transition:none!important;animation:none!important}
 html:not(.rdy55) body{visibility:hidden}
 html:not(.rdy55) #boot55{visibility:visible}
@@ -802,9 +802,7 @@ $("#tb").insertAdjacentHTML("beforeend",'<a href="#pro" data-v="pro"><b>🚀</b>
 let pt="today",pm=null,nq="",ned=-1,TAB=[["today","🏠 اليوم"],["pomo","🍅 تركيز"],["salah","🕌 صلاتي"],["iman","📿 إيمان"],["plan","🗓 وقتي"],["notes","📝 ملاحظات"],["alerts","🔔 تنبيهات"]];
 const PN=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
 const tip=["قاعدة الدقيقتين: أي مهمة أقل من دقيقتين اعملها فوراً.","كل الضفدعة: ابدأ بأصعب مهمة في يومك.","٨٠/٢٠: ٢٠٪ من مجهودك بتجيب ٨٠٪ من النتيجة. اعرفها وركّز عليها.","التجميع: لمّ المهام المتشابهة (ردود، مكالمات) في وقت واحد.","حدّد ٣ مهام بس للنهارده. الباقي إضافي.","التركيز العميق: شيل الموبايل من قدامك ٢٥ دقيقة.","راجع يومك بالليل خمس دقايق وجهّز بكرة."];
-const TANTA={lat:30.7885,lng:31.0019,n:"طنطا"};
-function appLoc(){try{const d=JSON.parse(localStorage.rs_data||"{}");const l=d.p_loc||d.loc;if(l&&l.lat!=null&&l.lng!=null){const la=+l.lat,ln=+l.lng;const legacy=(Math.abs(la-31.2)<1e-6&&Math.abs(ln-29.92)<1e-6&&(!l.n||l.n==="الإسكندرية"));if(!legacy)return{lat:la,lng:ln,n:l.n||TANTA.n}}}catch(e){}return{lat:TANTA.lat,lng:TANTA.lng,n:TANTA.n}}
-const loc=appLoc;
+const loc=()=>window.appLoc();
 function pT(dt){const l=loc(),R=Math.PI/180,tz=-dt.getTimezoneOffset()/60,d=Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())/864e5-10957,q=(357.529+.98560028*d)%360,L=(280.459+.98564736*d)%360,lm=L+1.915*Math.sin(q*R)+.02*Math.sin(2*q*R),e=23.439-4e-7*d,dc=Math.asin(Math.sin(e*R)*Math.sin(lm*R)),ra=((Math.atan2(Math.cos(e*R)*Math.sin(lm*R),Math.cos(lm*R))/R/15)+24)%24,eq=(((L/15-ra)%24)+36)%24-12,nn=12+tz-l.lng/15-eq,ha=a=>Math.acos((Math.sin(a*R)-Math.sin(l.lat*R)*Math.sin(dc))/(Math.cos(l.lat*R)*Math.cos(dc)))/R/15,ac=Math.atan(1/((+localStorage.rs_asr||1)+Math.tan(Math.abs(l.lat*R-dc))))/R,o=PK("poff",0)/60,b=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()).getTime(),T=h=>b+(h+o)*36e5;return{fajr:T(nn-ha(-(+localStorage.rs_fajr||19.5))),sunrise:T(nn-ha(-.833)),dhuhr:T(nn+.02),asr:T(nn+ha(ac)),maghrib:T(nn+ha(-.833)),isha:T(nn+ha(-(+localStorage.rs_isha||17.5)))}}
 function nxt(){const n=Date.now(),t=pT(new Date());let a=PN.map(([k,v])=>[k,v,t[k]]).find(x=>x[2]>n);if(!a)a=["fajr","الفجر",pT(new Date(n+864e5)).fajr];return a}
 const cdn=ms=>{const s=Math.max(0,Math.round(ms/1e3));return pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60)};
@@ -3752,7 +3750,7 @@ setTimeout(ins,800);
   `;
   var st=document.createElement('style');st.id='ph60-css';st.textContent=css;document.head.appendChild(st);
 
-  function loc(){return appLoc();}
+  function loc(){return window.appLoc();}
   function qib(){var l=loc(),R=Math.PI/180,a=39.8262*R-l.lng*R,y=Math.sin(a),x=Math.cos(l.lat*R)*Math.tan(21.4225*R)-Math.sin(l.lat*R)*Math.cos(a);return (Math.atan2(y,x)/R+360)%360}
   function dist(){var l=loc(),R=Math.PI/180,la1=l.lat*R,la2=21.4225*R,dla=la2-la1,dlo=(39.8262-l.lng)*R;
     var h=Math.sin(dla/2)*Math.sin(dla/2)+Math.cos(la1)*Math.cos(la2)*Math.sin(dlo/2)*Math.sin(dlo/2);
@@ -4135,7 +4133,7 @@ var p2=function(n){return String(n).padStart(2,"0")};
 var fmt=function(ms){var d=new Date(ms);return AR(p2(d.getHours())+":"+p2(d.getMinutes()))};
 function PT(){try{return window.__p.pT(new Date())}catch(e){return null}}
 function NX(){try{return window.__p.nxt()}catch(e){return null}}
-function locN(){return appLoc().n}
+function locN(){return window.appLoc().n}
 function dnMap(){try{var d=JSON.parse(localStorage.rs_data||"{}").pr||{};var k=new Date();var key=k.getFullYear()+"-"+p2(k.getMonth()+1)+"-"+p2(k.getDate());return d[key]||{}}catch(e){return{}}}
 var NMS=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
 function arc(t,cur){
@@ -4600,7 +4598,7 @@ const mins=()=>{try{const v=JSON.parse(localStorage.rs_data||"{}").pnm;return v?
 function nextP(){const t=PT();if(!t)return null;const now=Date.now();for(const [k,lb] of NM){if(t[k]>now)return{k,lb,t:t[k]}}const tm=window.__p.pT(new Date(now+864e5));return{k:"fajr",lb:"الفجر",t:tm.fajr}}
 function hij(){try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long"}).format(new Date())}catch(e){return""}}
 function day(){try{return new Intl.DateTimeFormat("ar-EG",{weekday:"long"}).format(new Date())}catch(e){return""}}
-function city(){return appLoc().n}
+function city(){return window.appLoc().n}
 function hhmmss(ms){const s=Math.max(0,Math.floor(ms/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return [h,m,x].map((v,i)=>A71(i===0?String(v):String(v).padStart(2,"0"))).join(":")}
 function arcSvg(t,frac){
   const W=300,H=152,cx=150,cy=140,r=116;
@@ -5078,7 +5076,7 @@ html.dk #v-qibla .q7-btn.solid{background:linear-gradient(150deg,#A97C55,#6E4C36
 if(window.__d75)return;window.__d75=1;
 const A75=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
 const KA=[21.4225,39.8262];
-const LOC=()=>{const l=appLoc();return{lat:l.lat,lng:l.lng,n:l.n}};
+const LOC=()=>{const l=window.appLoc();return{lat:l.lat,lng:l.lng,n:l.n}};
 const rad=d=>d*Math.PI/180;
 function bearing(){const l=LOC();const p1=rad(l.lat),p2=rad(KA[0]),dl=rad(KA[1]-l.lng);
   const y=Math.sin(dl)*Math.cos(p2),x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl);
@@ -6153,7 +6151,7 @@ function prevP(n,t){if(!n||!t)return null;var idx=-1;NM.forEach(function(x,i){if
 function prevName(n){if(!n)return "";var idx=-1;NM.forEach(function(x,i){if(x[0]===n.k)idx=i});return NM[(idx<=0?NM.length:idx)-1][1]}
 function hij(){try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long"}).format(new Date())}catch(e){return""}}
 function dayName(){try{return new Intl.DateTimeFormat("ar-EG",{weekday:"long"}).format(new Date())}catch(e){return""}}
-function city(){return appLoc().n}
+function city(){return window.appLoc().n}
 function fracNow(t,n){var a=prevP(n,t),b=n?n.t:null;if(!a||!b||b<=a)return 0;return Math.min(1,Math.max(0,(Date.now()-a)/(b-a)))}
 function rows(t,n,dn){
   return NM.map(function(x){
