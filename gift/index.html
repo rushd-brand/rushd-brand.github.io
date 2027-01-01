@@ -5560,6 +5560,7 @@ html.dk #v-salah .s71-extra{color:#D9C6AC;border-color:rgba(224,190,138,.2)}
 <script id="ph51s">
 (function(){
  var AR="٠١٢٣٤٥٦٧٨٩";
+ function num(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d];});}
  function toMin(txt){
   if(!txt)return null;
   var s=String(txt).replace(/[٠-٩]/g,function(d){return AR.indexOf(d);});
@@ -5608,8 +5609,8 @@ html.dk #v-salah .s71-extra{color:#D9C6AC;border-color:rgba(224,190,138,.2)}
    if(nxName&&nxT!==null){
     var a=nxT-mm, ah=Math.floor(a/60), am=a%60;
     var hh=ah%12===0?12:ah%12, per=ah<12?"ص":"م";
-    var clock=AR[hh]+":"+(am<10?"٠":"")+AR[am]+" "+per;
-    txt="تنبيه "+nxName.textContent.trim()+" هيوصلك "+AR[mm]+" دقايق قبل الأذان — حوالي "+clock;
+    var clock=num(hh)+":"+num(("0"+am).slice(-2))+" "+per;
+    txt="تنبيه "+nxName.textContent.trim()+" هيوصلك "+num(mm)+" دقايق قبل الأذان — حوالي "+clock;
    }
    if(ex.textContent!==txt)ex.textContent=txt;
   }
