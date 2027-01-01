@@ -5369,10 +5369,9 @@ html.dk .z87-cnt i{background:rgba(243,230,211,.16)}
  function tick(){
   var v=document.getElementById("v-dn"); if(!v||v.hidden)return;
   var tiles=v.querySelectorAll(".card.stat");
-  if(tiles.length&&!v.dataset.z87){
-   v.dataset.z87="1";
+  if(tiles.length&&!v.querySelector(".z87-cnt")){
    var secs=v.querySelectorAll("h3.sec");
-   for(var i=0;i<secs.length;i++){if(secs[i].textContent.indexOf("صلواتي")>-1&&!secs[i].dataset.z87){
+   for(var i=0;i<secs.length;i++){if(secs[i].textContent.indexOf("صلواتي")>-1){
      var b=document.createElement("span");b.className="z87-cnt";b.dataset.z87="1";
      b.innerHTML='<em style="font-style:normal">٠ من ٥</em><i><s style="width:0%"></s></i>';
      secs[i].appendChild(b);break;}}
