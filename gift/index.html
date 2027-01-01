@@ -6021,6 +6021,11 @@ html.dk #v-salah .s72-hj{background:#241A14;border-color:#3A2A20;color:#D6BE9C}
 #v-salah .s72-meta{position:relative;display:flex;justify-content:space-between;font-size:10.5px;color:#C9B49A}
 #v-salah .s72-tl{margin-top:14px;background:linear-gradient(170deg,#FFFBF3,#F7EEE0);border:1px solid var(--line);border-radius:24px;padding:4px 14px;box-shadow:0 14px 30px -24px rgba(58,39,28,.55)}
 html.dk #v-salah .s72-tl{background:linear-gradient(170deg,#2A211A,#221A15)}
+#v-salah .s72-tl{background:#FFFBF3!important}
+html.dk #v-salah .s72-tl{background:#241B15!important;border-color:#3A2A20!important}
+#v-salah .s72-row.dn{opacity:1!important}
+#v-salah .s72-row.dn .s72-nm small{color:#8A6242;font-weight:600}
+html.dk #v-salah .s72-row.dn .s72-nm small{color:#D6BE9C}
 #v-salah .s72-dot{background:#FFFBF3}
 html.dk #v-salah .s72-dot{background:#2A211A}
 #v-salah .s72-row.ps .s72-dot{background:transparent}
@@ -6071,7 +6076,7 @@ function rows(t,n,dn){
   return NM.map(function(x){
     var k=x[0],lb=x[1],isNx=n&&n.k===k,isDone=!!dn[k],passed=!isDone&&t&&t[k]&&t[k]<Date.now();
     var cls="s72-row"+(isNx?" nx":"")+(isDone?" dn":"")+(passed&&!isNx?" ps":"");
-    var sub=isNx?('<span id="s72rem">باقي '+gap(n.t-Date.now())+'</span>'):(isDone?"تمت":(passed?"فاتت":""));
+    var sub=isDone?"تمت":(isNx?('<span id="s72rem">باقي '+gap(n.t-Date.now())+'</span>'):(passed?"فاتت":""));
     return '<div class="'+cls+'"><span class="s72-dot"></span><div class="s72-nm"><b>'+lb+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div><span class="s72-t">'+(t?hhmm(t[k]):"")+'</span><button class="s71-ck" data-a="prd" data-v="'+k+'" aria-label="'+lb+'"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button></div>';
   }).join("");
 }
