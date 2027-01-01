@@ -5519,10 +5519,11 @@ html.dk #v-dn .z50-ic svg{stroke:#E8D3B4}
  document.addEventListener("click",function(e){
   var s=e.target&&e.target.closest?e.target.closest("#v-dn .z50 summary"):null;
   if(!s)return;
-  e.preventDefault();
+  e.preventDefault(); e.stopPropagation();
   var d=s.parentElement;
   if(!d)return;
-  d.open=!d.open;
+  var was=d.open;
+  setTimeout(function(){d.open=!was;},0);
  },true);
 })();
 </script>
