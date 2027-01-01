@@ -4699,6 +4699,7 @@ html.dk .d72-chip{background:#241A14;border-color:#3A2A20;color:#D6BE9C}
 .d72-ic svg{width:18px;height:18px;stroke:#FFF3DE;fill:none;stroke-width:1.8}
 .d72-t b{display:block;font-size:14.5px;font-weight:600;color:#fff}
 .d72-t small{display:block;font-size:10.5px;color:#E4D3BC;margin-top:2px}
+.d72-dua{position:relative;margin:16px 0 6px;border-radius:22px;padding:18px 16px 15px;text-align:center;background:linear-gradient(160deg,#FFFDF8,#F6E9D7);border:1px solid #E9D8C0;box-shadow:0 12px 26px rgba(125,90,68,.10);overflow:hidden}.d72-dua:before{content:"\201C";position:absolute;top:-6px;right:12px;font-size:64px;line-height:1;color:rgba(150,110,80,.14);font-family:Georgia,serif}.d72-dua small{display:block;font-size:11px;font-weight:700;letter-spacing:.4px;color:#9A7B5F;margin-bottom:8px}.d72-dua p{margin:0;font-family:'Amiri Quran',serif;font-size:19px;line-height:2.05;color:#3A271C}.d72-dua span{display:block;margin-top:10px;font-size:10.5px;color:#A08468}
 @media(min-width:821px){.d72-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 <script id="ph72">
@@ -4725,6 +4726,12 @@ const T=[
  ["#kh","a/hall.webp","i-gem","ختمة القرآن","٣٠ جزء وتقدمك"],
  ["#pro","a/1db58be49c.webp","i-compass","القبلة","اتجاه الكعبة","pgo","salah"]
 ];
+const DUAS=[["رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","سورة البقرة · الآية ٢٠١"],["رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً إِنَّكَ أَنتَ الْوَهَّابُ","سورة آل عمران · الآية ٨"],["رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ","سورة إبراهيم · الآية ٤١"],["رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا","سورة الفرقان · الآية ٧٤"],["رَّبِّ زِدْنِي عِلْمًا","سورة طه · الآية ١١٤"],["رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي","سورة طه · الآيتان ٢٥-٢٦"]];
+function dua(){
+  let i=0;try{i=Math.floor(Date.now()/86400000)%DUAS.length}catch(e){}
+  const d=DUAS[i];
+  return `<div class="d72-dua"><small>دعاء اليوم</small><p>${d[0]}</p><span>${d[1]}</span></div>`;
+}
 function tiles(){
   return `<div class="d72-grid">${T.map(([href,img,ic,t,s,act,v])=>{
     const a=act?` data-a="${act}" data-v="${v}"`:"";
@@ -4736,6 +4743,7 @@ function screen(){
   return `<div class="d72">
     <div class="d72-top"><div><span class="d72-lb">مركز الدين</span><b class="d72-ti">إيمانك في مكان واحد</b></div>${h?`<div class="d72-chip">${h}</div>`:""}</div>
     ${wird()}
+    ${dua()}
     ${tiles()}
   </div>`;
 }
