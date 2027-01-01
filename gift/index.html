@@ -6308,7 +6308,7 @@ R.athkar=function(){
   }).join("");
   return '<div class="w azx2">'+
    '<div class="az2-hd"><div><span class="az2-lb">ورد اليوم</span><b>أذكار</b></div><div class="az2-hj">'+dn()+'</div></div>'+
-   '<div class="az2-hero"><div class="az2-hr"><div class="az2-num"><b class="numBig">'+ar(dnc)+'</b><span class="numOf">من '+ar(tot)+'</span></div>'+
+   '<div class="az2-hero"><div class="az2-hr"><div class="az2-num">'+((tot-dnc)>0?'<b class="numBig">'+ar(tot-dnc)+'</b><span class="numOf">باقي من ورد النهارده</span>':'<b class="numBig" style="font-size:24px;line-height:1.2">خلصت ✓</b>')+'</div>'+
      '<div class="az2-ht"><b>'+(pct>=100?"خلصت ورد النهارده ✓":"خلصت "+ar(pct)+"% من أذكار النهارده")+'</b><span>'+(pct>=100?"تقبّل الله منك":"الذكر الخفيف على اللسان، ثقيل في الميزان")+'</span></div></div>'+
      '<div class="az2-bar"><i style="width:'+pct+'%"></i></div>'+
      '<div class="az2-chips">'+chips+'</div></div>'+
