@@ -5514,4 +5514,16 @@ html.dk #v-dn .z50-ic svg{stroke:#E8D3B4}
 #v-dn .z50-s{display:block;font-size:11.5px;opacity:.6}
 #v-dn .z50[open]{background:linear-gradient(160deg,rgba(201,160,106,.16),rgba(201,160,106,.05))!important}
 </style>
+<script id="ph50s">
+(function(){
+ document.addEventListener("click",function(e){
+  var s=e.target&&e.target.closest?e.target.closest("#v-dn .z50 summary"):null;
+  if(!s)return;
+  e.preventDefault();
+  var d=s.parentElement;
+  if(!d)return;
+  d.open=!d.open;
+ },true);
+})();
+</script>
 </body></html>
