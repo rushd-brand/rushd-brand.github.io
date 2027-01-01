@@ -1209,7 +1209,7 @@ function askNotif(){try{
  const m=$("#tour");if(!m)return;
  if(m.open){setTimeout(askNotif,5000);return}
  sv("ntask",1);
- m.innerHTML='<div class="tc"><h3>\u{1F514} فعّل التنبيهات؟</h3><p>يوصلك ملخص اللي عليك كل يوم الصبح: عاداتك ومهامك المفتوحة.</p><div class="fr"><button id="nty">فعّل</button><button class="o" id="ntn">لاحقًا</button><button class="o" id="ntx0">متسألنيش تاني</button></div></div>';
+ m.innerHTML='<div class="tc"><h3>\u{1F514} فعّل التنبيهات؟</h3><p>يوصلك تنبيه الصلاة في وقتها، ووردك اليومي من القرآن والأذكار — من غير ما تفتكر بنفسك.</p><div class="fr"><button id="nty">فعّل</button><button class="o" id="ntn">لاحقًا</button><button class="o" id="ntx0">متسألنيش تاني</button></div></div>';
  m.showModal();
  $("#nty").onclick=async()=>{m.close();try{const p=await Notification.requestPermission();if(p==="granted"){ts("التنبيهات اتفعلت \u{1F514}");subPush()}else{ts("مقدرتش أفعل التنبيهات من المتصفح")}}catch(e){}};
  $("#ntn").onclick=()=>{try{sv("ntask",0)}catch(e){}m.close()};
