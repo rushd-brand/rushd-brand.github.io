@@ -5039,7 +5039,7 @@ function screen(){
         <div class="q7-i"><span>للكعبة</span><b><bdi dir="ltr">${A75(D)}</bdi> كم</b></div>
       </div>
       <div class="q7-act"><button class="q7-btn solid" data-a="q7s"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${on?"البوصلة شغالة":"شغّل البوصلة"}</button></div>
-      <p class="q7-note">لو السهم ثابت، دوس «شغّل البوصلة» واسمح للمتصفح، ولف الموبايل على شكل ٨ مرة. في العربية أو الأماكن اللي فيها معادن البوصلة بتغلط — استخدم الدرجة المكتوبة (${A75(Math.round(B))}° من الشمال).</p>
+      <details class="q7-more"><summary>إزاي أستخدم البوصلة؟</summary><p class="q7-note">لو السهم ثابت، دوس «شغّل البوصلة» واسمح للمتصفح، ولف الموبايل على شكل ٨ مرة. في العربية أو الأماكن اللي فيها معادن البوصلة بتغلط — استخدم الدرجة المكتوبة (${A75(Math.round(B))}° من الشمال).</p></details>
     </div>
   </div>`;
 }
@@ -5310,5 +5310,19 @@ html.dk #qm .q79-bar{background:#3d322a!important}
 html.dk #qm .q79-big{background:#c9a06a!important;color:#241d18!important}
 html.dk #qm .q79-big svg{fill:#241d18!important}
 html.dk #qm .q79-s{background:#332a23!important;color:#e8dccb!important}
+</style>
+<style id="ph83">
+#v-qibla .q7-info{background:linear-gradient(150deg,#FBF3E7,#F4E8D6);border:1px solid #E7D5B9;border-radius:18px;padding:11px 6px;margin-bottom:12px}
+html.dk #v-qibla .q7-info{background:#241A14;border-color:#3A2A20}
+#v-qibla .q7-i{position:relative}
+#v-qibla .q7-i+.q7-i:before{content:"";position:absolute;inset-inline-start:0;top:14%;height:72%;width:1px;background:#E2CFB2}
+html.dk #v-qibla .q7-i+.q7-i:before{background:#3A2A20}
+#v-qibla .q7-more{margin:10px 0 0;border-radius:14px;background:rgba(201,165,126,.09);border:1px solid rgba(201,165,126,.2);overflow:hidden}
+#v-qibla .q7-more summary{cursor:pointer;font-size:11.5px;font-weight:700;color:#8A6242;padding:10px 12px;list-style:none;display:flex;align-items:center;gap:6px}
+html.dk #v-qibla .q7-more summary{color:#D6BE9C}
+#v-qibla .q7-more summary::-webkit-details-marker{display:none}
+#v-qibla .q7-more summary:after{content:"⌄";margin-inline-start:auto;font-size:13px;opacity:.75;transition:transform .2s}
+#v-qibla .q7-more[open] summary:after{transform:rotate(180deg)}
+#v-qibla .q7-more .q7-note{margin:0;padding:0 12px 12px;font-size:10.5px;line-height:1.8;color:var(--mut)}
 </style>
 </body></html>
