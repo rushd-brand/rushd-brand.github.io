@@ -5541,23 +5541,64 @@ html.dk #v-dn .z50-ic svg{stroke:#E8D3B4}
 })();
 </script>
 <style id="ph51">
-#v-salah .sl-list{padding:6px 14px!important;border-radius:22px!important}
-#v-salah .sl-row{padding:13px 0!important;align-items:center!important}
-#v-salah .sl-n{display:flex;align-items:center;gap:8px;min-width:0}
-#v-salah .sl-n b{font-size:15.5px;font-weight:800}
-#v-salah .sl-r{display:flex;align-items:center;gap:14px}
-#v-salah .sl-row .t{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.2px;min-width:74px;text-align:end}
-#v-salah .sl-row.nx{background:linear-gradient(90deg,rgba(201,160,106,.14),transparent);border-radius:14px;padding-inline:10px!important;margin-inline:-10px}
-html.dk #v-salah .sl-row.nx{background:linear-gradient(90deg,rgba(224,190,138,.12),transparent)}
-#v-salah .sl-ck{position:relative;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 auto}
-#v-salah .sl-ck input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-#v-salah .sl-ck i{width:22px;height:22px;border-radius:50%;border:1.8px solid rgba(138,98,66,.45);display:block;transition:background .18s,border-color .18s;position:relative}
-#v-salah .sl-ck input:checked+i{background:linear-gradient(135deg,#8A6242,#5A3D28);border-color:transparent}
-#v-salah .sl-ck input:checked+i:after{content:"";position:absolute;left:6.5px;top:3px;width:5px;height:10px;border:2px solid #FBF5EC;border-top:0;border-inline-start:0;transform:rotate(42deg)}
-html.dk #v-salah .sl-ck i{border-color:rgba(224,190,138,.45)}
-html.dk #v-salah .sl-ck input:checked+i{background:linear-gradient(135deg,#C9A06A,#8A6242)}
-html.dk #v-salah .sl-ck input:checked+i:after{border-color:#2A1B12}
-#v-salah .sl-row .tag{font-size:10px;padding:3px 9px;border-radius:99px;background:linear-gradient(135deg,#8A6242,#5A3D28);color:#FBF5EC;margin:0}
-html.dk #v-salah .sl-row .tag{background:linear-gradient(135deg,#C9A06A,#8A6242);color:#2A1B12}
+#v-salah .s71-row.ps{opacity:.58}
+#v-salah .s71-row.cur{opacity:1}
+#v-salah .s71-row.cur .s71-dot{border-color:#C9A06A;background:transparent;box-shadow:0 0 0 4px rgba(201,160,106,.18)}
+#v-salah .s71-row.cur .s71-nm b{color:#5A3D28}
+html.dk #v-salah .s71-row.cur .s71-nm b{color:#F4ECDF}
+#v-salah .s71-row .cur-tag{font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:99px;background:rgba(201,160,106,.26);color:#5A3D28;margin-inline-start:6px;vertical-align:1px}
+html.dk #v-salah .s71-row .cur-tag{background:rgba(224,190,138,.18);color:#F0DFC6}
+#v-salah .s71-cap span{transition:opacity .2s}
+#v-salah .s71-cap span.ps{opacity:.42}
+#v-salah .s71-cap span.nx{opacity:1;font-weight:800}
+#v-salah .s71-rem{border-radius:22px!important}
+#v-salah .s71-mins{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px}
+#v-salah .s71-mins button{width:100%;padding:9px 4px!important;font-size:11.5px!important;border-radius:12px!important;min-height:0}
 </style>
+<script id="ph51s">
+(function(){
+ var AR="٠١٢٣٤٥٦٧٨٩";
+ function toMin(txt){
+  if(!txt)return null;
+  var s=String(txt).replace(/[٠-٩]/g,function(d){return AR.indexOf(d);});
+  var m=s.match(/(\d{1,2}):(\d{2})/); if(!m)return null;
+  var h=+m[1], mi=+m[2];
+  var pm=/م/.test(s);
+  if(pm&&h<12)h+=12;
+  if(!pm&&h===12)h=0;
+  return h*60+mi;
+ }
+ function apply(){
+  var v=document.getElementById("v-salah"); if(!v)return;
+  var rows=v.querySelectorAll(".s71-row"); if(!rows.length)return;
+  var now=new Date(); var cur=now.getHours()*60+now.getMinutes();
+  var times=[],curIdx=-1;
+  for(var i=0;i<rows.length;i++){
+   var el=rows[i].querySelector(".s71-t");
+   var m=toMin(el?el.textContent:"");
+   times.push(m);
+   if(m!==null&&m<=cur)curIdx=i;
+  }
+  for(var j=0;j<rows.length;j++){
+   var r=rows[j], m2=times[j];
+   var passed=(m2!==null&&m2<=cur);
+   var isCur=(j===curIdx&&j!==curIdx+1);
+   r.classList.toggle("ps",passed&&!isCur);
+   r.classList.toggle("cur",isCur);
+   var nm=r.querySelector(".s71-nm");
+   if(nm){
+    var tg=nm.querySelector(".cur-tag");
+    if(isCur&&!tg){tg=document.createElement("span");tg.className="cur-tag";tg.textContent="دلوقتي";nm.appendChild(tg);}
+    if(!isCur&&tg)tg.remove();
+   }
+  }
+  var caps=v.querySelectorAll(".s71-cap span");
+  for(var k=0;k<caps.length;k++){
+   caps[k].classList.toggle("ps",times[k]!==null&&times[k]<=cur&&k!==curIdx);
+   caps[k].classList.toggle("nx",k===curIdx+1||(curIdx<0&&k===0));
+  }
+ }
+ setInterval(apply,1500); apply();
+})();
+</script>
 </body></html>
