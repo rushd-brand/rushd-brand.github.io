@@ -4559,7 +4559,7 @@ const A71=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
 const NM=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
 const PT=()=>{try{return window.__p.pT(new Date())}catch(e){return null}};
 const hhmm=ts=>{try{const d=new Date(Math.round(ts/60000)*60000);const h=d.getHours();const m=d.getMinutes();const hh=h%12||12;const mer=h<12?"ص":"م";return '<span class="tm70"><bdi>'+A71(hh)+":"+A71(String(m).padStart(2,"0"))+'</bdi> '+mer+'</span>'}catch(e){return""}};
-const doneMap=()=>{try{const d=JSON.parse(localStorage.rs_data||"{}").pr||{};const k=new Date();const key=k.getFullYear()+"-"+String(k.getMonth()+1).padStart(2,"0")+"-"+String(k.getDate()).padStart(2,"0");return d[key]||{}}catch(e){return{}}};
+const doneMap=()=>{try{return PK("pr",{})[dk()]||{}}catch(e){return{}}};
 const nmOn=()=>{try{return !!JSON.parse(localStorage.rs_data||"{}").pnf&&("Notification"in window)&&Notification.permission==="granted"}catch(e){return false}};
 const mins=()=>{try{const v=JSON.parse(localStorage.rs_data||"{}").pnm;return v?+v:15}catch(e){return 15}};
 function nextP(){const t=PT();if(!t)return null;const now=Date.now();for(const [k,lb] of NM){if(t[k]>now)return{k,lb,t:t[k]}}const tm=window.__p.pT(new Date(now+864e5));return{k:"fajr",lb:"الفجر",t:tm.fajr}}
@@ -4629,8 +4629,6 @@ function screen(){
 const O71=R.salah;
 function S71(){try{return `<div class="w">${screen()}</div>`}catch(e){window.__e71=e.message;return O71()}}
 R.salah=S71;
-let c71=0;
-const i71=setInterval(()=>{if(R.salah!==S71){R.salah=S71;try{rr()}catch(e){}}if(++c71>80)clearInterval(i71)},500);
 function tick71(){
   const n=nextP();if(!n)return;
   const cd=document.getElementById("s71cd");if(!cd)return;
