@@ -4559,7 +4559,7 @@ const A71=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
 const NM=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
 const PT=()=>{try{return window.__p.pT(new Date())}catch(e){return null}};
 const hhmm=ts=>{try{const d=new Date(Math.round(ts/60000)*60000);const h=d.getHours();const m=d.getMinutes();const hh=h%12||12;const mer=h<12?"ص":"م";return '<span class="tm70"><bdi>'+A71(hh)+":"+A71(String(m).padStart(2,"0"))+'</bdi> '+mer+'</span>'}catch(e){return""}};
-const doneMap=()=>{try{return PK("pr",{})[dk()]||{}}catch(e){return{}}};
+const doneMap=()=>{try{const r=JSON.parse(localStorage.rs_data||"{}").p_pr||{};const k=new Date();return r[k.getFullYear()+"-"+String(k.getMonth()+1).padStart(2,"0")+"-"+String(k.getDate()).padStart(2,"0")]||{}}catch(e){return{}}};
 const nmOn=()=>{try{return !!JSON.parse(localStorage.rs_data||"{}").pnf&&("Notification"in window)&&Notification.permission==="granted"}catch(e){return false}};
 const mins=()=>{try{const v=JSON.parse(localStorage.rs_data||"{}").pnm;return v?+v:15}catch(e){return 15}};
 function nextP(){const t=PT();if(!t)return null;const now=Date.now();for(const [k,lb] of NM){if(t[k]>now)return{k,lb,t:t[k]}}const tm=window.__p.pT(new Date(now+864e5));return{k:"fajr",lb:"الفجر",t:tm.fajr}}
@@ -6054,10 +6054,10 @@ if(window.__d97)return;window.__d97=1;
 var A73=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
 var NM=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
 var PT=()=>{try{return window.__p.pT(new Date())}catch(e){return null}};
-function hhmm(ts){try{var d=new Date(Math.round(ts/60000)*60000),h=d.getHours(),m=d.getMinutes(),mer=h<12?"ص":"م";h=h%12||12;return '<bdi dir="ltr">'+A73(h)+":"+A73(String(m).padStart(2,"0"))+'</bdi> '+mer}catch(e){return ""}}
+function hhmm(ts){try{var d=new Date(Math.floor(ts/60000)*60000),h=d.getHours(),m=d.getMinutes(),mer=h<12?"ص":"م";h=h%12||12;return '<bdi dir="ltr">'+A73(h)+":"+A73(String(m).padStart(2,"0"))+'</bdi> '+mer}catch(e){return ""}}
 function hhmmss(ms){var s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return A73(String(h).padStart(2,"0"))+":"+A73(String(m).padStart(2,"0"))+":"+A73(String(x).padStart(2,"0"))}
 function gap(ms){var s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);if(h>0)return A73(h)+" س "+A73(m)+" د";return A73(m)+" د"}
-function doneMap(){try{var r=(typeof PK==="function")?PK("pr",{}):(JSON.parse(localStorage.rs_data||"{}").pr||{});var key=(typeof dk==="function")?dk():new Date().toDateString();return r[key]||{}}catch(e){return{}}}
+function doneMap(){try{var r=JSON.parse(localStorage.rs_data||"{}").p_pr||{};var k=new Date();var key=k.getFullYear()+"-"+String(k.getMonth()+1).padStart(2,"0")+"-"+String(k.getDate()).padStart(2,"0");return r[key]||{}}catch(e){return{}}}
 function nmOn(){try{return !!JSON.parse(localStorage.rs_data||"{}").pnf&&("Notification"in window)&&Notification.permission==="granted"}catch(e){return false}}
 function mins(){try{var v=JSON.parse(localStorage.rs_data||"{}").pnm;return v?+v:15}catch(e){return 15}}
 function nextP(){var t=PT();if(!t)return null;var now=Date.now();for(var i=0;i<NM.length;i++){var k=NM[i][0];if(t[k]>now)return{k:k,lb:NM[i][1],t:t[k]}}var tm=window.__p.pT(new Date(now+864e5));return{k:"fajr",lb:"الفجر",t:tm.fajr}}
