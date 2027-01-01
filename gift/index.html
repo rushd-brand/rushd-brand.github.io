@@ -6308,7 +6308,7 @@ R.athkar=function(){
   }).join("");
   return '<div class="w azx2">'+
    '<div class="az2-hd"><div><span class="az2-lb">ورد اليوم</span><b>أذكار</b></div><div class="az2-hj">'+dn()+'</div></div>'+
-   '<div class="az2-hero"><div class="az2-hr"><div class="az2-num"><span class="ltrn">'+ar(dnc)+" / "+ar(tot)+'</span></div>'+
+   '<div class="az2-hero"><div class="az2-hr"><div class="az2-num"><span class="numx"><i>'+ar(dnc)+'</i><em>/</em><i>'+ar(tot)+'</i></span></div>'+
      '<div class="az2-ht"><b>'+(pct>=100?"خلصت ورد النهارده ✓":"خلصت "+ar(pct)+"% من أذكار النهارده")+'</b><span>'+(pct>=100?"تقبّل الله منك":"الذكر الخفيف على اللسان، ثقيل في الميزان")+'</span></div></div>'+
      '<div class="az2-bar"><i style="width:'+pct+'%"></i></div>'+
      '<div class="az2-chips">'+chips+'</div></div>'+
@@ -6429,4 +6429,5 @@ html.dk #gate #gdvt{color:#F0E5D8}
 html.dk #gate #gdvt b{color:#FFF7EC}
 </style>
 <style id="ltrfix">.ltrn{direction:ltr!important;unicode-bidi:isolate!important;display:inline-block!important}</style>
+<style id="numfix">.numx{display:inline-flex!important;flex-direction:row!important;align-items:baseline;gap:5px;direction:ltr}.numx i,.numx em{font-style:normal!important;display:block}</style>
 </body></html>
