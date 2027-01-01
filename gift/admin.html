@@ -1,0 +1,401 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>رشد — لوحة الأكواد</title>
+<style>
+:root{--b:#3b2b20;--b2:#5a4433;--cr:#f7f1e8;--cr2:#efe6d9;--ln:#d9cbb8;--ok:#5f7a4e;--no:#8a6a4f;--bad:#8b3a2f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cr);color:var(--b);font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+header{background:var(--b);color:#f3e9dc;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+header b{font-size:20px}
+header span{font-size:12px;opacity:.75}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 60px}
+#lock{max-width:380px;margin:14vh auto;background:#fffdf9;border:1px solid var(--ln);border-radius:18px;padding:26px;text-align:center;box-shadow:0 10px 30px rgba(59,43,32,.08)}
+#lock h1{font-size:20px;margin:6px 0 4px}
+#lock p{font-size:13px;color:#7c6a58;margin:0 0 18px}
+input,button{font-family:inherit;font-size:15px}
+#pc{width:100%;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:#fff;text-align:center;letter-spacing:2px;direction:ltr}
+button{cursor:pointer;border:0;border-radius:12px;padding:12px 18px;background:var(--b);color:#f7efe4;font-weight:600}
+button.ghost{background:transparent;color:var(--b2);border:1px solid var(--ln);font-weight:600}
+#lb2{width:100%;margin-top:10px}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.st{background:#fffdf9;border:1px solid var(--ln);border-radius:14px;padding:12px 14px}
+.st b{display:block;font-size:22px}
+.st span{font-size:12px;color:#8a7561}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+#q{flex:1;min-width:180px;padding:10px 14px;border:1px solid var(--ln);border-radius:12px;background:#fff}
+table{width:100%;border-collapse:collapse;background:#fffdf9;border:1px solid var(--ln);border-radius:14px;overflow:hidden;font-size:14px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid #eee3d5}
+th{background:var(--cr2);font-size:12px;color:#6b5745;font-weight:600}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:600}
+.p-free{background:#eee7db;color:#7b6853}
+.p-used{background:#e4ecdd;color:#4d6540}
+.p-lock{background:#f2e0dc;color:#8b3a2f}
+.code{font-family:"Courier New",monospace;direction:ltr;color:#8a7561;font-size:12px}
+.mini{padding:6px 12px;font-size:12px;border-radius:9px}
+.dim{color:#9c8a76}
+.foot{margin-top:16px;font-size:12px;color:#9c8a76;line-height:1.6}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}th:nth-child(4),td:nth-child(4){display:none}}
+</style></head><body>
+<header><b>رشد · لوحة الأكواد</b><span id="hdr">٣٠٠ كود</span></header>
+<div class="wrap">
+<div id="lock"><h1>لوحة الإدارة</h1><p>اكتب كلمة السر عشان تشوف الأكواد وحالتها.</p>
+<input id="pc" placeholder="كلمة السر" autocomplete="off"><button id="lb2">دخول</button><div class="err" id="pe"></div></div>
+
+<div id="main" hidden>
+ <div class="stats">
+  <div class="st"><b id="s1">—</b><span>إجمالي</span></div>
+  <div class="st"><b id="s2">—</b><span>متاح</span></div>
+  <div class="st"><b id="s3">—</b><span>مستخدم</span></div>
+  <div class="st"><b id="s4">—</b><span>مقفول</span></div>
+ </div>
+ <div class="bar"><input id="q" placeholder="دوّر برقم الكارت أو بالاسم"><button class="ghost" id="rf">تحديث</button></div>
+ <table><thead><tr><th>الكارت</th><th>الحالة</th><th>مين استخدمه</th><th>الجهاز</th><th>آخر مرة</th><th>تحكّم</th></tr></thead><tbody id="tb"></tbody></table>
+ <div class="foot">الكود نفسه مش مخزّن هنا — بس رقم الكارت وحالته. الأكواد الأصلية في ملف CSV عندك.<br>
+ القفل/الفتح بيوصل للتطبيق في خلال دقيقة تقريبًا.</div>
+</div></div>
+<script>
+const API="https://rushd-api.yllyylyl577.workers.dev";
+const CODES=[
+["001","ua769f-oe87v9"],
+["002","ko69uy-1w8g4fg"],
+["003","1uqyggv-uvu1cj"],
+["004","1v9d51d-1l20q2x"],
+["005","1y4u1pb-qwojg9"],
+["006","1jl5vds-o4brlk"],
+["007","18wkfyj-16c822j"],
+["008","1yk2obq-wflyxw"],
+["009","1nfsonh-27113x"],
+["010","zd4791-1bqvwsb"],
+["011","8d37je-151rkae"],
+["012","1r5rcnh-1w23xpv"],
+["013","53cmew-1awsp94"],
+["014","1wku9co-4627y6"],
+["015","906406-rchk0o"],
+["016","nzs9lf-1tykxij"],
+["017","1is70e4-ejxe7u"],
+["018","1v9574u-1co6zgy"],
+["019","1jir5pg-l32c3m"],
+["020","kkajf7-1y3q3in"],
+["021","18werdl-18rcly9"],
+["022","9pse3d-begsrz"],
+["023","8jfrlc-7ttm5y"],
+["024","1mvhukt-fi2vg1"],
+["025","18beszf-14pt65h"],
+["026","17okdjh-1uj3igx"],
+["027","1bcyzv2-jucob6"],
+["028","jry77k-ri3cda"],
+["029","g57ijd-6w2yap"],
+["030","pw9l8s-c67sks"],
+["031","13y82l-hmh0ir"],
+["032","1xtga24-1npw57y"],
+["033","1uqcvrk-ue8z88"],
+["034","tejfmy-cb3h9g"],
+["035","1fk786w-1iqtcy4"],
+["036","1oxv8g2-1f6zx9u"],
+["037","1p54cvr-15hqqfh"],
+["038","d8vkjv-1vs1twb"],
+["039","vun5ql-1f4i289"],
+["040","r4k84x-1dzzakp"],
+["041","hrn76l-25w2kd"],
+["042","zjw5el-h643at"],
+["043","ic65jk-1t1seb6"],
+["044","1iotwgp-1pj0ryb"],
+["045","mex9aa-rqa65g"],
+["046","qt9bzt-7s3tdp"],
+["047","a930fe-w2mb6u"],
+["048","ivs9l8-tzpax8"],
+["049","8xuhm8-1si0rr4"],
+["050","tv4w85-1ok1n69"],
+["051","f5yq56-7qel28"],
+["052","1tevjad-gq4le1"],
+["053","1z0hkrj-1sz0cqz"],
+["054","1mfswjh-6ga821"],
+["055","1im7kna-mrv5d2"],
+["056","1xpm94q-1amp5gq"],
+["057","102bs3f-6qetqz"],
+["058","1wzr09p-d219mz"],
+["059","1n9syiv-k07vnr"],
+["060","gn8p4u-1lvvunc"],
+["061","ttg1im-m7wdn6"],
+["062","1yd77xb-p0pzkz"],
+["063","1i7sja3-4lfhvn"],
+["064","1lvfyz6-o85mae"],
+["065","1cxr53m-lb7v8q"],
+["066","1lwdwzw-uf7jvk"],
+["067","674837-1awbgsd"],
+["068","3dda7j-16pa193"],
+["069","kgmw4u-1khpgk0"],
+["070","4xfrvk-96byi0"],
+["071","15c4myc-1xzirda"],
+["072","1khm1nn-1nzt4zl"],
+["073","qijwdq-hmvzl0"],
+["074","1hliyqr-oyom2f"],
+["075","r9znjk-jkpox2"],
+["076","1y25uv2-1pcok8c"],
+["077","43rjyv-13j9x39"],
+["078","1nbdywt-1fqb9vr"],
+["079","18tqkqj-yuwr3b"],
+["080","4gnt5w-1y2ws6c"],
+["081","hf1vvp-1ep64xn"],
+["082","15xq57g-u21rrc"],
+["083","1qkekrl-15k1pod"],
+["084","1cfrp7h-r8t0wx"],
+["085","ile0uh-146lp7x"],
+["086","cu5abo-11o106"],
+["087","1rsyz95-pmuctf"],
+["088","1k7caxc-1hi6bv6"],
+["089","17jp9j1-5dgjon"],
+["090","t9yzio-3ngtnw"],
+["091","s3ey0a-1h905ri"],
+["092","1aorkib-f4ti55"],
+["093","4ov31x-hdguaf"],
+["094","g48whh-1cxmmcj"],
+["095","wgokek-1dlaqui"],
+["096","131z7th-12v1mih"],
+["097","zcf4mp-qk0ssz"],
+["098","ds3otn-yrf2yz"],
+["099","69ulb-lvn49p"],
+["100","178xhhk-3etf9w"],
+["101","1gg4jsr-1wbaz3t"],
+["102","1nkios6-96u766"],
+["103","18tt99-1arp3jn"],
+["104","g5dyl7-19idjbv"],
+["105","pxjx04-lexn98"],
+["106","vuhd3m-1ibzxza"],
+["107","s666xd-phf2zh"],
+["108","af2hnw-o972ng"],
+["109","134b3vd-1h5scjx"],
+["110","1mu9vya-1fbzlwk"],
+["111","55f5y0-1dytzvw"],
+["112","utyv91-th8xvp"],
+["113","1y0gxyj-e205pb"],
+["114","1ffjlf4-lvmpq0"],
+["115","erigy7-1o5hft3"],
+["116","18glgm5-1kd11sr"],
+["117","zx6i95-kdstsz"],
+["118","1hg5pnw-r9hqba"],
+["119","w1h57b-1ffvgfj"],
+["120","1buwr9d-18o490z"],
+["121","18e29e1-twolh9"],
+["122","1s8e5g4-1ydcgaw"],
+["123","496c4b-1u2mt1p"],
+["124","1giy882-1irly"],
+["125","63qyda-acwmea"],
+["126","14xc86z-1m6la5f"],
+["127","qlh6l6-16c6mzg"],
+["128","1n6vix8-15tzgg2"],
+["129","vl0cnp-19cb43r"],
+["130","1ff6d1s-y4yuow"],
+["131","1thiyjs-chlf82"],
+["132","130mbb1-1mn89ll"],
+["133","3bsk5k-tygumc"],
+["134","h80p3-mg9zaj"],
+["135","1du51v-1tn6pxh"],
+["136","tq0uix-59ahhp"],
+["137","5q6p60-1p5fnvg"],
+["138","13f87c3-1ayhw93"],
+["139","1bu3u4s-168tn26"],
+["140","i96v7v-59svg5"],
+["141","siaenr-1apcasb"],
+["142","zcvr7w-g1seui"],
+["143","1nwbakm-2p3kd0"],
+["144","tn0kx9-10t4l9h"],
+["145","12v6t4m-wiv840"],
+["146","1mtr1z1-tdb2eh"],
+["147","1vr9eyc-1pideb0"],
+["148","1yp6n1p-1qx0sqf"],
+["149","1w7f64v-1r4546r"],
+["150","1x53z14-98pq9i"],
+["151","upjpva-3ohy4k"],
+["152","1ym0phn-10hjrz5"],
+["153","zeby58-rz4x1k"],
+["154","1r9wu81-rb0efz"],
+["155","tk5qd8-1y801v6"],
+["156","e40hyi-lzwvc0"],
+["157","1rfr6zm-z68e0q"],
+["158","1c17iik-772hv8"],
+["159","17l47g6-cndbvi"],
+["160","1d1l3lk-1f2ckcm"],
+["161","1pasjh3-1xltvw9"],
+["162","hressq-7fmek4"],
+["163","ds3fjq-1su22n8"],
+["164","cn9kn1-100gsan"],
+["165","1y0m2qu-977gqk"],
+["166","1t8ri27-guc7fd"],
+["167","pelsa1-1be7xe7"],
+["168","mtet4v-kuzft3"],
+["169","3ah8u5-1d8402p"],
+["170","r2yxb1-18snw6j"],
+["171","14v60oi-67lxrs"],
+["172","4ate0g-6r8xf4"],
+["173","81yr19-2axpsb"],
+["174","1ob2ya3-90iqp"],
+["175","14qfgjr-153f1y7"],
+["176","w8pyh6-1kcp7te"],
+["177","jokzvh-1hihajn"],
+["178","30s5fn-1b5bktx"],
+["179","3v0fto-2nrpi4"],
+["180","f33f0n-1ffgb67"],
+["181","54rrje-10fhrps"],
+["182","q6ysqi-vxqt1k"],
+["183","1uz1pq5-y51xqb"],
+["184","1jvd9ns-v84ck2"],
+["185","iebfwp-lvqxfj"],
+["186","z8novg-jjvaze"],
+["187","x7lipe-2f6kzi"],
+["188","lqgaa-1q5s2pw"],
+["189","uyhdmq-tc1vau"],
+["190","sl556u-kmg9zc"],
+["191","1r7rbaa-m8ieq8"],
+["192","18i30tt-5xzc3h"],
+["193","gbylut-11evfh1"],
+["194","gip0cs-1e4gpd8"],
+["195","l3nmza-192g5ik"],
+["196","83luwr-1759nwb"],
+["197","b5ro7d-1taws2d"],
+["198","1tsq83a-16z9yui"],
+["199","1vwlko4-lfrrme"],
+["200","pv6b2m-tvhx7u"],
+["201","s25rqz-c72vx"],
+["202","9521ot-1dzdr0f"],
+["203","y16fna-1f91n22"],
+["204","14ltwoq-9tkeac"],
+["205","1tz66q3-voqjsb"],
+["206","1sedk3x-1ov7oyx"],
+["207","rk8bla-e6ymws"],
+["208","u7ezzc-egm3q8"],
+["209","ue23uu-551vgw"],
+["210","12gbmy-t4q9m8"],
+["211","1mx5qgu-1urzcf8"],
+["212","13j9z2x-mdbtl1"],
+["213","v7r91f-ngsqp5"],
+["214","v5lpyx-om1nwb"],
+["215","1gvpy44-1gehalg"],
+["216","vf1vrw-jautc0"],
+["217","ytqqlz-17whvfl"],
+["218","43rlw3-1ne4pk5"],
+["219","crpjw4-r9z2jm"],
+["220","1ofyzzp-1184cn5"],
+["221","v9iuvl-q5fxz1"],
+["222","t3v3oz-t084xn"],
+["223","198v75v-gw3m1h"],
+["224","mvogv1-19i0vyp"],
+["225","1qnjzt3-11tazlh"],
+["226","1inrz40-t3w2ng"],
+["227","3vzmto-tbh19q"],
+["228","1dqwl9i-18e0cag"],
+["229","1ubn1ae-1m5gm62"],
+["230","1bgb898-11zshs8"],
+["231","yp80rf-1qe7avt"],
+["232","2kpkd1-qd3l1p"],
+["233","1hppmm2-1nj7ssy"],
+["234","1swwn3n-1lxhtxf"],
+["235","1y5xb9-1ar7grt"],
+["236","174t2d3-x9rncz"],
+["237","1k516cv-1nx9z6f"],
+["238","szbf92-62pgpu"],
+["239","11f7929-4mrm41"],
+["240","ty8dme-wd41ko"],
+["241","6eies2-1jptfp6"],
+["242","129fx5a-1htt838"],
+["243","3g9uin-gwd8e7"],
+["244","1h4cesf-zb49nz"],
+["245","vzhpd0-1swri4q"],
+["246","10xs0d6-1qjzaos"],
+["247","lua7sf-1pyqg39"],
+["248","15q6cgq-x7e382"],
+["249","lvh3g1-1mxoli9"],
+["250","1to3p2d-10kdsp1"],
+["251","13q83j8-106hyp4"],
+["252","2ii6ki-1kiu52m"],
+["253","19ofsh5-1kaz1hf"],
+["254","1kt89i9-1mspbtv"],
+["255","1mkm1a7-l4z7wr"],
+["256","1c6kkde-1p5roq4"],
+["257","lf7b0p-1wodn7d"],
+["258","1pixpgn-sieye3"],
+["259","8q2ats-cs19c0"],
+["260","ljumvk-1fcaox6"],
+["261","1wlyfux-14bxmq9"],
+["262","yjm6vh-s2r5sl"],
+["263","13blli4-qm73iw"],
+["264","wv0h2x-c5yw3z"],
+["265","142zrkp-hm2h67"],
+["266","efiynd-136vryv"],
+["267","16ayfx2-k853u4"],
+["268","14hw3e3-1gltual"],
+["269","1kw0wvz-i2yl45"],
+["270","186axpb-cxs0ex"],
+["271","rwvi8s-1h1o86q"],
+["272","14fvwn5-9nolk3"],
+["273","wo6jnz-olepmx"],
+["274","qpn3yn-1dvn095"],
+["275","177uvid-hdm8k9"],
+["276","8tbrfl-v9jued"],
+["277","nhgn6q-qmol4e"],
+["278","wa63vj-4h5z6t"],
+["279","gukwkc-ekg3ku"],
+["280","vtztuk-q1gsv0"],
+["281","10t2c5y-9u58a2"],
+["282","fgos7p-sa1f1v"],
+["283","m6vw2j-10vg6an"],
+["284","587ayg-12k26l6"],
+["285","9rypaa-1vjnxj2"],
+["286","1r9f68z-1sboysf"],
+["287","tghevu-1em8b9w"],
+["288","a29hnj-sd4sht"],
+["289","17xticd-1dx8eh7"],
+["290","1q9djul-w71ual"],
+["291","svgd06-u2ygyy"],
+["292","9z0yox-gix721"],
+["293","xfipwk-1knlaeg"],
+["294","1afkyq3-12ki60f"],
+["295","sdts7f-nlpryz"],
+["296","xuy7aj-wii7y7"],
+["297","1e80gqf-mioikd"],
+["298","15on5up-1khodcx"],
+["299","x3vfak-703jwi"],
+["300","hhc1xj-iwuhfh"]
+];
+const PASS="RUSHD2027";
+const hh=s=>{let a=5381;for(const ch of s){a=((a*33)^ch.charCodeAt(0))>>>0}return a.toString(36)};
+const $=s=>document.querySelector(s);
+const A=v=>String(v).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const fd=ms=>{if(!ms)return "";const d=new Date(ms);return A(d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear())};
+const ft=ms=>{if(!ms)return "";const d=new Date(ms);let h=d.getHours(),m=d.getMinutes(),p=h<12?"ص":"م";h=h%12||12;return A(h+":"+String(m).padStart(2,"0"))+" "+p};
+const state={};
+async function get(h){try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({t:"load",code:"reg:"+h,token:"local"})});const j=await r.json();if(j&&j.data){try{return JSON.parse(j.data)}catch(e){return null}}}catch(e){}return null}
+async function set(h,o){const cur=(await get(h))||{};const n=Object.assign({},cur,o,{ver:(cur.ver||0)+1});await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({t:"save",code:"reg:"+h,token:"local",data:JSON.stringify(n)})});return n}
+let loaded=0;
+function render(){
+  const q=$("#q").value.trim().toLowerCase();
+  let free=0,used=0,lock=0,rows="";
+  CODES.forEach(([n,h])=>{
+    const s=state[h]||{};
+    if(s.locked)lock++;else if(s.dev)used++;else free++;
+    const st=s.locked?'<span class="pill p-lock">مقفول</span>':(s.dev?'<span class="pill p-used">مستخدم</span>':'<span class="pill p-free">متاح</span>');
+    const nm=s.nm||"",dv=s.dvn||"",at=s.at?(fd(s.at)+" · "+ft(s.at)):"";
+    const txt=(n+" "+nm).toLowerCase();
+    if(q&&txt.indexOf(q)<0)return;
+    rows+='<tr data-h="'+h+'" data-n="'+n+'"><td><b>#'+n+'</b></td><td>'+st+'</td><td>'+(nm||'<span class="dim">—</span>')+'</td><td>'+(dv||'<span class="dim">—</span>')+'</td><td>'+(at||'<span class="dim">—</span>')+'</td><td><button class="mini '+(s.locked?'ghost':'')+'" data-a="'+(s.locked?'unlock':'lock')+'">'+(s.locked?'فتح':'قفل')+'</button></td></tr>';
+  });
+  $("#tb").innerHTML=rows||'<tr><td colspan="6" class="dim">مفيش نتايج</td></tr>';
+  $("#s1").textContent=A(CODES.length);$("#s2").textContent=A(free);$("#s3").textContent=A(used);$("#s4").textContent=A(lock);
+  $("#hdr").textContent=A(loaded)+" من "+A(CODES.length)+" اتقرأ";
+}
+async function loadAll(){
+  loaded=0;render();
+  let i=0;
+  const worker=async()=>{while(i<CODES.length){const [n,h]=CODES[i++];const s=await get(h);if(s)state[h]=s;loaded++;if(loaded%12===0)render()}};
+  await Promise.all([worker(),worker(),worker(),worker(),worker(),worker()]);
+  render();
+}
+$("#lb2").onclick=()=>{if(hh($("#pc").value.trim())===hh(PASS)){$("#lock").hidden=true;$("#main").hidden=false;loadAll()}else{$("#pe").textContent="كلمة السر غلط"}};
+$("#pc").onkeydown=e=>{if(e.key=="Enter")$("#lb2").click()};
+$("#q").oninput=render;
+$("#rf").onclick=loadAll;
+$("#tb").onclick=async e=>{const b=e.target.closest("button[data-a]");if(!b)return;const tr=b.closest("tr"),h=tr.dataset.h;
+  b.disabled=true;b.textContent="…";
+  const s=await set(h,{locked:b.dataset.a=="lock"});state[h]=s;render()};
+</script></body></html>
