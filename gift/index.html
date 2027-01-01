@@ -22,7 +22,7 @@ try{delete window.Notification}catch(e){}
 (function(){var t=setTimeout(function(){if(window.__ok)return;try{if(sessionStorage.rs_rec)return;sessionStorage.rs_rec=1}catch(e){return}
 var done=function(){location.replace(location.pathname+"?r="+Date.now()+location.hash)};
 try{(navigator.serviceWorker?navigator.serviceWorker.getRegistrations():Promise.resolve([])).then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}).then(function(){return window.caches?caches.keys():[]}).then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("rushd-gift-")===0}).map(function(k){return caches.delete(k)}))}).then(done,done)}catch(e){done()}},9000);
-addEventListener("load",function(){if(window.__ok)clearTimeout(t)})})();</script><meta name="theme-color" content="#2E1F18"><link rel="icon" href="favicon.ico" sizes="any"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="رشد"><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://rushd-brand.github.io/gift/"><title>رشد — رفيقك على مهل</title><style>@font-face{font-family:TajB;src:url(a/9ad38d9743.otf) format("opentype");font-weight:100 900;font-display:swap}@font-face{font-family:TajM;src:url(a/dafbd0eb5b.ttf) format("truetype");font-weight:100 900;font-display:swap}
+addEventListener("load",function(){if(window.__ok)clearTimeout(t)})})();</script><meta name="theme-color" content="#2E1F18"><link rel="icon" href="favicon.ico" sizes="any"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="رشد"><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://rushd-brand.github.io/gift/"><title>رشد — رفيقك على مهل</title><link rel="preload" as="font" type="font/woff2" crossorigin href="a/f/thm-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="a/f/thm-Bold.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="a/f/thm-Medium.woff2"><style>@font-face{font-family:TajB;src:url(a/9ad38d9743.otf) format("opentype");font-weight:100 900;font-display:swap}@font-face{font-family:TajM;src:url(a/dafbd0eb5b.ttf) format("truetype");font-weight:100 900;font-display:swap}
 :root{--ink:#2E1F18;--c2:#4A342A;--c3:#7D5A44;--c4:#D7C9B8;--c5:#B2967D;--bg:#F5F1EA;--mut:#6B5546;--line:#E0D5C6;--sa:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:TajM,Tajawal,sans-serif;font-size:18px;line-height:1.75;direction:rtl;padding-bottom:calc(86px + var(--sa))}
@@ -307,7 +307,22 @@ body.tfull #hd,body.tfull #tb{display:none!important}body.tfull #app{padding-top
 .h70-kb a.o{background:transparent;border:1px solid rgba(243,227,201,.55);color:#F5E9D8}
 .h70-kahf{min-height:168px!important}
 </style>
-</head><body>
+</head><body><style id="ph55">
+html:not(.rdy55) *{transition:none!important;animation:none!important}
+#app{visibility:hidden}
+html.rdy55 #app{visibility:visible}
+#boot55{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 0%,#FFFDF8,#F4E7D5 60%,#EBD9C2 100%);transition:opacity .3s ease}
+html.dk #boot55{background:radial-gradient(120% 80% at 50% 0%,#2B2018,#20180F 60%,#171009 100%)}
+#boot55 .b55{display:flex;flex-direction:column;align-items:center;gap:14px}
+#boot55 .b55 i{width:54px;height:54px;border-radius:18px;background:linear-gradient(150deg,#8A6242,#5C4130);display:grid;place-items:center;box-shadow:0 18px 34px -18px rgba(58,39,28,.6)}
+#boot55 .b55 i svg{width:28px;height:28px;fill:none;stroke:#FBF3E3;stroke-width:1.8}
+#boot55 .b55 b{font-size:15px;letter-spacing:.2px;color:#5A3D28;font-weight:800}
+html.dk #boot55 .b55 b{color:#EBD9C2}
+#boot55 .b55 u{display:block;width:88px;height:3px;border-radius:99px;background:rgba(138,98,66,.18);overflow:hidden;text-decoration:none}
+#boot55 .b55 u s{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#C9A06A,#8A6242);animation:b55r 1.1s ease-in-out infinite}
+@keyframes b55r{0%{transform:translateX(-120%)}100%{transform:translateX(260%)}}
+</style>
+<div id="boot55"><div class="b55"><i><svg viewBox="0 0 24 24"><use href="#i-mosque"/></svg></i><b>رشد</b><u><s></s></u></div></div>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="wm" viewBox="0 0 1180 530"><path fill="currentColor" fill-rule="evenodd" d="M1086 160L1082 164L1058 203L1074 222L1094 250L1114 288L1122 314L1122 333L1119 344L1107 367L1091 387L1067 409L1040 428L1002 448L980 457L933 471L910 475L949 515L981 507L1013 495L1040 482L1069 464L1095 443L1113 424L1132 397L1141 378L1149 353L1153 327L1153 294L1146 257L1137 233L1120 202L1100 175ZM22 325L25 338L35 354L41 359L60 367L74 370L98 372L179 371L217 364L241 352L253 339L259 327L263 313L263 307L265 306L292 335L305 345L325 357L344 365L368 371L408 372L421 370L444 363L472 347L488 334L507 315L541 277L551 271L559 271L564 277L570 318L575 332L584 347L595 358L615 369L629 372L652 372L676 365L691 355L704 341L712 329L728 297L740 278L748 271L760 270L766 273L773 280L808 329L818 340L836 355L862 368L882 372L903 372L920 369L940 360L951 352L962 341L969 331L978 310L982 291L982 269L979 251L973 231L958 199L940 172L918 148L894 187L893 191L916 220L934 252L942 278L942 294L939 304L930 315L920 321L911 324L884 325L871 321L859 314L838 294L810 256L790 235L777 227L761 223L745 224L725 233L709 250L674 309L662 320L653 324L631 324L621 319L611 309L604 297L598 280L591 238L584 228L574 224L557 224L542 228L534 232L516 245L461 300L443 313L429 320L405 326L382 326L370 324L344 315L329 306L300 279L286 260L265 223L247 184L217 104L210 80L208 80L173 113L173 117L186 154L221 236L232 266L236 284L236 295L231 308L218 317L190 323L166 325L90 324L72 320L64 316L57 309L54 301L54 290L56 282L30 281L23 304ZM767 76L761 80L742 100L740 104L740 110L762 133L768 137L771 137L776 134L793 117L799 109L799 104L796 99L777 80L771 76ZM694 76L667 103L667 110L693 136L698 137L722 115L726 108L726 103L703 79L698 76ZM730 13L703 40L702 44L706 51L730 74L735 74L753 58L760 50L763 43L760 37L737 14Z"/></symbol></defs></svg>
 <canvas id="fx"></canvas><div id="cur"></div>
 <div id="spl"><svg viewBox="0 0 1180 530"><use href="#wm"/></svg><p>على مهلٍ.. تُبنى الأشياء التي تدوم</p><i></i></div><div id="wp2"><svg viewBox="0 0 1180 530"><use href="#wm"/></svg></div>
@@ -5678,72 +5693,22 @@ html.dk #v-salah .s71-mins button.on{background:linear-gradient(135deg,#C9A06A,#
 #v-athkar .z73-tabs button.on{box-shadow:0 8px 18px -10px rgba(58,39,28,.6)}
 html.dk #v-athkar .z73-tabs button{background-color:rgba(44,38,34,.72)!important;border-color:rgba(255,246,234,.1)!important}
 </style>
-<style id="ph54">
-#v-me .hz-card{margin-top:14px;border-radius:22px;background:var(--card);border:1px solid var(--line);padding:6px 16px;box-shadow:0 14px 30px -24px rgba(58,39,28,.55)}
-#v-me .hz-row{display:flex;align-items:center;gap:12px;padding:14px 0}
-#v-me .hz-row+.hz-row{border-top:1px solid var(--line)}
-#v-me .hz-ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:13px;background:rgba(201,160,106,.18);flex:0 0 auto}
-#v-me .hz-ic svg{width:20px;height:20px;fill:none;stroke:#6B4B32;stroke-width:1.7}
-html.dk #v-me .hz-ic{background:rgba(224,190,138,.14)}
-html.dk #v-me .hz-ic svg{stroke:#E8D3B4}
-#v-me .hz-tx{flex:1;min-width:0}
-#v-me .hz-tx b{display:block;font-size:14.5px;font-weight:800;color:#3A271C}
-#v-me .hz-tx small{display:block;font-size:11.5px;color:#7A5B44;opacity:.85;margin-top:2px}
-html.dk #v-me .hz-tx b{color:#F4ECDF}
-html.dk #v-me .hz-tx small{color:#D9C6AC}
-#v-me .hz-sw{position:relative;width:50px;height:29px;border-radius:99px;border:0;background:rgba(138,98,66,.24);flex:0 0 auto;transition:background .2s;padding:0}
-#v-me .hz-sw:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:23px;height:23px;border-radius:50%;background:#FFFDF9;box-shadow:0 2px 6px rgba(58,39,28,.25);transition:transform .2s,inset-inline-start .2s}
-#v-me .hz-sw[aria-checked="true"]{background:linear-gradient(135deg,#8A6242,#5A3D28)}
-#v-me .hz-sw[aria-checked="true"]:after{inset-inline-start:24px}
-html.dk #v-me .hz-sw{background:rgba(243,230,211,.16)}
-html.dk #v-me .hz-sw[aria-checked="true"]{background:linear-gradient(135deg,#C9A06A,#8A6242)}
-</style>
-<script id="ph54s">
+
+<script id="ph55s">
 (function(){
- if(window.__d54)return;window.__d54=1;
- var KEY="rs_hapt";
- function on(){try{var v=localStorage.getItem(KEY);return v===null?true:v!=="0"}catch(e){return true}}
- // gate every vibration call in the app
- try{
-  var proto=Navigator.prototype, orig=proto.vibrate;
-  if(orig){
-   var wrapped=function(p){ if(!on())return false; try{return orig.call(navigator,p)}catch(e){return false} };
-   try{proto.vibrate=wrapped}catch(e){}
-   try{Object.defineProperty(navigator,"vibrate",{value:wrapped,configurable:true,writable:true})}catch(e){}
-  }
- }catch(e){}
- function dark(){return document.documentElement.classList.contains("dk")||document.body.classList.contains("dk")}
- function build(){
-  var v=document.getElementById("v-me"); if(!v)return;
-  var host=v.querySelector(".w")||v;
-  var card=host.querySelector(".hz-card");
-  if(!card){
-   card=document.createElement("div");
-   card.className="hz-card";
-   card.innerHTML='<div class="hz-row"><span class="hz-ic"><svg viewBox="0 0 24 24"><use href="#i-moon"/></svg></span><span class="hz-tx"><b>الوضع الليلي</b><small>خلفية غامقة مريحة للعين بالليل</small></span><button class="hz-sw" data-hz="dk" role="switch" aria-checked="false"></button></div>'+
-   '<div class="hz-row"><span class="hz-ic"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg></span><span class="hz-tx"><b>اهتزاز</b><small>اهتزاز الأزرار وتنبيه الأذان</small></span><button class="hz-sw" data-hz="hp" role="switch" aria-checked="true"></button></div>';
-   host.appendChild(card);
-  }
-  var a=card.querySelector('[data-hz="dk"]'), b=card.querySelector('[data-hz="hp"]');
-  if(a)a.setAttribute("aria-checked",dark()?"true":"false");
-  if(b)b.setAttribute("aria-checked",on()?"true":"false");
+ var boot=document.getElementById("boot55"),app=document.getElementById("app");
+ var done=false;
+ function reveal(){
+  if(done)return;done=true;
+  document.documentElement.classList.add("rdy55");
+  if(boot){boot.style.opacity="0";setTimeout(function(){boot&&boot.remove()},340)}
  }
- document.addEventListener("click",function(e){
-  var t=e.target&&e.target.closest?e.target.closest("[data-hz]"):null;
-  if(!t)return;
-  e.preventDefault(); e.stopPropagation();
-  if(t.getAttribute("data-hz")==="dk"){
-   var th=document.getElementById("thm");
-   if(th){th.click();}else{document.documentElement.classList.toggle("dk");document.body.classList.toggle("dk")}
-   setTimeout(build,120);
-  }else{
-   var nv=!on();
-   try{localStorage.setItem(KEY,nv?"1":"0")}catch(e){}
-   t.setAttribute("aria-checked",nv?"true":"false");
-   if(nv){try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}
-  }
- },true);
- setInterval(build,900); build();
+ function settle(){
+  requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(reveal,120)})});
+ }
+ if(document.readyState==="complete")settle();
+ else window.addEventListener("load",settle,{once:true});
+ setTimeout(reveal,2500);
 })();
 </script>
 </body></html>
