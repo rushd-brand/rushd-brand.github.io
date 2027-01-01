@@ -1080,7 +1080,7 @@ return nav+`<div class="grid"><div class="card"><div class="fr" style="gap:16px"
 const _rhm=R.habits;R.habits=()=>ht=="month"?`<div class="w"><div class="hd"><h2>العادات</h2><p>جدول شهري تتابع فيه عاداتك يوم بيوم.</p></div>${tabs(HT,ht,"ht")}${hMonth()}</div>`:_rhm();
 ht="month";
 function boot(){if(S){openApp(false);bg()}}
-if(sessionStorage.getItem("rspl")){sp.remove();boot()}else{sessionStorage.setItem("rspl",1);setTimeout(()=>sp.classList.add("out"),1900);setTimeout(()=>{sp.remove()},2800);boot()}
+if(sessionStorage.getItem("rspl")){try{if(sp)sp.remove()}catch(e){}boot()}else{sessionStorage.setItem("rspl",1);try{setTimeout(()=>{try{sp&&sp.classList.add("out")}catch(e){}},1900);setTimeout(()=>{try{sp&&sp.remove()}catch(e){}},2800)}catch(e){}boot()}
 
 /* ===== مزيد v2: مذاكرة • دين • نجاح • صغار • كبار ===== */
 (()=>{
