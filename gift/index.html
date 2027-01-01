@@ -4480,7 +4480,7 @@ function home70(){
 
   <div class="h70-g4">
     <a class="h70-t" href="#quran"><i><svg viewBox="0 0 24 24"><use href="#i-book"/></svg></i><div><b>القرآن</b><span>${(()=>{try{const q=JSON.parse(localStorage.getItem("rs_qm")||"{}")||{};return "صفحة "+A70(q.pg||1)}catch(e){return "١١٤ سورة"}})()}</span></div></a>
-    <a class="h70-t" href="#athkar"><i><svg viewBox="0 0 24 24"><use href="#i-beads"/></svg></i><div><b>الأذكار</b><span>خلصت <bdi>${A70(athkarPct())}٪</span></span></div></a>
+    <a class="h70-t" href="#athkar"><i><svg viewBox="0 0 24 24"><use href="#i-beads"/></svg></i><div><b>الأذكار</b><span>خلصت <span class="ltrn">${A70(athkarPct())}٪</span></span></div></a>
     <a class="h70-t" href="#kh"><i><svg viewBox="0 0 24 24"><use href="#i-gem"/></svg></i><div><b>الختمة</b><span>${(()=>{try{const k=g("kh",{d:[]})||{};const n=(k.d||[]).length;return n?A70(n)+" / ٣٠ جزء":"٣٠ جزء"}catch(e){return "٣٠ جزء"}})()}</span></div></a>
     <a class="h70-t" href="#pro" data-a="pgo" data-v="salah"><i><svg viewBox="0 0 24 24"><use href="#i-compass"/></svg></i><div><b>القبلة</b><span>اتجاه الكعبة</span></div></a>
   </div>
@@ -4582,7 +4582,7 @@ if(window.__d71)return;window.__d71=1;
 const A71=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
 const NM=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
 const PT=()=>{try{return window.__p.pT(new Date())}catch(e){return null}};
-const hhmm=ts=>{try{const d=new Date(Math.round(ts/60000)*60000);const h=d.getHours();const m=d.getMinutes();const hh=h%12||12;const mer=h<12?"ص":"م";return '<span class="tm70"><bdi>'+A71(hh)+":"+A71(String(m).padStart(2,"0"))+'</span> '+mer+'</span>'}catch(e){return""}};
+const hhmm=ts=>{try{const d=new Date(Math.round(ts/60000)*60000);const h=d.getHours();const m=d.getMinutes();const hh=h%12||12;const mer=h<12?"ص":"م";return '<span class="tm70"><span class="ltrn">'+A71(hh)+":"+A71(String(m).padStart(2,"0"))+'</span> '+mer+'</span>'}catch(e){return""}};
 const doneMap=()=>{try{const r=JSON.parse(localStorage.rs_data||"{}").p_pr||{};const k=new Date();return r[k.getFullYear()+"-"+String(k.getMonth()+1).padStart(2,"0")+"-"+String(k.getDate()).padStart(2,"0")]||{}}catch(e){return{}}};
 const nmOn=()=>{try{return !!JSON.parse(localStorage.rs_data||"{}").pnf&&("Notification"in window)&&Notification.permission==="granted"}catch(e){return false}};
 const mins=()=>{try{const v=JSON.parse(localStorage.rs_data||"{}").pnm;return v?+v:15}catch(e){return 15}};
@@ -5780,14 +5780,14 @@ html.dk #v-me .me6-row b{color:#F0E4D4}
   var pc=prNow(),kp=khtPct(),ap=azPct(),jn=1;
   try{jn=days(g("joined",dk()))+1}catch(e){}
   var nz=function(v){return v>0?z(v):'—'};
-  var row=function(t,p){p=Math.max(0,Math.min(100,p|0));return '<div class="me6-prr"><div class="me6-prt"><b>'+t+'</b><i><bdi>'+(p>0?z(p)+'٪':'لسه')+'</span></i></div><div class="me6-bar"><i style="width:'+p+'%"></i></div></div>'};
+  var row=function(t,p){p=Math.max(0,Math.min(100,p|0));return '<div class="me6-prr"><div class="me6-prt"><b>'+t+'</b><i><span class="ltrn">'+(p>0?z(p)+'٪':'لسه')+'</span></i></div><div class="me6-bar"><i style="width:'+p+'%"></i></div></div>'};
   return '<div class="w">'
   +'<div class="card prof"><label class="av me6-av" title="غيّر صورتك">'+avH()+'<em><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.5 8.5h3l1.6-2.2h7.8l1.6 2.2h3v11H3.5z"/><circle cx="12" cy="13.6" r="3.3"/></svg></em><input type="file" class="pf" accept="image/*" hidden></label><div><h2>'+esc(S.name)+'</h2><small class="mut">مع رشد من '+z(jn)+' يوم</small></div></div>'
   +'<div class="me6-st">'
   +'<div class="card"><b><span class="ltrn">'+(pc>0?z(pc)+'/'+z(5):'—')+'</span></b><span>صلوات النهاردة</span></div>'
-  +'<div class="card"><b><bdi>'+(kp>0?z(kp)+'٪':'—')+'</span></b><span>الختمة</span></div>'
-  +'<div class="card"><b><bdi>'+(ap>0?z(ap)+'٪':'—')+'</span></b><span>أذكار النهاردة</span></div>'
-  +'<div class="card"><b><bdi>'+z(jn)+'</span></b><span>يوم مع رشد</span></div>'
+  +'<div class="card"><b><span class="ltrn">'+(kp>0?z(kp)+'٪':'—')+'</span></b><span>الختمة</span></div>'
+  +'<div class="card"><b><span class="ltrn">'+(ap>0?z(ap)+'٪':'—')+'</span></b><span>أذكار النهاردة</span></div>'
+  +'<div class="card"><b><span class="ltrn">'+z(jn)+'</span></b><span>يوم مع رشد</span></div>'
   +'</div>'
   +'<div class="card"><h3>تقدّمك</h3><div class="me6-pr">'+row("صلوات النهاردة",Math.round(pc/5*100))+row("الختمة",kp)+row("أذكار النهاردة",ap)+'</div></div>'
   +'<div class="card"><h3>إعداداتك</h3>'
