@@ -763,7 +763,7 @@ return `<div class="w"><div class="hd"><h2>إيمان اليوم</h2><p>صلات
 <h3 class="sec">صلواتي النهارده${(()=>{const k=o.p.filter(Boolean).length;return `<span class="z87-cnt"><em>${zr(k)} من ٥</em></span>`})()}</h3><div class="grid sm">${dnP.map((n,i)=>`<div class="card stat" data-a="dnp" data-v="${i}" data-on="${o.p[i]?1:0}" style="cursor:pointer"><b>${o.p[i]?'<svg viewBox="0 0 24 24"><use href="#i-check"/></svg>':'<svg viewBox="0 0 24 24"><use href="#i-mosque"/></svg>'}</b><span>${n}</span></div>`).join("")}</div><p class="mut">${(()=>{const f=all.filter(x=>x.p&&x.p.every(Boolean)).length;return f?`أيام صلّيت فيها الخمسة: <b>${zr(f)}</b>. دوس على الصلاة بعد ما تصلّيها.`:`لسه مفيش يوم كامل بالخمس صلوات. دوس على الصلاة بعد ما تصلّيها وهتلاقي التقدّم هنا.`})()}</p>
 <h3 class="sec">الأذكار${(()=>{const n=dnA.filter((z,i)=>((o.a[dnT+"_"+i]||0)>=z[1])).length;return `<span class="z88-sum">${zr(n)} من ${zr(dnA.length)}</span>`})()}</h3>
 <div class="z88-seg"><button data-a="dnt" data-v="0" aria-pressed="${!dnT}"><svg viewBox="0 0 24 24"><use href="#i-sun"/></svg>أذكار الصباح</button><button data-a="dnt" data-v="1" aria-pressed="${!!dnT}"><svg viewBox="0 0 24 24"><use href="#i-moon"/></svg>أذكار المساء</button></div>
-<div class="z88-list">${dnA.map((z,i)=>{const k=dnT+"_"+i,c=o.a[k]||0,d=c>=z[1],pct=Math.min(100,Math.round(c/z[1]*100));return `<div class="card z88-c${d?" on":""}"><p class="q z88-t">${z[0]}</p><small class="mut z88-s">${z[2]}</small><div class="z88-row"><div class="z88-pill"><bdi dir="ltr"><b>${zr(c)}</b><span>/${zr(z[1])}</span></bdi><i><s style="width:${pct}%"></s></i></div><button class="z88-b" ${d?"disabled":""} data-a="dnz" data-v="${k}.${z[1]}">${d?'<svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;vertical-align:-2px;margin-inline-end:4px"><use href="#i-check"/></svg>خلصت':"سبّح"}</button>${z[1]>10&&!d?`<button class="o z88-skip" data-a="dnf" data-v="${k}.${z[1]}">خلّصتها</button>`:""}</div></div>`}).join("")}</div>
+<div class="z88-list">${dnA.map((z,i)=>{const k=dnT+"_"+i,c=o.a[k]||0,d=c>=z[1],pct=Math.min(100,Math.round(c/z[1]*100));return `<div class="card z88-c${d?" on":""}"><p class="q z88-t">${z[0]}</p><small class="mut z88-s">${z[2]}</small><div class="z88-row"><div class="z88-pill"><span class="ltrn"><b>${zr(c)}</b><span>/${zr(z[1])}</span></span><i><s style="width:${pct}%"></s></i></div><button class="z88-b" ${d?"disabled":""} data-a="dnz" data-v="${k}.${z[1]}">${d?'<svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;vertical-align:-2px;margin-inline-end:4px"><use href="#i-check"/></svg>خلصت':"سبّح"}</button>${z[1]>10&&!d?`<button class="o z88-skip" data-a="dnf" data-v="${k}.${z[1]}">خلّصتها</button>`:""}</div></div>`}).join("")}</div>
 <div class="card z89">
 <div class="z89-row"><div class="z89-head"><span class="z89-ic"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg></span><div class="z89-tt"><b>ورد النهارده</b><small>${zr(o.q)} صفحة النهارده · ${zr(all.reduce((a,x)=>a+(x.q||0),0))} صفحة من الأول</small></div></div>
 <div class="z89-form"><input class="fx" id="dnq" type="number" inputmode="numeric" placeholder="كام صفحة؟"><button class="z89-btn" data-a="dnq">سجّل</button></div></div>
@@ -949,7 +949,7 @@ let QB=0;
 A.qdj=async v=>{if(QB)return;if(!navigator.onLine)return ts("محتاج إنترنت للتحميل");const[a,b]=v.split("-").map(Number);QB=1;qpersist();let ok=0;for(let n=b;n>=a;n--){if(QDs().includes(n))continue;ts("بحمّل سورة "+SN[n-1]+" ("+(b-n+1)+"/"+(b-a+1)+")");try{await qdo(n);ok++}catch(e){}rr()}QB=0;ts(ok?"خلص التحميل ✓":"مفيش جديد اتحمّل");rr()};
 A.qtx=async()=>{if(!navigator.onLine)return ts("محتاج إنترنت للتحميل");qpersist();ts("جاري تحميل المصحف…");try{const r=await fetch(QTU);if(!r.ok)throw 0;const c=await caches.open(QCT);await c.put(QTU,r);localStorage.rs_qtx=1;ts("المصحف كله اتحفظ للأوفلاين ✓")}catch(e){ts("فشل التحميل، حاول تاني")}rr()};
 A.qdx=async()=>{if(!confirm("تمسح كل التلاوات المحمّلة من الجهاز؟"))return;try{await caches.delete(QCA)}catch(e){}const o=ls("rs_qd",{});o[RN()]=[];ss("rs_qd",o);ts("اتمسحت");rr()};
-const qoff=()=>`<div class="card" style="margin-top:16px"><h3>📴 القرآن من غير إنترنت</h3><p class="mut"><small>حمّل مرة واحدة وهتقدر تقرا وتسمع بدون نت. المصحف المكتوب حجمه صغير (حوالي ١ ميجا). الصوت بيتحمّل سورة سورة (من ١ لـ ١٠٠ ميجا حسب طول السورة)، والأحسن تحمّل على الواي فاي.</small></p><div class="fr"><button data-a="qtx">${localStorage.rs_qtx?"✓ المصحف محمّل":"⬇ حمّل المصحف (نص)"}</button><button class="o" data-a="qdj" data-v="78-114">${QB?"جاري التحميل…":"⬇ حمّل جزء عمّ (صوت)"}</button></div><p class="mut"><small>المحفوظ صوتًا للشيخ ${esc(RN())}: <bdi dir="rtl">${ar(QDs().length)} سورة</bdi>. دوس ⬇ جنب أي سورة لتحميلها، وعلى ✓ لمسحها.</small> ${QDs().length?'<button class="o" data-a="qdx">امسح الصوت المحمّل</button>':""}</p></div>`;
+const qoff=()=>`<div class="card" style="margin-top:16px"><h3>📴 القرآن من غير إنترنت</h3><p class="mut"><small>حمّل مرة واحدة وهتقدر تقرا وتسمع بدون نت. المصحف المكتوب حجمه صغير (حوالي ١ ميجا). الصوت بيتحمّل سورة سورة (من ١ لـ ١٠٠ ميجا حسب طول السورة)، والأحسن تحمّل على الواي فاي.</small></p><div class="fr"><button data-a="qtx">${localStorage.rs_qtx?"✓ المصحف محمّل":"⬇ حمّل المصحف (نص)"}</button><button class="o" data-a="qdj" data-v="78-114">${QB?"جاري التحميل…":"⬇ حمّل جزء عمّ (صوت)"}</button></div><p class="mut"><small>المحفوظ صوتًا للشيخ ${esc(RN())}: <bdi dir="rtl">${ar(QDs().length)} سورة</span>. دوس ⬇ جنب أي سورة لتحميلها، وعلى ✓ لمسحها.</small> ${QDs().length?'<button class="o" data-a="qdx">امسح الصوت المحمّل</button>':""}</p></div>`;
 A.qgo=n=>{location.hash="#quran";play(+n)};
 const row=n=>`<div class="card qs${cur==n?" on":""}"><div class="qb"><span>${n}</span></div><h3>${SN[n-1]}</h3><button data-a="qplay" data-v="${n}">▶</button><button class="o" data-a="qrd" data-v="${n}">📖</button><button class="o" data-a="qfav" data-v="${n}">${SM.fav.includes(n)?"⭐":"☆"}</button><button class="o" data-a="qdl" data-v="${n}" title="تحميل الصوت للأوفلاين">${QDs().includes(n)?"✓":"⬇"}</button></div>`;
 R.quran=()=>{const q=nrm(qf),L=SN.map((s,i)=>i+1).filter(n=>!q||nrm(SN[n-1]).includes(q)||String(n)==q),fr=new Date().getDay()==5;let b;
@@ -957,7 +957,7 @@ if(qt=="read"){const a=TX[qr];b=`<div class="card"><div class="row"><h3>سورة
 else b=`<div class="grid">${(qt=="fav"?L.filter(n=>SM.fav.includes(n)):L).map(row).join("")||"<div class='q80e'><span class='q80i'><svg viewBox='0 0 24 24'><path d='M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z'/></svg></span><b>لسه مفيش سور في المفضلة</b><small>دوس النجمة جنب أي سورة في الفهرس وهيظهر هنا، ترجع لها في أي وقت.</small><a href='#quran' data-a='qtab' data-v='listen'>اتفرج على السور</a></div>"}</div>`;
 return `<div class="w"><div class="hd"><h2>القرآن الكريم</h2><p>استمع بصوت الشيخ مصطفى إسماعيل رحمه الله، أو اقرأ المصحف مكتوباً. بيئة نقية بدون موسيقى.</p></div>
 <div class="card hero"><small>${fr?"يوم الجمعة 🌿":"ورد اليوم"}</small><h3>${fr?"سورة الكهف":SM.last?"كمّل من سورة "+SN[SM.last-1]:"ابدأ بسورة الفاتحة"}</h3><div class="fr"><button style="background:#fff;color:#4A342A" data-a="qplay" data-v="${fr?18:SM.last||1}">▶ شغّل</button>${SM.bm?`<button class="o" style="color:#fff;border-color:#fff8" data-a="qrd" data-v="${SM.bm.s}">📑 كمّل القراءة: ${SN[SM.bm.s-1]} آية ${SM.bm.a}</button>`:""}</div></div>
-<div class="card" style="margin:14px 0"><details><summary>🎙️ الشيخ: ${esc(RN())}</summary><input class="fx" id="qrq" placeholder="دوّر على اسم الشيخ.." style="margin-bottom:8px"><select class="fx" id="qrc" size="6"><option>${esc(RN())}</option></select><div class="fr"><button data-a="rlf">اعرض كل الشيوخ</button></div></details></div>${tabs([["listen","🎧 كل السور"],["read","📖 اقرأ"],["fav","⭐ المفضلة"+(SM.fav&&SM.fav.length?" · <bdi dir=\"ltr\">"+String(SM.fav.length).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d])+"</bdi>":"")]],qt,"qtab")}${qt!="read"?`<input class="fx" id="qfs" placeholder="دوّر على سورة بالاسم أو الرقم.." value="${esc(qf)}">`:""}${b}
+<div class="card" style="margin:14px 0"><details><summary>🎙️ الشيخ: ${esc(RN())}</summary><input class="fx" id="qrq" placeholder="دوّر على اسم الشيخ.." style="margin-bottom:8px"><select class="fx" id="qrc" size="6"><option>${esc(RN())}</option></select><div class="fr"><button data-a="rlf">اعرض كل الشيوخ</button></div></details></div>${tabs([["listen","🎧 كل السور"],["read","📖 اقرأ"],["fav","⭐ المفضلة"+(SM.fav&&SM.fav.length?" · <bdi dir=\"ltr\">"+String(SM.fav.length).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d])+"</span>":"")]],qt,"qtab")}${qt!="read"?`<input class="fx" id="qfs" placeholder="دوّر على سورة بالاسم أو الرقم.." value="${esc(qf)}">`:""}${b}
 ${qoff()}<div class="card" style="margin-top:16px"><h3 style="margin-top:16px">⚙️ مصدر الصوت</h3><p class="mut"><small>بيتم البحث عن تلاوة الشيخ اللي اخترته تلقائياً من mp3quran.net. لو ماشتغلتش، الصق رابط مجلد الملفات (ينتهي بـ / وبداخله 001.mp3 .. 114.mp3).</small></p>${ERR?`<p style="color:#c0392b">${ERR}</p>`:""}<div class="fr"><input class="fx" id="qsu" dir="ltr" placeholder="https://.../" value="${esc(localStorage.rs_qb||"")}"><button data-a="qsv">حفظ</button></div></div></div>`};
 document.addEventListener("input",e=>{if(e.target.id=="qfs"){qf=e.target.value;const p=e.target.selectionStart;rr();const n=$("#qfs");if(n){n.focus();n.setSelectionRange(p,p)}}});
 /* تبويب بطّل عادة */
@@ -3077,7 +3077,7 @@ const panel=()=>{
 };
 const list=()=>{
   const t=tm()||{},d=done(),n=nx();
-  return `<div class="sl-list">${PR.map(([k,v])=>{const nxk=n[0]===k;return `<div class="sl-row ${nxk?"nx":""}"><span class="sl-n"><b>${v}</b>${nxk?'<span class="tag">الجاية</span>':""}</span><span class="sl-r"><bdi dir="ltr" class="t">${t[k]?fmt(t[k]):"—"}</bdi>${k==="sunrise"?"":`<label class="sl-ck"><input type="checkbox" data-a="prd" data-v="${k}" ${d[k]?"checked":""}><i></i></label>`}</span></div>`}).join("")}</div>`;
+  return `<div class="sl-list">${PR.map(([k,v])=>{const nxk=n[0]===k;return `<div class="sl-row ${nxk?"nx":""}"><span class="sl-n"><b>${v}</b>${nxk?'<span class="tag">الجاية</span>':""}</span><span class="sl-r"><span class="ltrn" class="t">${t[k]?fmt(t[k]):"—"}</span>${k==="sunrise"?"":`<label class="sl-ck"><input type="checkbox" data-a="prd" data-v="${k}" ${d[k]?"checked":""}><i></i></label>`}</span></div>`}).join("")}</div>`;
 };
 R.salah=()=>{
   const n=nx(),on=nfOn();
@@ -4480,7 +4480,7 @@ function home70(){
 
   <div class="h70-g4">
     <a class="h70-t" href="#quran"><i><svg viewBox="0 0 24 24"><use href="#i-book"/></svg></i><div><b>القرآن</b><span>${(()=>{try{const q=JSON.parse(localStorage.getItem("rs_qm")||"{}")||{};return "صفحة "+A70(q.pg||1)}catch(e){return "١١٤ سورة"}})()}</span></div></a>
-    <a class="h70-t" href="#athkar"><i><svg viewBox="0 0 24 24"><use href="#i-beads"/></svg></i><div><b>الأذكار</b><span>خلصت <bdi>${A70(athkarPct())}٪</bdi></span></div></a>
+    <a class="h70-t" href="#athkar"><i><svg viewBox="0 0 24 24"><use href="#i-beads"/></svg></i><div><b>الأذكار</b><span>خلصت <bdi>${A70(athkarPct())}٪</span></span></div></a>
     <a class="h70-t" href="#kh"><i><svg viewBox="0 0 24 24"><use href="#i-gem"/></svg></i><div><b>الختمة</b><span>${(()=>{try{const k=g("kh",{d:[]})||{};const n=(k.d||[]).length;return n?A70(n)+" / ٣٠ جزء":"٣٠ جزء"}catch(e){return "٣٠ جزء"}})()}</span></div></a>
     <a class="h70-t" href="#pro" data-a="pgo" data-v="salah"><i><svg viewBox="0 0 24 24"><use href="#i-compass"/></svg></i><div><b>القبلة</b><span>اتجاه الكعبة</span></div></a>
   </div>
@@ -4582,7 +4582,7 @@ if(window.__d71)return;window.__d71=1;
 const A71=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
 const NM=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
 const PT=()=>{try{return window.__p.pT(new Date())}catch(e){return null}};
-const hhmm=ts=>{try{const d=new Date(Math.round(ts/60000)*60000);const h=d.getHours();const m=d.getMinutes();const hh=h%12||12;const mer=h<12?"ص":"م";return '<span class="tm70"><bdi>'+A71(hh)+":"+A71(String(m).padStart(2,"0"))+'</bdi> '+mer+'</span>'}catch(e){return""}};
+const hhmm=ts=>{try{const d=new Date(Math.round(ts/60000)*60000);const h=d.getHours();const m=d.getMinutes();const hh=h%12||12;const mer=h<12?"ص":"م";return '<span class="tm70"><bdi>'+A71(hh)+":"+A71(String(m).padStart(2,"0"))+'</span> '+mer+'</span>'}catch(e){return""}};
 const doneMap=()=>{try{const r=JSON.parse(localStorage.rs_data||"{}").p_pr||{};const k=new Date();return r[k.getFullYear()+"-"+String(k.getMonth()+1).padStart(2,"0")+"-"+String(k.getDate()).padStart(2,"0")]||{}}catch(e){return{}}};
 const nmOn=()=>{try{return !!JSON.parse(localStorage.rs_data||"{}").pnf&&("Notification"in window)&&Notification.permission==="granted"}catch(e){return false}};
 const mins=()=>{try{const v=JSON.parse(localStorage.rs_data||"{}").pnm;return v?+v:15}catch(e){return 15}};
@@ -4820,7 +4820,7 @@ function cards(c){
       <span class="z73-n">${A73(i+1)}</span>
       <p class="z73-t">${it.t}</p>
       <div class="z73-f"><span class="z73-s">${it.s||""}</span>
-      <button class="z73-b${full?" done":""}" data-a="z3c" data-c="${c}" data-i="${i}">${full?"تم ✓":(n>0?`<bdi dir="ltr">${A73(n)} / ${A73(it.c)}</bdi>`:`<bdi dir="ltr">${A73(it.c)}</bdi> مرة`)}</button></div>
+      <button class="z73-b${full?" done":""}" data-a="z3c" data-c="${c}" data-i="${i}">${full?"تم ✓":(n>0?`<span class="ltrn">${A73(n)} / ${A73(it.c)}</span>`:`<span class="ltrn">${A73(it.c)}</span> مرة`)}</button></div>
     </div>`;
   }).join("");
 }
@@ -4846,10 +4846,10 @@ function screen(){
   if(!cats.some(([k])=>k===T32))T32="m";
   const body=(T32==="t")?tasbih():cards(T32);
   return `<div class="z73">
-    <div class="z73-top"><div><span class="z73-lb">أذكار اليوم</span><b class="z73-ti">ذكر يطمّن القلب</b></div><div class="z73-prog">${d.d===0?`<b><bdi dir="ltr">${A73(d.t)}</bdi></b> ذكر`:`<b><bdi dir="ltr">${A73(d.d)}</bdi></b> من <bdi dir="ltr">${A73(d.t)}</bdi>`}</div></div>
+    <div class="z73-top"><div><span class="z73-lb">أذكار اليوم</span><b class="z73-ti">ذكر يطمّن القلب</b></div><div class="z73-prog">${d.d===0?`<b><span class="ltrn">${A73(d.t)}</span></b> ذكر`:`<b><span class="ltrn">${A73(d.d)}</span></b> من <span class="ltrn">${A73(d.t)}</span>`}</div></div>
     <div class="z73-tabs">${cats.map(([k,lb])=>{
       const dd=(k==="t")?null:doneN(k),tot=(k==="t")?null:list(k).length;
-      return `<button data-a="z3tab" data-v="${k}" class="${T32===k?"on":""}">${lb}${dd?` <i><bdi dir="ltr">${A73(dd)}/${A73(tot)}</bdi></i>`:""}</button>`
+      return `<button data-a="z3tab" data-v="${k}" class="${T32===k?"on":""}">${lb}${dd?` <i><span class="ltrn">${A73(dd)}/${A73(tot)}</span></i>`:""}</button>`
     }).join("")}</div>
     ${T32==="t"?"":`<div class="z73-bar"><i style="width:${(()=>{const t2=list(T32).length||1;return Math.round(doneN(T32)/t2*100)})()}%"></i></div>`}
     <div class="z73-list">${body}</div>
@@ -4961,27 +4961,27 @@ function screen(){
   return `<div class="k7">
     <div class="k7-top"><div><span class="k7-lb">ختمة القرآن</span><b class="k7-ti">صفحة بصفحة، لحد الختام</b></div><div class="k7-chip">${left<=0?"تمت الختمة ✓":A74(left)+" صفحة باقية"}</div></div>
     <div class="k7-hero">
-      <div class="k7-ht"><b>ختمتك الحالية</b><span class="k7-hc">${juzDone?`<bdi dir="ltr">${A74(juzDone)}</bdi> من ٣٠ جزء`:"لسه في البداية"}</span></div>
+      <div class="k7-ht"><b>ختمتك الحالية</b><span class="k7-hc">${juzDone?`<span class="ltrn">${A74(juzDone)}</span> من ٣٠ جزء`:"لسه في البداية"}</span></div>
       <div class="k7-ring">
         <svg viewBox="0 0 172 172"><circle class="bg" cx="86" cy="86" r="76"/><circle class="pr" cx="86" cy="86" r="76" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off}"/></svg>
-        <div class="k7-rin"><b><bdi dir="ltr">${A74(pct)}٪</bdi></b><small>${max?"من المصحف":"لسه ما بدأتش"}</small></div>
+        <div class="k7-rin"><b><span class="ltrn">${A74(pct)}٪</span></b><small>${max?"من المصحف":"لسه ما بدأتش"}</small></div>
       </div>
-      <div class="k7-pg">${max?`وصلت لصفحة <b><bdi dir="ltr">${A74(max)}</bdi></b> من <bdi dir="ltr">٦٠٤</bdi>`:`افتح المصحف وابدأ أول صفحة`}</div>
+      <div class="k7-pg">${max?`وصلت لصفحة <b><span class="ltrn">${A74(max)}</span></b> من <span class="ltrn">٦٠٤</span>`:`افتح المصحف وابدأ أول صفحة`}</div>
       <div class="k7-stats">
-        <div class="k7-st"><b><bdi dir="ltr">${today?A74(today)+"/"+A74(g):"—"}</bdi></b><span>ورد النهارده</span></div>
-        <div class="k7-st"><b><bdi dir="ltr">${A74(daysLeft)}</bdi></b><span>يوم للختمة</span></div>
-        <div class="k7-st"><b><bdi dir="ltr">${A74(left)}</bdi></b><span>صفحة باقية</span></div>
+        <div class="k7-st"><b><span class="ltrn">${today?A74(today)+"/"+A74(g):"—"}</span></b><span>ورد النهارده</span></div>
+        <div class="k7-st"><b><span class="ltrn">${A74(daysLeft)}</span></b><span>يوم للختمة</span></div>
+        <div class="k7-st"><b><span class="ltrn">${A74(left)}</span></b><span>صفحة باقية</span></div>
       </div>
     </div>
     <div class="k7-card">
       <h3>كمّل وردك</h3>
-      <p class="sub">${today>=g?"ورد النهارده تم ✓ — تقدر تزود براحتك":`فاضل <bdi dir="ltr">${A74(Math.max(0,g-today))}</bdi> صفحات على هدف النهارده`}</p>
-      <div class="k7-tbar"><i style="width:${Math.min(100,Math.round(today/Math.max(1,g)*100))}%"></i><b><bdi dir="ltr">${A74(today)}</bdi> / <bdi dir="ltr">${A74(g)}</bdi></b></div>
+      <p class="sub">${today>=g?"ورد النهارده تم ✓ — تقدر تزود براحتك":`فاضل <span class="ltrn">${A74(Math.max(0,g-today))}</span> صفحات على هدف النهارده`}</p>
+      <div class="k7-tbar"><i style="width:${Math.min(100,Math.round(today/Math.max(1,g)*100))}%"></i><b><span class="ltrn">${A74(today)}</span> / <span class="ltrn">${A74(g)}</span></b></div>
       <div class="k7-add">
         <button class="k7-btn solid" data-a="k7n" data-v="1"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>صفحة</button>
         <button class="k7-btn" data-a="k7n" data-v="5"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>٥ صفحات</button>
       </div>
-      <div class="k7-goal"><span>هدفك اليومي</span><div class="k7-stp"><button data-a="k7g" data-v="-1">−</button><b><bdi dir="ltr">${A74(g)}</bdi> صفحات</b><button data-a="k7g" data-v="1">+</button></div></div>
+      <div class="k7-goal"><span>هدفك اليومي</span><div class="k7-stp"><button data-a="k7g" data-v="-1">−</button><b><span class="ltrn">${A74(g)}</span> صفحات</b><button data-a="k7g" data-v="1">+</button></div></div>
     </div>
     <div class="k7-card">
       <h3>آخر ٧ أيام</h3>
@@ -4991,7 +4991,7 @@ function screen(){
     <div class="k7-card">
       <h3>الأجزاء</h3>
       <p class="sub">الجزء بيتعلّم لوحده لما توصل لآخره</p>
-      <div class="k7-juz">${Array.from({length:30},(_,i)=>{const n=i+1;const on=max>=(604/30)*n;const nx=!on&&max>=(604/30)*(n-1);return `<div class="k7-j${on?" on":nx?" nx":""}"><bdi dir="ltr">${A74(n)}</bdi></div>`}).join("")}</div>
+      <div class="k7-juz">${Array.from({length:30},(_,i)=>{const n=i+1;const on=max>=(604/30)*n;const nx=!on&&max>=(604/30)*(n-1);return `<div class="k7-j${on?" on":nx?" nx":""}"><span class="ltrn">${A74(n)}</span></div>`}).join("")}</div>
       <p class="k7-note">التقدّم بيتحسب من آخر صفحة وصلتها في المصحف. لو بدأت ختمة جديدة من شاشة المصحف، العدّاد يبدأ من أول صفحة.</p>
     </div>
   </div>`;
@@ -5085,19 +5085,19 @@ function screen(){
           <div class="q7-arm"></div>
           <div class="q7-kaaba" id="q7k" style="transform:rotate(${(-rot).toFixed(1)}deg)"><svg width="30" height="30" viewBox="0 0 30 30"><rect x="4" y="8" width="22" height="17" rx="2.4" fill="#2B1E17" stroke="#E7C58C" stroke-width="1.7"/><rect x="4" y="12.4" width="22" height="3.2" fill="#C79A5B"/><rect x="13" y="17" width="4" height="8" rx="1.2" fill="#C79A5B"/></svg></div>
         </div>
-        <div class="q7-hub"><div class="q7-hubin"><div class="q7-deg"><bdi dir="ltr">${A75(Math.round(B))}°</bdi><small>اتجاه القبلة</small></div></div></div>
+        <div class="q7-hub"><div class="q7-hubin"><div class="q7-deg"><span class="ltrn">${A75(Math.round(B))}°</span><small>اتجاه القبلة</small></div></div></div>
       </div>
-      <div class="q7-foot">${H===null?"لف الموبايل على شكل ٨ لو السهم مش بيتحرك":`البوصلة بتقرأ <bdi dir="ltr">${A75(Math.round(H))}°</bdi> من الشمال`}</div>
-      <div class="q7-dir">القبلة ناحية <b>${(()=>{const D8=["الشمال","الشمال الشرقي","الشرق","الجنوب الشرقي","الجنوب","الجنوب الغربي","الغرب","الشمال الغربي"];return D8[Math.round((((B%360)+360)%360)/45)%8]})()}</b><span>·</span><bdi dir="ltr">${A75(Math.round(B))}°</bdi> من الشمال</div>
+      <div class="q7-foot">${H===null?"لف الموبايل على شكل ٨ لو السهم مش بيتحرك":`البوصلة بتقرأ <span class="ltrn">${A75(Math.round(H))}°</span> من الشمال`}</div>
+      <div class="q7-dir">القبلة ناحية <b>${(()=>{const D8=["الشمال","الشمال الشرقي","الشرق","الجنوب الشرقي","الجنوب","الجنوب الغربي","الغرب","الشمال الغربي"];return D8[Math.round((((B%360)+360)%360)/45)%8]})()}</b><span>·</span><span class="ltrn">${A75(Math.round(B))}°</span> من الشمال</div>
     </div>
     <div class="q7-card">
       <div class="q7-info">
         <div class="q7-i"><span>المكان</span><b>${l.n}</b></div>
-        <div class="q7-i"><span>اتجاه القبلة</span><b><bdi dir="ltr">${A75(Math.round(B))}°</bdi></b></div>
-        <div class="q7-i"><span>للكعبة</span><b><bdi dir="ltr">${A75(D)}</bdi>&nbsp;كم</b></div>
+        <div class="q7-i"><span>اتجاه القبلة</span><b><span class="ltrn">${A75(Math.round(B))}°</span></b></div>
+        <div class="q7-i"><span>للكعبة</span><b><span class="ltrn">${A75(D)}</span>&nbsp;كم</b></div>
       </div>
       <div class="q7-act"><button class="q7-btn solid" data-a="q7s"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${on?"البوصلة شغالة":"شغّل البوصلة"}</button></div>
-      <details class="q7-more"><summary>إزاي أستخدم البوصلة؟</summary><p class="q7-note">لو السهم ثابت، دوس «شغّل البوصلة» واسمح للمتصفح، ولف الموبايل على شكل ٨ مرة. في العربية أو الأماكن اللي فيها معادن البوصلة بتغلط — استخدم الدرجة المكتوبة (<bdi dir="ltr">${A75(Math.round(B))}°</bdi> من الشمال).</p></details>
+      <details class="q7-more"><summary>إزاي أستخدم البوصلة؟</summary><p class="q7-note">لو السهم ثابت، دوس «شغّل البوصلة» واسمح للمتصفح، ولف الموبايل على شكل ٨ مرة. في العربية أو الأماكن اللي فيها معادن البوصلة بتغلط — استخدم الدرجة المكتوبة (<span class="ltrn">${A75(Math.round(B))}°</span> من الشمال).</p></details>
     </div>
   </div>`;
 }
@@ -5256,7 +5256,7 @@ function meta(n,src){
     }
     if(!c||mk===null)return"";
     const w=c===1?"آية واحدة":c===2?"آيتان":(c>=3&&c<=10?"آيات":"آية");
-    return (mk?"مكية":"مدنية")+' · <bdi dir="ltr">'+A78(c)+'</bdi> '+w;
+    return (mk?"مكية":"مدنية")+' · <span class="ltrn">'+A78(c)+'</span> '+w;
   }catch(e){return""}
 }
 function numOf(card){
@@ -5271,7 +5271,7 @@ function fix(){
   sec.querySelectorAll(".qs").forEach(card=>{
     const n=numOf(card);if(!n)return;
     const qb=card.querySelector(".qb span");
-    if(qb&&qb.dataset.q78!=="1"){qb.innerHTML='<bdi dir="ltr">'+A78(n)+"</bdi>";qb.dataset.q78="1"}
+    if(qb&&qb.dataset.q78!=="1"){qb.innerHTML='<span class="ltrn">'+A78(n)+"</span>";qb.dataset.q78="1"}
     let m=card.querySelector(".sxm")||card.querySelector(".q7m");
     const html=meta(n,m?m.textContent:"");if(!html)return;
     if(m){if(m.dataset.q78!==html){m.innerHTML=html;m.dataset.q78=html}}
@@ -5780,14 +5780,14 @@ html.dk #v-me .me6-row b{color:#F0E4D4}
   var pc=prNow(),kp=khtPct(),ap=azPct(),jn=1;
   try{jn=days(g("joined",dk()))+1}catch(e){}
   var nz=function(v){return v>0?z(v):'—'};
-  var row=function(t,p){p=Math.max(0,Math.min(100,p|0));return '<div class="me6-prr"><div class="me6-prt"><b>'+t+'</b><i><bdi>'+(p>0?z(p)+'٪':'لسه')+'</bdi></i></div><div class="me6-bar"><i style="width:'+p+'%"></i></div></div>'};
+  var row=function(t,p){p=Math.max(0,Math.min(100,p|0));return '<div class="me6-prr"><div class="me6-prt"><b>'+t+'</b><i><bdi>'+(p>0?z(p)+'٪':'لسه')+'</span></i></div><div class="me6-bar"><i style="width:'+p+'%"></i></div></div>'};
   return '<div class="w">'
   +'<div class="card prof"><label class="av me6-av" title="غيّر صورتك">'+avH()+'<em><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.5 8.5h3l1.6-2.2h7.8l1.6 2.2h3v11H3.5z"/><circle cx="12" cy="13.6" r="3.3"/></svg></em><input type="file" class="pf" accept="image/*" hidden></label><div><h2>'+esc(S.name)+'</h2><small class="mut">مع رشد من '+z(jn)+' يوم</small></div></div>'
   +'<div class="me6-st">'
-  +'<div class="card"><b><bdi dir="ltr">'+(pc>0?z(pc)+'/'+z(5):'—')+'</bdi></b><span>صلوات النهاردة</span></div>'
-  +'<div class="card"><b><bdi>'+(kp>0?z(kp)+'٪':'—')+'</bdi></b><span>الختمة</span></div>'
-  +'<div class="card"><b><bdi>'+(ap>0?z(ap)+'٪':'—')+'</bdi></b><span>أذكار النهاردة</span></div>'
-  +'<div class="card"><b><bdi>'+z(jn)+'</bdi></b><span>يوم مع رشد</span></div>'
+  +'<div class="card"><b><span class="ltrn">'+(pc>0?z(pc)+'/'+z(5):'—')+'</span></b><span>صلوات النهاردة</span></div>'
+  +'<div class="card"><b><bdi>'+(kp>0?z(kp)+'٪':'—')+'</span></b><span>الختمة</span></div>'
+  +'<div class="card"><b><bdi>'+(ap>0?z(ap)+'٪':'—')+'</span></b><span>أذكار النهاردة</span></div>'
+  +'<div class="card"><b><bdi>'+z(jn)+'</span></b><span>يوم مع رشد</span></div>'
   +'</div>'
   +'<div class="card"><h3>تقدّمك</h3><div class="me6-pr">'+row("صلوات النهاردة",Math.round(pc/5*100))+row("الختمة",kp)+row("أذكار النهاردة",ap)+'</div></div>'
   +'<div class="card"><h3>إعداداتك</h3>'
@@ -5825,7 +5825,7 @@ html.dk #v-dn .dn55-t{color:#EADCC9}
  var o=(typeof R!=="undefined"&&R.dn)?R.dn:null;if(typeof o!=="function")return;
  var T=[["quran","i-book","القرآن"],["salah","i-mosque","المواقيت"],["qibla","i-compass","القبلة"],["athkar","i-beads","الأذكار"],["kh","i-star","الختمة"]];
  var g='<div class="dn55">'+T.map(function(t){return '<a class="dn55-t" href="#'+t[0]+'"><span class="dn55-i"><svg viewBox="0 0 24 24"><use href="#'+t[1]+'"/></svg></span><b>'+t[2]+'</b></a>'}).join('')+'</div>';
- R.dn=function(){var h=o.apply(this,arguments);if(typeof h!=="string")return h;h=h.replace(/>([\u0660-\u0669]+) من ([\u0660-\u0669]+)</g,'><bdi dir="ltr">$1/$2</bdi><');var k=h.indexOf('<div class="card hero">');return k<0?(g+h):(h.slice(0,k)+g+h.slice(k))};
+ R.dn=function(){var h=o.apply(this,arguments);if(typeof h!=="string")return h;h=h.replace(/>([\u0660-\u0669]+) من ([\u0660-\u0669]+)</g,'><span class="ltrn">$1/$2</span><');var k=h.indexOf('<div class="card hero">');return k<0?(g+h):(h.slice(0,k)+g+h.slice(k))};
 })();
 </script>
 
@@ -5934,12 +5934,12 @@ function render(){
   if(cur.i>=L.length)cur.i=L.length-1;
   var st=stats(a,L),x=L[cur.i],it=x.it||{},need=+it.c||1,got=cnt(a,x.c,x.i),left=Math.max(0,need-got);
   var ttl=cur.day?"أذكار اليوم":(LBL[cur.c]||"أذكار");
-  var head='<div class="az8r-top"><button class="az8r-x" data-r="close" aria-label="إغلاق">✕</button><div class="az8r-mid"><b>'+ttl+'</b><small>الذكر <bdi dir="ltr">'+A73(cur.i+1)+'</bdi> من <bdi dir="ltr">'+A73(L.length)+'</bdi></small></div><div class="az8r-pct"><bdi dir="ltr">'+A73(st.pc)+'٪</bdi></div></div><div class="az8r-bar"><i style="width:'+st.pc+'%"></i></div>';
+  var head='<div class="az8r-top"><button class="az8r-x" data-r="close" aria-label="إغلاق">✕</button><div class="az8r-mid"><b>'+ttl+'</b><small>الذكر <span class="ltrn">'+A73(cur.i+1)+'</span> من <span class="ltrn">'+A73(L.length)+'</span></small></div><div class="az8r-pct"><span class="ltrn">'+A73(st.pc)+'٪</span></div></div><div class="az8r-bar"><i style="width:'+st.pc+'%"></i></div>';
   var out;
   if(st.d>=st.t){
-    out=head+'<div class="az8r-done"><b>تم ورد اليوم</b><p>خلصت <bdi dir="ltr">'+A73(st.t)+'</bdi> من <bdi dir="ltr">'+A73(st.t)+'</bdi> — ربنا يتقبل</p><button data-r="close">رجوع للقائمة</button></div><div class="az8r-hint">النصوص من حصن المسلم والصحيحين</div>';
+    out=head+'<div class="az8r-done"><b>تم ورد اليوم</b><p>خلصت <span class="ltrn">'+A73(st.t)+'</span> من <span class="ltrn">'+A73(st.t)+'</span> — ربنا يتقبل</p><button data-r="close">رجوع للقائمة</button></div><div class="az8r-hint">النصوص من حصن المسلم والصحيحين</div>';
   }else{
-    var lbl=need>1?('<b>باقي <bdi dir="ltr">'+A73(left)+'</bdi></b><small>من <bdi dir="ltr">'+A73(need)+'</bdi> · اضغط بعد كل مرة</small>'):('<b>باقي <bdi dir="ltr">'+A73(left)+'</bdi></b><small>دوس لما تخلص</small>');
+    var lbl=need>1?('<b>باقي <span class="ltrn">'+A73(left)+'</span></b><small>من <span class="ltrn">'+A73(need)+'</span> · اضغط بعد كل مرة</small>'):('<b>باقي <span class="ltrn">'+A73(left)+'</span></b><small>دوس لما تخلص</small>');
     if(left===0)lbl='<b>تم</b><small>التالي</small>';
     out=head+'<div class="az8r-body"><div class="az8r-txt">'+esc(it.t)+'</div>'+(it.s?'<div class="az8r-src">'+esc(it.s)+'</div>':'')+'</div>'+
       '<div class="az8r-foot"><button class="az8r-cnt'+(left===0?' done':'')+'" data-r="count">'+lbl+'</button>'+
@@ -6008,7 +6008,7 @@ function inject(){
     if(pr){
       var d=stats(az(),dayItems());
       if(d.t>0){
-        var want='<b><bdi dir="ltr">'+A73(d.d)+'</bdi></b> من <bdi dir="ltr">'+A73(d.t)+'</bdi>';
+        var want='<b><span class="ltrn">'+A73(d.d)+'</span></b> من <span class="ltrn">'+A73(d.t)+'</span>';
         if(pr.innerHTML.replace(/\s/g,"")!==want.replace(/\s/g,""))pr.innerHTML=want;
       }
     }
@@ -6118,7 +6118,7 @@ if(window.__d97)return;window.__d97=1;
 var A73=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
 var NM=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
 var PT=()=>{try{return window.__p.pT(new Date())}catch(e){return null}};
-function hhmm(ts){try{var d=new Date(Math.floor(ts/60000)*60000),h=d.getHours(),m=d.getMinutes(),mer=h<12?"ص":"م";h=h%12||12;return '<bdi dir="ltr">'+A73(h)+":"+A73(String(m).padStart(2,"0"))+'</bdi> '+mer}catch(e){return ""}}
+function hhmm(ts){try{var d=new Date(Math.floor(ts/60000)*60000),h=d.getHours(),m=d.getMinutes(),mer=h<12?"ص":"م";h=h%12||12;return '<span class="ltrn">'+A73(h)+":"+A73(String(m).padStart(2,"0"))+'</span> '+mer}catch(e){return ""}}
 function hhmmss(ms){var s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return A73(String(h).padStart(2,"0"))+":"+A73(String(m).padStart(2,"0"))+":"+A73(String(x).padStart(2,"0"))}
 function gap(ms){var s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);if(h>0)return A73(h)+" س "+A73(m)+" د";return A73(m)+" د"}
 function doneMap(){try{var r=JSON.parse(localStorage.rs_data||"{}").p_pr||{};var k=new Date();var key=k.getFullYear()+"-"+String(k.getMonth()+1).padStart(2,"0")+"-"+String(k.getDate()).padStart(2,"0");return r[key]||{}}catch(e){return{}}}
@@ -6274,7 +6274,7 @@ function card(c,it,i,n){
   var full=n>=it.c;
   return '<div class="az2-c'+(full?" done":"")+'"><p class="az2-t">'+esc(it.t)+'</p>'+
    '<div class="az2-f"><span class="az2-src">'+esc((it.s||"").slice(0,90))+'</span>'+
-   '<button class="az2-pill'+(full?" full":"")+'" data-a="azc" data-c="'+c+'" data-i="'+i+'" aria-label="عدّ">'+(full?"تم ✓":'<bdi dir="ltr">'+ar(n)+" / "+ar(it.c)+"</bdi>")+'</button></div></div>';
+   '<button class="az2-pill'+(full?" full":"")+'" data-a="azc" data-c="'+c+'" data-i="'+i+'" aria-label="عدّ">'+(full?"تم ✓":'<span class="ltrn">'+ar(n)+" / "+ar(it.c)+"</span>")+'</button></div></div>';
 }
 function body(c){
   var a=db();
@@ -6298,8 +6298,8 @@ R.athkar=function(){
   var pct=tot?Math.round(dnc/tot*100):0;
   var chips=[["m","صباح"],["e","مساء"],["s","نوم"],["t","سبحة"]].map(function(x){
     var v=x[0],sub;
-    if(v==="t")sub='<bdi dir="ltr">'+ar(a.t||0)+"</bdi>";
-    else sub='<bdi dir="ltr">'+ar(doneN(v))+"/"+ar(items(v).length)+"</bdi>";
+    if(v==="t")sub='<span class="ltrn">'+ar(a.t||0)+"</span>";
+    else sub='<span class="ltrn">'+ar(doneN(v))+"/"+ar(items(v).length)+"</span>";
     return '<a href="#athkar" data-a="az2tab" data-v="'+v+'" class="'+(c===v?"on":"")+'"><b>'+x[1]+'</b><span>'+sub+'</span></a>';
   }).join("");
   var tabs=cats().filter(function(x){return x&&x[0]}).map(function(x){
@@ -6308,7 +6308,7 @@ R.athkar=function(){
   }).join("");
   return '<div class="w azx2">'+
    '<div class="az2-hd"><div><span class="az2-lb">ورد اليوم</span><b>أذكار</b></div><div class="az2-hj">'+dn()+'</div></div>'+
-   '<div class="az2-hero"><div class="az2-hr"><div class="az2-num"><bdi dir="ltr">'+ar(dnc)+" / "+ar(tot)+'</bdi></div>'+
+   '<div class="az2-hero"><div class="az2-hr"><div class="az2-num"><span class="ltrn">'+ar(dnc)+" / "+ar(tot)+'</span></div>'+
      '<div class="az2-ht"><b>'+(pct>=100?"خلصت ورد النهارده ✓":"خلصت "+ar(pct)+"% من أذكار النهارده")+'</b><span>'+(pct>=100?"تقبّل الله منك":"الذكر الخفيف على اللسان، ثقيل في الميزان")+'</span></div></div>'+
      '<div class="az2-bar"><i style="width:'+pct+'%"></i></div>'+
      '<div class="az2-chips">'+chips+'</div></div>'+
@@ -6428,4 +6428,5 @@ html.dk #gate .gl a{color:#F0C79A!important}
 html.dk #gate #gdvt{color:#F0E5D8}
 html.dk #gate #gdvt b{color:#FFF7EC}
 </style>
+<style id="ltrfix">.ltrn{direction:ltr!important;unicode-bidi:isolate!important;display:inline-block!important}</style>
 </body></html>
