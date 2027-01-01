@@ -4796,6 +4796,7 @@ function screen(){
       const dd=(k==="t")?null:doneN(k),tot=(k==="t")?null:list(k).length;
       return `<button data-a="z3tab" data-v="${k}" class="${T32===k?"on":""}">${lb}${dd?` <i><bdi dir="ltr">${A73(dd)}/${A73(tot)}</bdi></i>`:""}</button>`
     }).join("")}</div>
+    ${T32==="t"?"":`<div class="z73-bar"><i style="width:${(()=>{const t2=list(T32).length||1;return Math.round(doneN(T32)/t2*100)})()}%"></i></div>`}
     <div class="z73-list">${body}</div>
   </div>`;
 }
@@ -5328,4 +5329,9 @@ html.dk #v-qibla .q7-more summary{color:#D6BE9C}
 <script id="ph84">
 (function(){try{var D=window.__ATH;if(!D)return;var cv=function(x){return String(x).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})};Object.keys(D).forEach(function(k){var a=D[k];if(!Array.isArray(a))return;a.forEach(function(o){if(o&&typeof o.s==="string")o.s=cv(o.s)})})}catch(e){}})();
 </script>
+<style id="ph85">
+.z73-bar{height:5px;border-radius:99px;background:rgba(201,165,126,.2);margin:7px 3px 4px;overflow:hidden}
+.z73-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#C9A06A,#8A6242);transition:width .3s}
+html.dk .z73-bar{background:rgba(243,230,211,.13)}
+</style>
 </body></html>
