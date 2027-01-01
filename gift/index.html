@@ -460,7 +460,7 @@ function push(){if(S){try{D._due=dueToday()}catch(e){}api({t:"save",code:S.code,
 function log(a,d){if(S)api({t:"log",id:S.code,token:S.token,name:S.name,phone:"",action:a,detail:d||"",page:location.hash||"#home"}).catch(()=>{})}
 addEventListener("pagehide",()=>{if(S)push()});
 /* toast + sound + confetti */
-let tt;const ts=m=>{const e=$("#ts");e.textContent=m;try{e.hidePopover()}catch(x){}try{e.showPopover()}catch(x){}e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>{try{e.hidePopover()}catch(x){}e.classList.remove("on")},2600)};
+let tt;const ts=m=>{let e=$("#ts");if(!e){e=document.createElement("div");e.id="ts";e.setAttribute("popover","manual");e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=m;try{e.hidePopover()}catch(x){}try{e.showPopover()}catch(x){}e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>{try{e.hidePopover()}catch(x){}e.classList.remove("on")},2600)};
 let AC_;const beep=(f=660,d=.15)=>{try{AC_=AC_||new AudioContext();const o=AC_.createOscillator(),v=AC_.createGain();o.frequency.value=f;v.gain.value=.05;o.connect(v);v.connect(AC_.destination);o.start();o.stop(AC_.currentTime+d)}catch(e){}};
 const cx=$("#fx").getContext("2d"),BB=[];
 function rs(){$("#fx").width=innerWidth;$("#fx").height=innerHeight}rs();addEventListener("resize",rs);
