@@ -333,7 +333,10 @@ html.dk #boot55 .b55 b{color:#EBD9C2}
 <label class="glb" for="lc">كود حسابك</label>
 <input class="fx gcode" id="lc" placeholder="RSH-XXXX-XXXX" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" maxlength="20">
 <button id="lb">ادخل</button>
-<p class="gl"><a href="#" id="gtb">معنديش حساب لسه · ادخل بإيميلك</a></p></div>
+<p class="gl"><a href="https://wa.me/201101090427?text=%D9%86%D8%B3%D9%8A%D8%AA%20%D9%83%D9%88%D8%AF%20%D8%B1%D8%B4%D8%AF%D8%8C%20%D8%A7%D8%B3%D9%85%D9%8A%3A%20" target="_blank" rel="noopener">نسيت الكود؟ ابعتلنا على واتساب</a> · <a href="#" id="gtb">ادخل بإيميلك</a></p></div>
+<div id="gdev" hidden><p id="gdvt"></p>
+<button id="gdvc">كمّل هنا</button>
+<p class="gl"><a href="#" id="gdvx">مش جهازي · رجوع</a></p></div>
 <div id="ga1" hidden><p>ادخل بإيميلك، هنبعتلك كود من ٦ أرقام. من غير كلمة سر.</p>
 <input class="fx" id="ae1" type="email" inputmode="email" placeholder="إيميلك" autocomplete="email" dir="ltr">
 <button id="ab1">ابعتلي الكود</button>
@@ -505,20 +508,33 @@ if(body.length===8){set.add("RSH-"+body.slice(0,4)+"-"+body.slice(4));set.add("R
 if(al.length===12)set.add(al.slice(0,6)+"-"+al.slice(6));
 return[...set]};
 const nbFind=v=>nbHash(v).find(x=>OK.includes(hh(x)))||"";
+const dvId=()=>{let d=localStorage.rs_dev;if(!d){d="D"+Math.random().toString(36).slice(2,8).toUpperCase();localStorage.rs_dev=d}return d};
+const dvName=()=>{const u=navigator.userAgent;return /iPhone/.test(u)?"آيفون":/iPad/.test(u)?"آيباد":/Android/.test(u)?"أندرويد":/Windows/.test(u)?"ويندوز":/Mac/.test(u)?"ماك":"متصفح"};
+const regKey=c=>"reg:"+c;
+async function regGet(c){try{const r=await api({t:"load",code:regKey(c),token:"local"});if(r&&r.ok&&r.data){try{return JSON.parse(r.data)}catch(e){return null}}}catch(e){}return null}
+async function regSet(c,o){try{const cur=(await regGet(c))||{};const n=Object.assign({},cur,o,{ver:(cur.ver||0)+1});await api({t:"save",code:regKey(c),token:"local",data:JSON.stringify(n)});return n}catch(e){return null}}
+const fdate=ms=>{try{const d=new Date(ms);return d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear()}catch(e){return""}};
 async function login(){const typed=$("#lc").value.trim();
-if(!typed)return gerr("اكتب الكود اللي جوه ملاحظاتك.");
+if(!typed)return gerr("اكتب الكود اللي على كارتك.");
 const code=nbFind(typed);
-if(!code)return gerr("الكود مش مظبوط. راجع الكود اللي في أول صفحة من ملاحظاتك.");
+if(!code)return gerr("الكود مش مظبوط. راجع الكارت وشوف الحروف والأرقام تاني.");
 const pc=D._c||(S&&S.code);if(pc&&pc!=code){D={};localStorage.removeItem("rs_data");localStorage.removeItem("rs_pic")}D._c=code;localStorage.rs_data=JSON.stringify(D);
-$("#lb").disabled=true;let rd=null;try{const r=await api({t:"load",code,token:"local"});if(r&&r.err=="disabled"){$("#lb").disabled=false;return gerr("الكود ده موقوف حاليًا. كلّمنا على واتساب.")}if(r&&r.err=="auth"){$("#lb").disabled=false;gsh("ga1");return gerr("الكود ده مربوط بحساب. ادخل بإيميلك.")}if(r&&r.ok&&r.data)rd=JSON.parse(r.data)}catch(e){}$("#lb").disabled=false;if(rd&&(!D.joined||(rd._t||0)>(D._t||0))){D=rd;D._c=code;localStorage.rs_data=JSON.stringify(D);if(D.pic)localStorage.rs_pic=D.pic}const first=!D.joined;S={code,token:"local",name:D._nm||""};localStorage.rs_s=JSON.stringify(S);
+$("#lb").disabled=true;gerr("");
+const rg=await regGet(code);
+if(rg&&rg.locked){$("#lb").disabled=false;return gerr("الكود ده متوقف حاليًا. كلّمنا على واتساب وهنرجّعه لك.")}
+if(rg&&rg.dev&&rg.dev!==dvId()&&!window.__devOk){$("#lb").disabled=false;window.__devCode=code;
+$("#gdvt").innerHTML="الكود ده اتفتح قبل كده على جهاز تاني:<br><b>"+(rg.nm||"من غير اسم")+"</b> · "+(rg.dvn||"جهاز")+"<br>آخر مرة: "+(rg.at?fdate(rg.at):"—")+"<br><br>لو ده جهازك الجديد، اضغط «كمّل هنا» وكمّل عادي.";
+gsh("gdev");return}
+let rd=null;try{const r=await api({t:"load",code,token:"local"});if(r&&r.err=="disabled"){$("#lb").disabled=false;return gerr("الكود ده موقوف حاليًا. كلّمنا على واتساب.")}if(r&&r.err=="auth"){$("#lb").disabled=false;gsh("ga1");return gerr("الكود ده مربوط بحساب. ادخل بإيميلك.")}if(r&&r.ok&&r.data)rd=JSON.parse(r.data)}catch(e){}$("#lb").disabled=false;if(rd&&(!D.joined||(rd._t||0)>(D._t||0))){D=rd;D._c=code;localStorage.rs_data=JSON.stringify(D);if(D.pic)localStorage.rs_pic=D.pic}const first=!D.joined;S={code,token:"local",name:D._nm||""};localStorage.rs_s=JSON.stringify(S);
+try{regSet(code,{dev:dvId(),dvn:dvName(),at:Date.now(),nm:D._nm||S.name||"",locked:false})}catch(e){}
 if(first)sv("joined",dk());history.replaceState(null,"",location.pathname+location.hash);
 if(!D._nm){window.__pend=first;gsh("gnm");$("#gnmc").textContent=code;$("#gnmi").value="";setTimeout(()=>{try{$("#gnmi").focus()}catch(e){}},250);return}
 openApp(first)}
-async function nbName(){const n=$("#gnmi").value.trim().replace(/\s+/g," ").slice(0,40);if(n.length<2)return gerr("اكتب اسمك (حرفين على الأقل).");sv("_nm",n);S.name=n;localStorage.rs_s=JSON.stringify(S);try{push()}catch(e){}try{log("name","")}catch(e){}openApp(window.__pend!==false)}
+async function nbName(){const n=$("#gnmi").value.trim().replace(/\s+/g," ").slice(0,40);if(n.length<2)return gerr("اكتب اسمك (حرفين على الأقل).");sv("_nm",n);S.name=n;localStorage.rs_s=JSON.stringify(S);try{regSet(S.code,{nm:n,dev:dvId(),dvn:dvName(),at:Date.now()})}catch(e){}try{push()}catch(e){}try{log("name","")}catch(e){}openApp(window.__pend!==false)}
 
 /* account login: email -> code -> profile */
 let AE="",AU=null,AT="";
-const gsh=id=>{["ga1","ga2","ga3","gleg","gnm"].forEach(x=>$("#"+x).hidden=x!=id);gerr("")};
+const gsh=id=>{["ga1","ga2","ga3","gleg","gnm","gdev"].forEach(x=>{const e=$("#"+x);if(e)e.hidden=x!=id});gerr("")};
 const EMR=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const aerr=r=>r&&r.err=="wait"?"استنى "+r.wait+" ثانية وجرّب تاني.":r&&r.err=="slow-down"?"محاولات كتير، جرّب بعد شوية.":r&&r.err=="mail-failed"?"مش قادرين نبعت الإيميل دلوقتي، جرّب بعد شوية.":r&&r.err=="bad-email"?"الإيميل مش صحيح.":r&&r.err=="bad-code"?"الكود غلط.":r&&r.err=="expired"?"الكود خلص أو المحاولات انتهت. اطلب كود جديد.":r&&r.err=="disabled"?"الحساب ده موقوف حاليًا. كلّمنا على واتساب.":r&&r.err=="bad-phone"?"رقم الموبايل مش صحيح.":r&&r.err=="consent"?"لازم توافق عشان نحتفظ برقمك.":r&&r.err=="bad-legacy"?"كود حسابك غلط.":r&&r.err=="taken"?"كود حسابك ده مربوط بحساب تاني.":"مفيش اتصال، جرّب تاني.";
 async function aReq(){const em=$("#ae1").value.trim().toLowerCase();if(!EMR.test(em))return gerr("اكتب إيميل صحيح.");$("#ab1").disabled=true;const r=await api({t:"a_req",email:em});$("#ab1").disabled=false;if(r&&r.ok){AE=em;gsh("ga2");$("#am2").textContent="بعتنا كود من ٦ أرقام على "+em+". لو مش لاقيه شوف الـSpam.";$("#ae2").value="";$("#ae2").focus()}else gerr(aerr(r))}
@@ -529,6 +545,8 @@ $("#ab1").onclick=aReq;$("#ab2").onclick=aVer;$("#ab3").onclick=aProf;
 $("#gtl").onclick=e=>{e.preventDefault();gsh("gleg")};$("#gtb").onclick=e=>{e.preventDefault();gsh("ga1")};$("#gbk").onclick=e=>{e.preventDefault();gsh("ga1")};
 $("#ae1").onkeydown=e=>{if(e.key=="Enter")aReq()};$("#ae2").onkeydown=e=>{if(e.key=="Enter")aVer()};$("#an").onkeydown=e=>{if(e.key=="Enter")aProf()};
 $("#lb").onclick=login;$("#gnmb").onclick=nbName;
+$("#gdvc").onclick=()=>{window.__devOk=1;gsh("gleg");$("#lc").value=window.__devCode||"";login()};
+$("#gdvx").onclick=e=>{e.preventDefault();window.__devOk=0;gsh("gleg");gerr("تمام، كمّل من جهازك القديم بنفس الكود.")};
 $("#lc").addEventListener("input",e=>{const el=e.target,raw=el.value.toUpperCase().replace(/\s/g,""),al=raw.replace(/[^A-Z0-9]/g,"");
 if(al.length>9){const v=raw.replace(/[^A-Z0-9-]/g,"");if(v!==el.value)el.value=v;return}
 const b=al.replace(/^RSH/,"").slice(0,8),out=al.startsWith("RSH")&&!b?"RSH-":(b?"RSH-"+b.slice(0,4)+(b.length>4?"-"+b.slice(4,8):""):"");
@@ -543,7 +561,7 @@ A.logout=()=>{if(confirm("تخرج من حسابك على الجهاز ده؟ ب
 function openApp(first){$("#gate").hidden=true;$("#hd").hidden=false;$("#app").hidden=false;$("#tb").hidden=false;hdr();show(true);if(first){add(20,"هدية الانضمام");setTimeout(tour,900)}ach();setTimeout(()=>askNotif(),first?7000:3000)}
 async function bg(){try{const r=await api({t:"load",code:S.code,token:S.token});if(r&&r.err=="auth"){ts("سجّل دخولك تاني");setTimeout(()=>{try{logout()}catch(e){}},1200);return}if(r&&r.err=="disabled"){ts("الكود ده اتوقّف");setTimeout(()=>{try{logout()}catch(e){}},1200);return}if(r&&r.ok&&r.data){const sd=JSON.parse(r.data);if((sd._t||0)>(D._t||0)){D=sd;D._c=S.code;if(D.pic)localStorage.rs_pic=D.pic;if(D._nm&&S.name=="صاحبي"){S.name=D._nm;localStorage.rs_s=JSON.stringify(S)}localStorage.rs_data=JSON.stringify(D);rr()}}}catch(e){}}
 /* tour */
-const TS=[["أهلاً بيك في رشد ✦","رفيقك على مهل مع ملاحظاتك الورق. هنا بتنظّم عاداتك ومذاكرتك وإيمانك في مكان واحد، من غير ما تتوه."],["خمس أماكن بس","الرئيسية: خطوتك الجاية. ملاحظاتي: سلسلة كتابتك. نجاح: عادات وتأمل وتطوّر. مذاكرة: تركيز وامتحانات. دين: مصحف وصلاة وأذكار."],["أي أداة بتفتح على الشاشة كلها","دوس على أي أداة وهتفتح لوحدها، وزرار → فوق بيرجّعك. وفي الرئيسية دايماً زرار «يلا» بيقولك تعمل إيه دلوقتي."]];;
+const TS=[["أهلاً بيك في رشد ✦","رفيقك على مهل في يومك: قرآن وأذكار وصلاة ودعاء، في مكان واحد هادي من غير دوشة."],["خمس شاشات بس","الرئيسية: خطوتك الجاية. القرآن: مصحف وسماع. الصلاة: مواقيت وتنبيه. الأذكار: صباح ومسا وليل. الدين: ختمة وأدعية وقبلة وسبحة."],["أي أداة بتفتح على الشاشة كلها","دوس على أي أداة وهتفتح لوحدها، وزرار → فوق بيرجّعك. وفي الرئيسية دايماً زرار «يلا» بيقولك تعمل إيه دلوقتي."]];
 function tour(){if(g("tour",0))return;let i=0;const m=$("#tour");m.showModal();m.oncancel=()=>sv("tour",1);const end=()=>{sv("tour",1);m.close();boom()},r=()=>{m.innerHTML=`<div class="tc"><h3>${TS[i][0]}</h3><p>${TS[i][1]}</p><div class="dots">${TS.map((_,j)=>`<i class="${j==i?"on":""}"></i>`).join("")}</div><button id="tn">${i==TS.length-1?"يلا نبدأ":"التالي"}</button> <button class="o" id="tx2">تخطّي</button></div>`;$("#tn").onclick=()=>{++i>=TS.length?end():r()};$("#tx2").onclick=end};r()}
 /* palette */
 let KI=[],ks=0,kr=[];
