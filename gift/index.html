@@ -814,7 +814,7 @@ ${card("🍅 إزاي تستفيد من بومودورو؟",'<ol><li>اختار 
 /* prayer */
 A.ploc=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{PV("loc",{lat:+p.coords.latitude.toFixed(3),lng:+p.coords.longitude.toFixed(3),n:"موقعي الحالي"});ts("تم تحديث الموقع");rr()},()=>ts("مقدرتش أحدد الموقع، فضلت على الإسكندرية")):ts("المتصفح مش بيدعم تحديد الموقع");
 A.poff=v=>{PV("poff",PK("poff",0)+ +v);rr()};
-A.prd=k=>{const r=PK("pr",{}),d=r[dk()]||{};d[k]?delete d[k]:d[k]=1;r[dk()]=d;PV("pr",r);if(d[k])add(2,"صلاة");rr()};
+A.prd=k=>{const r=PK("pr",{}),d=r[dk()]||{};d[k]?delete d[k]:d[k]=1;r[dk()]=d;PV("pr",r);rr()};
 let hd=null;addEventListener("deviceorientationabsolute",e=>{hd=e.alpha;const a=$("#qa");if(a&&hd!=null)a.style.transform="rotate("+(qib()-(360-hd))+"deg)"});
 try{window.__p={pT:pT,nxt:nxt}}catch(e){}
 function rSalah(){const t=pT(new Date()),n=nxt(),d=PK("pr",{})[dk()]||{},B=qib();return `<div class="grid"><div class="card"><h3>مواعيد الصلاة · ${loc().n}</h3>${[["fajr","الفجر"],["sunrise","الشروق"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]].map(([k,v])=>`<div class="row pr${n[0]==k?" nx":""}"><span>${v}</span>${k=="sunrise"?"<span></span>":`<label class="ck" style="margin:0"><input type="checkbox" data-a="prd" data-v="${k}" ${d[k]?"checked":""}>تمت</label>`}<b>${hm(t[k])}</b></div>`).join("")}<div class="fr"><button class="o" data-a="ploc">📍 حدّد موقعي</button><button class="o" data-a="poff" data-v="-1">−١د</button><button class="o" data-a="poff" data-v="1">+١د</button></div><small class="mut">حساب بطريقة الهيئة المصرية (فجر ١٩٫٥° وعشاء ١٧٫٥°) والمواعيد تقريبية، اضبطها بالدقايق حسب مسجدك. التعديل الحالي: ${PK("poff",0)} د.</small></div>
@@ -6126,7 +6126,7 @@ function remCard(t,n,on,mm){
   var body="";
   if(on&&n&&t&&t[n.k]!=null){
     var d=new Date(t[n.k]-mm*60000),h=d.getHours(),mi=d.getMinutes(),per=h<12?"ص":"م";h=h%12||12;
-    body='<div class="rm5-nx"><div><i>أقرب تنبيه</i><b>'+n.lb+' · قبلها '+A73(mm)+' دقيقة</b></div><time>'+A73(h)+':'+A73(String(mi).padStart(2,"0"))+'<em>'+per+'</em></time></div>';
+    body='<div class="rm5-nx"><div><i>أقرب تنبيه</i><b>'+n.lb+' · قبلها '+A73(mm)+' دقيقة</b></div><time>'+A73(h)+':'+A73(String(mi).padStart(2,"0"))+' <em>'+per+'</em></time></div>';
   }else{
     body='<div class="rm5-off">'+(pm==="denied"?"فعّل الإشعارات لرشد من إعدادات المتصفح، وبعدها التنبيه هيشتغل.":"لمّا تشغّل التنبيه هنبعتلك إشعار قبل كل صلاة بالمدة اللي تختارها.")+'</div>';
   }
