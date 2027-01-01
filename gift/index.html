@@ -5516,16 +5516,28 @@ html.dk #v-dn .z50-ic svg{stroke:#E8D3B4}
 </style>
 <script id="ph50s">
 (function(){
+ window.__z50o=window.__z50o||{};
+ function apply(){
+  var v=document.getElementById("v-dn"); if(!v)return;
+  var rows=v.querySelectorAll(".z50");
+  for(var i=0;i<rows.length;i++){
+   var d=rows[i], body=d.querySelector(".z50-body"), sum=d.querySelector(".z50-sum");
+   if(!body)continue;
+   var on=!!window.__z50o[i];
+   if(d.classList.contains("open")!==on){d.classList.toggle("open",on);}
+   if(body.hidden===on)body.hidden=!on;
+   if(sum&&sum.getAttribute("aria-expanded")!==(on?"true":"false"))sum.setAttribute("aria-expanded",on?"true":"false");
+  }
+ }
  document.addEventListener("click",function(e){
   var s=e.target&&e.target.closest?e.target.closest("#v-dn .z50-sum"):null;
   if(!s)return;
-  e.preventDefault(); e.stopPropagation();
-  var d=s.parentElement; if(!d)return;
-  var body=d.querySelector(".z50-body"); if(!body)return;
-  var isOpen=d.classList.toggle("open");
-  body.hidden=!isOpen;
-  s.setAttribute("aria-expanded",isOpen?"true":"false");
+  var rows=[].slice.call(document.querySelectorAll("#v-dn .z50"));
+  var i=rows.indexOf(s.parentElement); if(i<0)return;
+  window.__z50o[i]=!window.__z50o[i];
+  apply();
  },true);
+ setInterval(apply,250); apply();
 })();
 </script>
 </body></html>
