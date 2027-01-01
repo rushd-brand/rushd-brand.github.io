@@ -721,7 +721,9 @@ R.dn=()=>{const o=dnD(),all=Object.values(g("dn",{})),v=dnV[Math.floor(Date.now(
 return `<div class="w"><div class="hd"><h2>إيمان اليوم</h2><p>صلاتك وأذكارك ووردك في مكان واحد، بخطوات صغيرة وثابتة. النصوص من أشهر ما ورد في القرآن والسنة، وللأحكام والتفاصيل راجع عالمًا أو مصدرًا موثوقًا.</p></div>
 <div class="card hero"><small>آية وحديث النهارده</small><p class="q" style="color:#fff">﴿ ${v[0]} ﴾</p><small>${v[1]}</small><p>${v[2]}</p></div>
 <h3 class="sec">صلواتي النهارده${(()=>{const k=o.p.filter(Boolean).length;return `<span class="z87-cnt"><em>${zr(k)} من ٥</em></span>`})()}</h3><div class="grid sm">${dnP.map((n,i)=>`<div class="card stat" data-a="dnp" data-v="${i}" data-on="${o.p[i]?1:0}" style="cursor:pointer"><b>${o.p[i]?'<svg viewBox="0 0 24 24"><use href="#i-check"/></svg>':'<svg viewBox="0 0 24 24"><use href="#i-mosque"/></svg>'}</b><span>${n}</span></div>`).join("")}</div><p class="mut">${(()=>{const f=all.filter(x=>x.p&&x.p.every(Boolean)).length;return f?`أيام صلّيت فيها الخمسة: <b>${zr(f)}</b>. دوس على الصلاة بعد ما تصلّيها.`:`لسه مفيش يوم كامل بالخمس صلوات. دوس على الصلاة بعد ما تصلّيها وهتلاقي التقدّم هنا.`})()}</p>
-<h3 class="sec">الأذكار</h3><div class="tabs"><button data-a="dnt" data-v="0" aria-pressed="${!dnT}">☀️ الصباح</button><button data-a="dnt" data-v="1" aria-pressed="${!!dnT}">🌙 المساء</button></div><div class="grid">${dnA.map((z,i)=>{const k=dnT+"_"+i,c=o.a[k]||0;return `<div class="card"><p class="q" style="font-size:20px">${z[0]}</p><small class="mut">${z[2]}</small><div class="fr"><b>${c}/${z[1]}</b><button ${c>=z[1]?"disabled":""} data-a="dnz" data-v="${k}.${z[1]}">${c>=z[1]?"تم ✓":"سبّح"}</button>${z[1]>10&&c<z[1]?`<button class="o" data-a="dnf" data-v="${k}.${z[1]}">خلّصتها</button>`:""}</div></div>`}).join("")}</div>
+<h3 class="sec">الأذكار${(()=>{const n=dnA.filter((z,i)=>((o.a[dnT+"_"+i]||0)>=z[1])).length;return `<span class="z88-sum">${zr(n)} من ${zr(dnA.length)}</span>`})()}</h3>
+<div class="z88-seg"><button data-a="dnt" data-v="0" aria-pressed="${!dnT}"><svg viewBox="0 0 24 24"><use href="#i-sun"/></svg>أذكار الصباح</button><button data-a="dnt" data-v="1" aria-pressed="${!!dnT}"><svg viewBox="0 0 24 24"><use href="#i-moon"/></svg>أذكار المساء</button></div>
+<div class="z88-list">${dnA.map((z,i)=>{const k=dnT+"_"+i,c=o.a[k]||0,d=c>=z[1],pct=Math.min(100,Math.round(c/z[1]*100));return `<div class="card z88-c${d?" on":""}"><p class="q z88-t">${z[0]}</p><small class="mut z88-s">${z[2]}</small><div class="z88-row"><div class="z88-pill"><b>${zr(c)}</b><span>/${zr(z[1])}</span><i><s style="width:${pct}%"></s></i></div><button class="z88-b" ${d?"disabled":""} data-a="dnz" data-v="${k}.${z[1]}">${d?"خلصت":"سبّح"}</button>${z[1]>10&&!d?`<button class="o z88-skip" data-a="dnf" data-v="${k}.${z[1]}">خلّصتها</button>`:""}</div></div>`}).join("")}</div>
 <div class="grid"><div class="card"><h3>وردي من القرآن</h3><p class="mut">النهارده قريت <b>${o.q}</b> صفحة · الإجمالي <b>${all.reduce((s,x)=>s+(x.q||0),0)}</b></p><div class="fr"><input class="fx" id="dnq" type="number" inputmode="numeric" placeholder="كام صفحة؟"><button data-a="dnq">سجّل</button></div></div>
 <div class="card" style="text-align:center"><h3>سبحة</h3><div class="big" id="dnn">${dnC}</div><div class="fr" style="justify-content:center"><button data-a="dnc">سبّح</button><button class="o" data-a="dnr">صفّر</button></div></div></div>
 <h3 class="sec">أدعية لمواقف يومك</h3>${dnU.map(d=>`<details class="card"><summary>${d[0]}</summary><p class="q" style="font-size:20px">${d[1]}</p><small class="mut">${d[2]}</small></details>`).join("")}</div>`};
@@ -5402,6 +5404,45 @@ html.dk .z87-cnt i{background:rgba(243,230,211,.16)}
   })(ts[i],i);}
  }
  bind();
+})();
+</script>
+<style id="ph88">
+#v-dn .z88-sum{display:inline-flex;align-items:center;font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:99px;background:rgba(201,160,106,.24);color:#4E331F;margin-inline-start:10px;vertical-align:middle;line-height:1}
+html.dk #v-dn .z88-sum{background:rgba(224,190,138,.18);color:#F4ECDF}
+#v-dn .z88-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:99px;background:rgba(201,160,106,.16);margin:0 0 14px}
+html.dk #v-dn .z88-seg{background:rgba(243,230,211,.09)}
+#v-dn .z88-seg button{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 8px;border-radius:99px;border:0;background:transparent;color:#6B4B32;font-size:13px;font-weight:800;min-height:0}
+#v-dn .z88-seg button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;opacity:.8}
+#v-dn .z88-seg button[aria-pressed="true"]{background:linear-gradient(135deg,#8A6242,#5A3D28);color:#FBF5EC;box-shadow:0 6px 14px rgba(58,39,28,.18)}
+#v-dn .z88-seg button[aria-pressed="true"] svg{opacity:1}
+html.dk #v-dn .z88-seg button{color:#E8D9C4}
+html.dk #v-dn .z88-seg button[aria-pressed="true"]{background:linear-gradient(135deg,#C9A06A,#8A6242);color:#2A1B12}
+#v-dn .z88-list{display:block}
+#v-dn .z88-c{padding:16px 16px 14px!important;border-radius:20px!important;margin-bottom:10px}
+#v-dn .z88-c.on{background:linear-gradient(160deg,rgba(201,160,106,.22),rgba(201,160,106,.08))!important;border-color:rgba(201,160,106,.45)!important}
+#v-dn .z88-t{font-size:19px!important;line-height:2!important;margin:0 0 6px!important}
+#v-dn .z88-s{display:block;font-size:11.5px;opacity:.62;margin:0 0 14px}
+#v-dn .z88-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#v-dn .z88-pill{position:relative;display:inline-flex;align-items:baseline;gap:1px;font-size:12.5px;font-weight:800;color:#5A3D28;padding-bottom:9px;min-width:46px}
+#v-dn .z88-pill b{font-size:15px}
+#v-dn .z88-pill i{position:absolute;inset-inline:0;bottom:0;height:4px;border-radius:99px;background:rgba(90,61,40,.16);overflow:hidden}
+#v-dn .z88-pill i s{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#C9A06A,#8A6242)}
+html.dk #v-dn .z88-pill{color:#EBDCC8}
+html.dk #v-dn .z88-pill i{background:rgba(243,230,211,.16)}
+html.dk #v-dn .z88-pill i s{background:linear-gradient(90deg,#E0BE8A,#A97C55)}
+#v-dn .z88-b{margin-inline-start:auto;min-width:86px;padding:11px 16px;border-radius:99px;border:0;font-size:13px;font-weight:800;background:linear-gradient(135deg,#8A6242,#5A3D28);color:#FBF5EC;min-height:0}
+#v-dn .z88-b[disabled]{background:rgba(138,98,66,.16);color:#8A6242;opacity:1}
+html.dk #v-dn .z88-b{background:linear-gradient(135deg,#C9A06A,#8A6242);color:#2A1B12}
+html.dk #v-dn .z88-b[disabled]{background:rgba(224,190,138,.16);color:#E0BE8A}
+#v-dn .z88-skip{padding:9px 12px;font-size:12px;border-radius:99px;min-height:0}
+</style>
+<script id="ph88s">
+(function(){
+ document.addEventListener("click",function(e){
+  var t=e.target&&e.target.closest?e.target.closest("#v-dn .z88-seg button, #v-dn .z88-b, #v-dn .z88-skip"):null;
+  if(!t)return;
+  setTimeout(function(){var el=document.getElementById("v-dn");if(el&&R.dn)el.innerHTML=R.dn();},60);
+ },false);
 })();
 </script>
 </body></html>
