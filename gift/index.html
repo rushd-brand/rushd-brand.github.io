@@ -6251,7 +6251,7 @@ function card(c,it,i,n){
   var full=n>=it.c;
   return '<div class="az2-c'+(full?" done":"")+'"><p class="az2-t">'+esc(it.t)+'</p>'+
    '<div class="az2-f"><span class="az2-src">'+esc((it.s||"").slice(0,90))+'</span>'+
-   '<button class="az2-pill'+(full?" full":"")+'" data-a="azc" data-c="'+c+'" data-i="'+i+'" aria-label="عدّ">'+(full?"تم ✓":ar(n)+" من "+ar(it.c))+'</button></div></div>';
+   '<button class="az2-pill'+(full?" full":"")+'" data-a="azc" data-c="'+c+'" data-i="'+i+'" aria-label="عدّ">'+(full?"تم ✓":'<bdi dir="ltr">'+ar(n)+" / "+ar(it.c)+"</bdi>")+'</button></div></div>';
 }
 function body(c){
   var a=db();
@@ -6275,8 +6275,8 @@ R.athkar=function(){
   var pct=tot?Math.round(dnc/tot*100):0;
   var chips=[["m","صباح"],["e","مساء"],["s","نوم"],["t","سبحة"]].map(function(x){
     var v=x[0],sub;
-    if(v==="t")sub=ar(a.t||0);
-    else sub=ar(doneN(v))+"/"+ar(items(v).length);
+    if(v==="t")sub='<bdi dir="ltr">'+ar(a.t||0)+"</bdi>";
+    else sub='<bdi dir="ltr">'+ar(doneN(v))+"/"+ar(items(v).length)+"</bdi>";
     return '<a href="#athkar" data-a="az2tab" data-v="'+v+'" class="'+(c===v?"on":"")+'"><b>'+x[1]+'</b><span>'+sub+'</span></a>';
   }).join("");
   var tabs=cats().filter(function(x){return x&&x[0]}).map(function(x){
@@ -6285,7 +6285,7 @@ R.athkar=function(){
   }).join("");
   return '<div class="w azx2">'+
    '<div class="az2-hd"><div><span class="az2-lb">ورد اليوم</span><b>أذكار</b></div><div class="az2-hj">'+dn()+'</div></div>'+
-   '<div class="az2-hero"><div class="az2-hr"><div class="az2-num">'+ar(dnc)+'<small> / '+ar(tot)+'</small></div>'+
+   '<div class="az2-hero"><div class="az2-hr"><div class="az2-num"><bdi dir="ltr">'+ar(dnc)+'</bdi><small><bdi dir="ltr"> / '+ar(tot)+'</bdi></small></div>'+
      '<div class="az2-ht"><b>'+(pct>=100?"خلصت ورد النهارده ✓":"خلصت "+ar(pct)+"% من أذكار النهارده")+'</b><span>'+(pct>=100?"تقبّل الله منك":"الذكر الخفيف على اللسان، ثقيل في الميزان")+'</span></div></div>'+
      '<div class="az2-bar"><i style="width:'+pct+'%"></i></div>'+
      '<div class="az2-chips">'+chips+'</div></div>'+
