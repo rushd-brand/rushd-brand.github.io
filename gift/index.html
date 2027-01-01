@@ -5678,4 +5678,72 @@ html.dk #v-salah .s71-mins button.on{background:linear-gradient(135deg,#C9A06A,#
 #v-athkar .z73-tabs button.on{box-shadow:0 8px 18px -10px rgba(58,39,28,.6)}
 html.dk #v-athkar .z73-tabs button{background-color:rgba(44,38,34,.72)!important;border-color:rgba(255,246,234,.1)!important}
 </style>
+<style id="ph54">
+#v-me .hz-card{margin-top:14px;border-radius:22px;background:var(--card);border:1px solid var(--line);padding:6px 16px;box-shadow:0 14px 30px -24px rgba(58,39,28,.55)}
+#v-me .hz-row{display:flex;align-items:center;gap:12px;padding:14px 0}
+#v-me .hz-row+.hz-row{border-top:1px solid var(--line)}
+#v-me .hz-ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:13px;background:rgba(201,160,106,.18);flex:0 0 auto}
+#v-me .hz-ic svg{width:20px;height:20px;fill:none;stroke:#6B4B32;stroke-width:1.7}
+html.dk #v-me .hz-ic{background:rgba(224,190,138,.14)}
+html.dk #v-me .hz-ic svg{stroke:#E8D3B4}
+#v-me .hz-tx{flex:1;min-width:0}
+#v-me .hz-tx b{display:block;font-size:14.5px;font-weight:800;color:#3A271C}
+#v-me .hz-tx small{display:block;font-size:11.5px;color:#7A5B44;opacity:.85;margin-top:2px}
+html.dk #v-me .hz-tx b{color:#F4ECDF}
+html.dk #v-me .hz-tx small{color:#D9C6AC}
+#v-me .hz-sw{position:relative;width:50px;height:29px;border-radius:99px;border:0;background:rgba(138,98,66,.24);flex:0 0 auto;transition:background .2s;padding:0}
+#v-me .hz-sw:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:23px;height:23px;border-radius:50%;background:#FFFDF9;box-shadow:0 2px 6px rgba(58,39,28,.25);transition:transform .2s,inset-inline-start .2s}
+#v-me .hz-sw[aria-checked="true"]{background:linear-gradient(135deg,#8A6242,#5A3D28)}
+#v-me .hz-sw[aria-checked="true"]:after{inset-inline-start:24px}
+html.dk #v-me .hz-sw{background:rgba(243,230,211,.16)}
+html.dk #v-me .hz-sw[aria-checked="true"]{background:linear-gradient(135deg,#C9A06A,#8A6242)}
+</style>
+<script id="ph54s">
+(function(){
+ if(window.__d54)return;window.__d54=1;
+ var KEY="rs_hapt";
+ function on(){try{var v=localStorage.getItem(KEY);return v===null?true:v!=="0"}catch(e){return true}}
+ // gate every vibration call in the app
+ try{
+  var proto=Navigator.prototype, orig=proto.vibrate;
+  if(orig){
+   var wrapped=function(p){ if(!on())return false; try{return orig.call(navigator,p)}catch(e){return false} };
+   try{proto.vibrate=wrapped}catch(e){}
+   try{Object.defineProperty(navigator,"vibrate",{value:wrapped,configurable:true,writable:true})}catch(e){}
+  }
+ }catch(e){}
+ function dark(){return document.documentElement.classList.contains("dk")||document.body.classList.contains("dk")}
+ function build(){
+  var v=document.getElementById("v-me"); if(!v)return;
+  var host=v.querySelector(".w")||v;
+  var card=host.querySelector(".hz-card");
+  if(!card){
+   card=document.createElement("div");
+   card.className="hz-card";
+   card.innerHTML='<div class="hz-row"><span class="hz-ic"><svg viewBox="0 0 24 24"><use href="#i-moon"/></svg></span><span class="hz-tx"><b>الوضع الليلي</b><small>خلفية غامقة مريحة للعين بالليل</small></span><button class="hz-sw" data-hz="dk" role="switch" aria-checked="false"></button></div>'+
+   '<div class="hz-row"><span class="hz-ic"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg></span><span class="hz-tx"><b>اهتزاز</b><small>اهتزاز الأزرار وتنبيه الأذان</small></span><button class="hz-sw" data-hz="hp" role="switch" aria-checked="true"></button></div>';
+   host.appendChild(card);
+  }
+  var a=card.querySelector('[data-hz="dk"]'), b=card.querySelector('[data-hz="hp"]');
+  if(a)a.setAttribute("aria-checked",dark()?"true":"false");
+  if(b)b.setAttribute("aria-checked",on()?"true":"false");
+ }
+ document.addEventListener("click",function(e){
+  var t=e.target&&e.target.closest?e.target.closest("[data-hz]"):null;
+  if(!t)return;
+  e.preventDefault(); e.stopPropagation();
+  if(t.getAttribute("data-hz")==="dk"){
+   var th=document.getElementById("thm");
+   if(th){th.click();}else{document.documentElement.classList.toggle("dk");document.body.classList.toggle("dk")}
+   setTimeout(build,120);
+  }else{
+   var nv=!on();
+   try{localStorage.setItem(KEY,nv?"1":"0")}catch(e){}
+   t.setAttribute("aria-checked",nv?"true":"false");
+   if(nv){try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}
+  }
+ },true);
+ setInterval(build,900); build();
+})();
+</script>
 </body></html>
