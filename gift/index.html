@@ -5796,7 +5796,7 @@ html.dk #v-dn .dn55-t{color:#EADCC9}
  var o=(typeof R!=="undefined"&&R.dn)?R.dn:null;if(typeof o!=="function")return;
  var T=[["quran","i-book","القرآن"],["salah","i-mosque","المواقيت"],["qibla","i-compass","القبلة"],["athkar","i-beads","الأذكار"],["kh","i-star","الختمة"]];
  var g='<div class="dn55">'+T.map(function(t){return '<a class="dn55-t" href="#'+t[0]+'"><span class="dn55-i"><svg viewBox="0 0 24 24"><use href="#'+t[1]+'"/></svg></span><b>'+t[2]+'</b></a>'}).join('')+'</div>';
- R.dn=function(){var h=o.apply(this,arguments);if(typeof h!=="string")return h;var k=h.indexOf('<div class="card hero">');return k<0?(g+h):(h.slice(0,k)+g+h.slice(k))};
+ R.dn=function(){var h=o.apply(this,arguments);if(typeof h!=="string")return h;h=h.replace(/>([\u0660-\u0669]+) من ([\u0660-\u0669]+)</g,'><bdi dir="ltr">$1/$2</bdi><');var k=h.indexOf('<div class="card hero">');return k<0?(g+h):(h.slice(0,k)+g+h.slice(k))};
 })();
 </script>
 
