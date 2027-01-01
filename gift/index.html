@@ -5900,22 +5900,27 @@ var az=()=>rd().az||{};
 var saveAz=a=>{try{var d=rd();d.az=a;localStorage.rs_data=JSON.stringify(d)}catch(e){}};
 var list=c=>(ATH()[c]||[]);
 var cnt=(a,c,i)=>+((a[c]||{})[i]||0);
-var cur={c:"m",i:0},busy=0;
+var cur={list:[],i:0,day:true,c:"m"},busy=0;
+function dayItems(){var out=[];["m","e"].forEach(function(c){list(c).forEach(function(it,i){out.push({c:c,i:i,it:it})})});return out}
+function catItems(c){return list(c).map(function(it,i){return {c:c,i:i,it:it}})}
 function esc(s){return String(s||"").replace(/</g,"&lt;")}
-function stats(a,c){var L=list(c),d=0;L.forEach((it,k)=>{if(cnt(a,c,k)>=(+it.c||1))d++});return{d:d,t:L.length,pc:L.length?Math.round(d/L.length*100):0}}
+function stats(a,items){var d=0;items.forEach(function(x){if(cnt(a,x.c,x.i)>=(+x.it.c||1))d++});return{d:d,t:items.length,pc:items.length?Math.round(d/items.length*100):0}}
 function close(){var e=document.getElementById("az8r");if(e)e.remove();document.body.style.overflow="";try{rr()}catch(x){}}
 function render(){
   var e=document.getElementById("az8r");if(!e)return;
-  var a=az(),L=list(cur.c);if(!L.length){close();return}
-  if(cur.i>=L.length){cur.i=L.length-1}
-  var st=stats(a,cur.c),it=L[cur.i]||{},need=+it.c||1,got=cnt(a,cur.c,cur.i),left=Math.max(0,need-got);
-  var head='<div class="az8r-top"><button class="az8r-x" data-r="close" aria-label="إغلاق">✕</button><div class="az8r-mid"><b>'+(LBL[cur.c]||"أذكار")+'</b><small>الذكر <bdi>'+A73(cur.i+1)+'</bdi> من <bdi>'+A73(L.length)+'</bdi></small></div><div class="az8r-pct"><bdi dir="ltr">'+A73(st.pc)+'٪</bdi></div></div><div class="az8r-bar"><i style="width:'+st.pc+'%"></i></div>';
+  var a=az(),L=cur.list;if(!L.length){close();return}
+  if(cur.i>=L.length)cur.i=L.length-1;
+  var st=stats(a,L),x=L[cur.i],it=x.it||{},need=+it.c||1,got=cnt(a,x.c,x.i),left=Math.max(0,need-got);
+  var ttl=cur.day?"أذكار اليوم":(LBL[cur.c]||"أذكار");
+  var head='<div class="az8r-top"><button class="az8r-x" data-r="close" aria-label="إغلاق">✕</button><div class="az8r-mid"><b>'+ttl+'</b><small>الذكر <bdi dir="ltr">'+A73(cur.i+1)+'</bdi> من <bdi dir="ltr">'+A73(L.length)+'</bdi></small></div><div class="az8r-pct"><bdi dir="ltr">'+A73(st.pc)+'٪</bdi></div></div><div class="az8r-bar"><i style="width:'+st.pc+'%"></i></div>';
   var out;
   if(st.d>=st.t){
-    out=head+'<div class="az8r-done"><b>تم ورد '+(LBL[cur.c]||"الأذكار")+'</b><p>خلصت <bdi>'+A73(st.t)+'</bdi> من <bdi>'+A73(st.t)+'</bdi> — ربنا يتقبل</p><button data-r="close">رجوع للقائمة</button></div><div class="az8r-hint">النصوص من حصن المسلم والصحيحين</div>';
+    out=head+'<div class="az8r-done"><b>تم ورد اليوم</b><p>خلصت <bdi dir="ltr">'+A73(st.t)+'</bdi> من <bdi dir="ltr">'+A73(st.t)+'</bdi> — ربنا يتقبل</p><button data-r="close">رجوع للقائمة</button></div><div class="az8r-hint">النصوص من حصن المسلم والصحيحين</div>';
   }else{
+    var lbl=need>1?('<b>باقي <bdi dir="ltr">'+A73(left)+'</bdi></b><small>من <bdi dir="ltr">'+A73(need)+'</bdi> · اضغط بعد كل مرة</small>'):('<b>باقي <bdi dir="ltr">'+A73(left)+'</bdi></b><small>دوس لما تخلص</small>');
+    if(left===0)lbl='<b>تم</b><small>التالي</small>';
     out=head+'<div class="az8r-body"><div class="az8r-txt">'+esc(it.t)+'</div>'+(it.s?'<div class="az8r-src">'+esc(it.s)+'</div>':'')+'</div>'+
-      '<div class="az8r-foot"><button class="az8r-cnt'+(left===0?' done':'')+'" data-r="count"><b>'+(left===0?'تم':'باقي <bdi dir="ltr">'+A73(left)+'</bdi>')+'</b><small>'+(need>1?'من '+A73(need)+' · ':'')+(left===0?'الذكر اللي بعده':'اضغط بعد كل مرة')+'</small></button>'+
+      '<div class="az8r-foot"><button class="az8r-cnt'+(left===0?' done':'')+'" data-r="count">'+lbl+'</button>'+
       '<div class="az8r-nav"><button data-r="prev"'+(cur.i===0?' disabled':'')+'>السابق</button><button data-r="next"'+(cur.i>=L.length-1?' disabled':'')+'>التالي</button></div></div>';
   }
   var body=e.querySelector(".az8r-body"),sy=body?body.scrollTop:0;
@@ -5923,7 +5928,14 @@ function render(){
   var nb=e.querySelector(".az8r-body");if(nb)nb.scrollTop=sy;
 }
 function open(c,i){
-  cur.c=c||"m";cur.i=i||0;
+  if(c==="m"||c==="e"){
+    cur.day=true;cur.list=dayItems();var idx=0;
+    cur.list.forEach(function(x,k){if(x.c===c&&x.i===i)idx=k});
+    cur.i=Math.max(0,Math.min(idx,cur.list.length-1));
+  }else{
+    cur.day=false;cur.c=c;cur.list=catItems(c);
+    cur.i=Math.max(0,Math.min(i||0,cur.list.length-1));
+  }
   var e=document.getElementById("az8r");
   if(!e){e=document.createElement("div");e.id="az8r";e.className="az8r";document.body.appendChild(e)}
   document.body.style.overflow="hidden";
@@ -5935,15 +5947,15 @@ window.addEventListener("click",function(ev){
   var r=t.closest("[data-r]");
   if(r&&r.closest("#az8r")){
     ev.preventDefault();ev.stopPropagation();
-    var k=r.getAttribute("data-r"),a=az(),L=list(cur.c);
+    var k=r.getAttribute("data-r"),a=az(),L=cur.list;
     if(k==="close"){close();return}
     if(k==="next"){cur.i=Math.min(L.length-1,cur.i+1);render();return}
     if(k==="prev"){cur.i=Math.max(0,cur.i-1);render();return}
     if(k==="count"){
-      var it=L[cur.i]||{},need=+it.c||1,got=cnt(a,cur.c,cur.i);
+      var x=L[cur.i]||{it:{}},need=+((x.it||{}).c||1),got=cnt(a,x.c,x.i);
       if(got>=need){cur.i=Math.min(L.length-1,cur.i+1);render();return}
-      a[cur.c]=a[cur.c]||{};a[cur.c][cur.i]=Math.min(need,got+1);saveAz(a);
-      if(a[cur.c][cur.i]>=need&&cur.i<L.length-1&&!busy){busy=1;setTimeout(function(){busy=0;cur.i=Math.min(L.length-1,cur.i+1);render()},520);setTimeout(render,0);return}
+      a[x.c]=a[x.c]||{};a[x.c][x.i]=Math.min(need,got+1);saveAz(a);
+      if(a[x.c][x.i]>=need&&cur.i<L.length-1&&!busy){busy=1;setTimeout(function(){busy=0;cur.i=Math.min(L.length-1,cur.i+1);render()},520);setTimeout(render,0);return}
       render();return
     }
     return;
@@ -5953,9 +5965,9 @@ window.addEventListener("click",function(ev){
     ev.preventDefault();ev.stopPropagation();
     var on=document.querySelector("#v-athkar .z73-tabs button.on"),c=on?on.getAttribute("data-v"):"m";
     if(c==="t")c="m";
-    var A=az(),L2=list(c),start=0;
-    for(var q=0;q<L2.length;q++){if(cnt(A,c,q)<(+L2[q].c||1)){start=q;break}}
-    open(c,start);return;
+    var items=(c==="m"||c==="e")?dayItems():catItems(c),A=az(),start=0;
+    for(var q=0;q<items.length;q++){if(cnt(A,items[q].c,items[q].i)<(+(items[q].it.c)||1)){start=q;break}}
+    open(c,items[start]?items[start].i:0);return;
   }
   var tx=t.closest("#v-athkar .z73-list .z73-c");
   if(tx&&t.closest(".z73-t")){
@@ -5972,11 +5984,9 @@ function inject(){
     var z=document.querySelector("#v-athkar .z73");if(!z)return;
     var pr=z.querySelector(".z73-prog");
     if(pr){
-      var A0=ATH(),tot=0,dn=0,aa=az(),keys=["m","e"];
-      keys.forEach(function(k){var L=A0[k];if(Array.isArray(L)){tot+=L.length;L.forEach(function(it,i){if(cnt(aa,k,i)>=(+it.c||1))dn++})}});
-      if(!tot)Object.keys(A0).forEach(function(k){var L=A0[k];if(Array.isArray(L))tot+=L.length});
-      if(tot>0){
-        var want=(dn>0)?('<b><bdi dir="ltr">'+A73(dn)+'</bdi></b> من <bdi dir="ltr">'+A73(tot)+'</bdi>'):('<b><bdi dir="ltr">'+A73(tot)+'</bdi></b> ذكر');
+      var d=stats(az(),dayItems());
+      if(d.t>0){
+        var want='<b><bdi dir="ltr">'+A73(d.d)+'</bdi></b> من <bdi dir="ltr">'+A73(d.t)+'</bdi>';
         if(pr.innerHTML.replace(/\s/g,"")!==want.replace(/\s/g,""))pr.innerHTML=want;
       }
     }
