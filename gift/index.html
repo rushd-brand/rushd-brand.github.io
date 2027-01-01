@@ -940,7 +940,7 @@ A.mpb=()=>{const i=SM.bms.indexOf(mqp);if(i<0){SM.bms.push(mqp);SM.bms.sort((a,b
 A.mpd=v=>{SM.bms=SM.bms.filter(x=>x!=+v);ss("rs_qm",SM);rr()};
 A.mps=v=>{SM.msz=Math.max(18,Math.min(44,SM.msz+ +v));ss("rs_qm",SM);rr()};
 A.mpk=()=>{SM.nt=SM.nt?0:1;ss("rs_qm",SM);rr()};
-window.__rw=()=>({today:(SM.rd||{})[dk()]||[],goal:SM.wg||4,pg:SM.pg||1,max:SM.max||0,week:new Set([0,1,2,3,4,5,6].flatMap(i=>(SM.rd||{})[dk(i)]||[])).size});A.wdg=v=>{SM.wg=Math.max(1,Math.min(40,(SM.wg||4)+ +v));ss("rs_qm",SM);rr()};const qrd0=A.qrd;A.qrd=n=>{qt="read";mqq=+n;mqp=0;rr();scrollTo(0,0)};
+window.__rw=()=>({today:(SM.rd||{})[dk()]||[],goal:SM.wg||4,pg:SM.pg||1,max:SM.max||0,week:new Set([0,1,2,3,4,5,6].flatMap(i=>(SM.rd||{})[dk(i)]||[])).size});A.wdg=v=>{SM.wg=Math.max(1,Math.min(40,(SM.wg||4)+ +v));ss("rs_qm",SM);rr()};A.rwadd=v=>{try{const cur=+SM.pg||1,n=Math.min(604,cur+ +v),t=dk();SM.rd=SM.rd||{};const r=SM.rd[t]=SM.rd[t]||[];for(let p=cur+1;p<=n;p++){if(!r.includes(p))r.push(p)}SM.pg=n;SM.max=Math.max(SM.max||0,n);ss("rs_qm",SM)}catch(e){}try{rr()}catch(e){}};const qrd0=A.qrd;A.qrd=n=>{qt="read";mqq=+n;mqp=0;rr();scrollTo(0,0)};
 const mqLbl=p=>{const a=mqD&&mqD[p-1]&&mqD[p-1][0];return a?"سورة "+SN[a.s-1]:""};
 function mqView(){mqLoad();if(mqq&&mqD){mqp=mqS[mqq]||1;mqq=0}if(!mqp)mqp=mqc(SM.pg||1);
 if(!mqD)return mqE==-1?"<div class='card'><p class='empty'>محتاج إنترنت لأول مرة تفتح فيها المصحف. بعد كده بيتحفظ على جهازك وبيشتغل من غير نت.</p></div>":"<div class='card'><p class='empty'>جاري تحميل المصحف…</p></div>";
@@ -4944,7 +4944,7 @@ function screen(){
 const O74=R.kh;
 function K74(){try{return `<div class="w">${screen()}</div>`}catch(e){window.__e74=e.message;return O74()}}
 R.kh=K74;
-A.k7n=v=>{try{const cur=+w().pg||1;const next=Math.min(604,cur+ +v);A.mpg(next);if(window.ts)ts("وصلت لصفحة "+A74(next))}catch(e){}try{rr()}catch(e){}};
+A.k7n=v=>{try{if(A.rwadd)A.rwadd(v);else{const cur=+w().pg||1;A.mpg(Math.min(604,cur+ +v))}if(window.ts)ts("سجّلت "+A74(+v)+" صفحة في ورد النهارده")}catch(e){}try{rr()}catch(e){}};
 A.k7g=v=>{try{A.wdg(v)}catch(e){}try{rr()}catch(e){}};
 let c=0;const i=setInterval(()=>{if(R.kh!==K74){R.kh=K74}if(++c>80)clearInterval(i)},500);
 })();
