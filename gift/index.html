@@ -5654,6 +5654,17 @@ html.dk #v-salah .s71-mins button.on{background:linear-gradient(135deg,#C9A06A,#
   var t=(a.getAttribute("href")||"").replace("#","")||a.getAttribute("data-v")||"";
   if(GONE.indexOf(t)>-1){e.preventDefault();e.stopPropagation();location.hash="#home";}
  },true);
+ // strip dynamically created legacy views
+ try{
+  if(typeof V!=="undefined"&&V&&V.splice){
+   for(var i=V.length-1;i>=0;i--){if(GONE.indexOf(V[i])>-1)V.splice(i,1)}
+  }
+  if(typeof R!=="undefined"){
+   ["plus","progress","study","wk","success","habits","nb","journey","inbox","tools","svc","ow","learn","play"].forEach(function(k){
+    if(R[k])R[k]=function(){return '<div class="w"></div>'};
+   });
+  }
+ }catch(e){}
  // hide any leftover links to removed screens
  var st=document.createElement("style");
  st.id="ph53css";
