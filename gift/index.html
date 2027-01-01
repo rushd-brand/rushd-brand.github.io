@@ -6297,4 +6297,89 @@ A.az2tab=function(v){window.__AZ2=v;try{rr();scrollTo(0,0)}catch(e){}};
 })();
 </script>
 
+<style id="qz3s">
+#v-quran .qz3{padding-top:6px}
+#v-quran .qz3-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:2px 4px 12px}
+#v-quran .qz3-hd span{display:block;font-size:12px;color:var(--mut)}
+#v-quran .qz3-hd b{display:block;font-family:Lama,Thm,sans-serif;font-size:23px;font-weight:700;color:var(--ink);line-height:1.3}
+#v-quran .qz3-day{font-size:11.5px;color:#8A6A4E;background:linear-gradient(150deg,#F3E6D2,#EBDCC4);border:1px solid #E0CDB0;border-radius:999px;padding:6px 12px;white-space:nowrap}
+html.dk #v-quran .qz3-day{background:#241A14;border-color:#3A2A20;color:#D6BE9C}
+#v-quran .qz3-hero{position:relative;border-radius:26px;padding:17px 18px;background:radial-gradient(120% 90% at 50% 0%,#4A3324 0%,#2E1F18 62%,#241812 100%);box-shadow:0 22px 44px -24px rgba(58,39,28,.6);color:#F7EDDF;overflow:hidden;display:flex;align-items:center;gap:12px}
+#v-quran .qz3-hero:before{content:"";position:absolute;inset:-30% -10% auto -10%;height:70%;background:radial-gradient(58% 100% at 72% 0%,rgba(231,197,140,.22),transparent 70%);pointer-events:none}
+#v-quran .qz3-hl{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:12px}
+#v-quran .qz3-ic{flex:0 0 auto;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16)}
+#v-quran .qz3-ic svg{width:21px;height:21px;stroke:#E7C58C;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#v-quran .qz3-hl small{display:block;font-size:10.5px;color:#C9B49A;letter-spacing:.4px}
+#v-quran .qz3-hl b{display:block;font-size:16px;font-weight:800;color:#fff;margin-top:2px;line-height:1.4}
+#v-quran .qz3-hl span{display:block;font-size:11px;color:#A9927A;margin-top:2px}
+#v-quran .qz3-go{position:relative;flex:0 0 auto;border:0;border-radius:14px;padding:11px 18px;font:inherit;font-size:13px;font-weight:800;background:linear-gradient(150deg,#F3E3C9,#E0C9A4);color:#4A3222}
+#v-quran .qz3-tabs{display:flex;gap:7px;margin:14px 0 10px}
+#v-quran .qz3-tabs button{flex:1;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12.5px;padding:9px 12px}
+#v-quran .qz3-tabs button.on{background:linear-gradient(150deg,#8A6242,#5C4130);color:#FBF3E3;border-color:transparent;font-weight:700}
+#v-quran .qz3-s{width:100%;box-sizing:border-box;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;padding:12px 15px;margin-bottom:10px}
+#v-quran .qz3-chips{display:flex;gap:7px;margin-bottom:10px}
+#v-quran .qz3-chips button{border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12px;padding:7px 14px}
+#v-quran .qz3-chips button.on{background:rgba(201,160,106,.2);border-color:rgba(138,98,66,.3);color:#5A3D28;font-weight:700}
+html.dk #v-quran .qz3-chips button.on{background:rgba(224,190,138,.14);color:#EBDCC8}
+#v-quran .qz3-row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;cursor:pointer}
+#v-quran .qz3-n{flex:0 0 auto;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:12.5px;font-weight:800;background:linear-gradient(150deg,#F1E2CB,#E2CFB0);border:1px solid #E0CDB0;color:#7A5334;font-variant-numeric:tabular-nums}
+html.dk #v-quran .qz3-n{background:linear-gradient(150deg,#3B2B20,#2D2017);border-color:#4A3527;color:#E4C79B}
+#v-quran .qz3-t2{flex:1;min-width:0}
+#v-quran .qz3-t2 b{display:block;font-size:15px;font-weight:700;color:var(--ink);line-height:1.4}
+#v-quran .qz3-t2 span{display:block;font-size:11px;color:var(--mut);margin-top:1px}
+#v-quran .qz3-p,#v-quran .qz3-f{flex:0 0 auto;width:34px;height:34px;border-radius:11px;border:1.5px solid var(--line);background:transparent;color:#7A5334;font-size:13px;display:grid;place-items:center;padding:0}
+#v-quran .qz3-f.on{background:linear-gradient(150deg,#C69A63,#8A6242);color:#FFF6E7;border-color:transparent}
+html.dk #v-quran .qz3-p,html.dk #v-quran .qz3-f{color:#E4C79B}
+#v-quran .qz3-empty{text-align:center;color:var(--mut);font-size:13px;padding:26px 0}
+</style>
+<script id="qz3js">
+(function(){
+if(window.__qz3)return;window.__qz3=1;
+var SN=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+var AC=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
+function nm(s){return String(s||"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[\u064B-\u0652]/g,"")}
+function qm(){try{return JSON.parse(localStorage.rs_qm||"{}")}catch(e){return{}}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var q="",favOnly=false;
+A.qz3q=function(v){q=v||"";try{rr();var i=document.getElementById("qz3i");if(i){i.focus();try{i.setSelectionRange(i.value.length,i.value.length)}catch(e){}}}catch(e){}};
+A.qz3fav=function(v){favOnly=!!v;try{rr()}catch(e){}};
+A.qz3open=function(n){try{A.qrd(+n)}catch(e){}};
+A.qz3go=function(){var m=qm();try{if(m.bm&&m.bm.s)return A.qrd(m.bm.s);if(m.pg&&m.pg>1)return A.mpg(m.pg);return A.qrd(1)}catch(e){}};
+function row(n){
+  var m=qm(),fav=(m.fav||[]).indexOf(n)>-1;
+  return '<div class="qz3-row" data-a="qz3open" data-v="'+n+'"><span class="qz3-n">'+ar(n)+'</span>'+
+   '<div class="qz3-t2"><b>'+esc(SN[n-1])+'</b><span>'+ar(AC[n-1])+' آية</span></div>'+
+   '<button class="qz3-p" data-a="qplay" data-v="'+n+'" aria-label="اسمع">▶</button>'+
+   '<button class="qz3-f'+(fav?" on":"")+'" data-a="qfav" data-v="'+n+'" aria-label="المفضلة">★</button></div>';
+}
+function build(){
+  var m=qm(),L=[];
+  var qq=nm(q).trim();
+  for(var i=1;i<=114;i++){if(qq&&nm(SN[i-1]).indexOf(qq)<0&&String(i)!==qq)continue;if(favOnly&&(m.fav||[]).indexOf(i)<0)continue;L.push(i)}
+  var bm=m.bm&&m.bm.s?m.bm.s:0,pg=m.pg||1;
+  var title=bm?("سورة "+SN[bm-1]):(pg>1?("صفحة "+ar(pg)):"ابدأ من الفاتحة");
+  var sub=bm&&m.bm.a?("آية "+ar(m.bm.a)+" · كمّل القراءة"):(pg>1?"كمّل من الصفحة اللي وقفت عندها":"أول مرة؟ الفاتحة أسهل بداية");
+  var day="";try{day=new Intl.DateTimeFormat("ar-EG",{weekday:"long"}).format(new Date())}catch(e){}
+  return '<div class="w qz3">'+
+   '<div class="qz3-hd"><div><span>القرآن الكريم</span><b>اقرأ وردك</b></div><div class="qz3-day">'+day+'</div></div>'+
+   '<div class="qz3-hero"><div class="qz3-hl"><i class="qz3-ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 3v18"/></svg></i>'+
+   '<div><small>كمّل من حيث وقفت</small><b>'+esc(title)+'</b><span>'+esc(sub)+'</span></div></div>'+
+   '<button class="qz3-go" data-a="qz3go">افتح</button></div>'+
+   '<div class="qz3-tabs"><button class="on">كل السور</button><button data-a="qtab" data-v="read">المصحف</button></div>'+
+   '<input class="qz3-s" id="qz3i" placeholder="دوّر على سورة بالاسم أو الرقم" value="'+esc(q)+'" oninput="A.qz3q(this.value)">'+
+   '<div class="qz3-chips"><button class="'+(favOnly?"":"on")+'" data-a="qz3fav" data-v="0">كل السور</button><button class="'+(favOnly?"on":"")+'" data-a="qz3fav" data-v="1">المفضلة</button></div>'+
+   (L.length?L.map(row).join(""):'<p class="qz3-empty">مفيش سورة بالاسم ده.</p>')+
+  '</div>';
+}
+var OLD=R.quran;
+R.quran=function(){
+  var h="";
+  try{h=OLD()}catch(e){h=""}
+  if(h.indexOf("mqw")>-1||h.indexOf("qsx")>-1)return h;
+  try{return build()}catch(e){return h||""}
+};
+})();
+</script>
+
 </body></html>
