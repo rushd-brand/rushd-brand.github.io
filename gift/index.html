@@ -4905,6 +4905,8 @@ function weekBars(){
   }
   return out;
 }
+const DIRN=["الشمال","الشمال الشرقي","الشرق","الجنوب الشرقي","الجنوب","الجنوب الغربي","الغرب","الشمال الغربي"];
+function dirName(b){return DIRN[Math.round(((b%360)+360)%360/45)%8]}
 function screen(){
   const d=w();const max=Math.min(604,+d.max||0);const pct=Math.round(max/604*100);
   const today=(d.today||[]).length,g=d.goal||4;
@@ -5042,6 +5044,7 @@ function screen(){
         <div class="q7-hub"><div class="q7-hubin"><div class="q7-deg"><bdi dir="ltr">${A75(Math.round(B))}°</bdi><small>اتجاه القبلة</small></div></div></div>
       </div>
       <div class="q7-foot">${H===null?"لف الموبايل على شكل ٨ لو السهم مش بيتحرك":`البوصلة بتقرأ <bdi dir="ltr">${A75(Math.round(H))}°</bdi> من الشمال`}</div>
+      <div class="q7-dir">القبلة ناحية <b>${dirName(B)}</b><span>·</span><bdi dir="ltr">${A75(Math.round(B))}°</bdi> من الشمال</div>
     </div>
     <div class="q7-card">
       <div class="q7-info">
@@ -5627,4 +5630,13 @@ html.dk #v-salah .s71-mins button.on{background:linear-gradient(135deg,#C9A06A,#
  setInterval(apply,1500); apply();
 })();
 </script>
+<style id="ph52">
+#v-qibla .q7-dial{width:228px!important;height:228px!important;margin:0 auto 2px!important}
+#v-qibla .q7-hs{margin-bottom:2px!important}
+#v-qibla .q7-dir{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:9px;padding:8px 12px;border-radius:99px;background:rgba(231,197,140,.13);border:1px solid rgba(231,197,140,.22);color:#F0DFC6;font-size:12px;font-weight:600}
+#v-qibla .q7-dir b{font-weight:800;color:#FFF3DE}
+#v-qibla .q7-dir span{opacity:.45}
+#v-qibla .q7-dir bdi{font-weight:800;color:#FFF3DE}
+#v-qibla .q7-live{font-size:10.5px}
+</style>
 </body></html>
