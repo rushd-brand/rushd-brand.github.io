@@ -4358,7 +4358,7 @@ html.dk .h70-hj{background:#241A14;border-color:#3A2A20;color:#D6BE9C}
 .h70-big{display:flex;align-items:baseline;gap:10px}
 .h70-big b{font-family:Lama,Thm,sans-serif;font-size:34px;line-height:1.15;font-weight:700;color:#fff}
 .h70-big span{font-size:15px;color:#EBD9BE}
-.h70-cd{font-family:Lama,Thm,sans-serif;font-size:44px;line-height:1.05;letter-spacing:1px;color:#fff;direction:ltr;text-align:right;display:flex;align-items:baseline;gap:8px}
+.h70-cd{font-family:Thm,Lama,sans-serif;font-size:41px;line-height:1.05;letter-spacing:0;color:#fff;direction:ltr;text-align:right;display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}.h70-cd bdi{unicode-bidi:isolate;direction:ltr;font-variant-numeric:tabular-nums}
 .h70-cd small{font-family:Thm,sans-serif;font-size:12px;color:#D9C3A2;letter-spacing:0}
 .h70-pr{height:5px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:2px}
 .h70-pr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#E7C48D,#C69A63);transition:width .8s ease}
@@ -4460,7 +4460,7 @@ function home70(){
     <div class="h70-in">
       <div class="h70-lb">الصلاة الجاية</div>
       <div class="h70-big"><b id="h70nm">${s?s.nx.lb:"—"}</b><span id="h70tm">${s?clock(s.nx.t):""}</span></div>
-      <div class="h70-cd"><span id="h70cd">${s?hhmm(s.nx.t-Date.now()):"--"}</span><small>باقي</small></div>
+      <div class="h70-cd"><bdi id="h70cd" dir="ltr">${s?hhmm(s.nx.t-Date.now()):"--"}</bdi><small>باقي</small></div>
       <div class="h70-pr"><i id="h70pb" style="width:${s?Math.round(s.frac*100):0}%"></i></div>
       <div id="h70st">${strip(s)}</div>
     </div>
