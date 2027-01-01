@@ -301,6 +301,12 @@ body.tfull #hd,body.tfull #tb{display:none!important}body.tfull #app{padding-top
 @media(max-width:380px){.hubg{gap:8px}.ht{padding:12px;min-height:96px}}
 </style>
 <link rel="preload" as="image" href="a/mosque.webp" fetchpriority="high">
+<style id="ph82">
+.h70-kchip{display:inline-block;font-size:10.5px;letter-spacing:.4px;padding:4px 12px;border-radius:999px;background:rgba(243,227,201,.16);color:#F0D9B4;border:1px solid rgba(243,227,201,.3)}
+.h70-kb{display:flex;gap:8px;align-items:center}
+.h70-kb a.o{background:transparent;border:1px solid rgba(243,227,201,.55);color:#F5E9D8}
+.h70-kahf{min-height:168px!important}
+</style>
 </head><body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="wm" viewBox="0 0 1180 530"><path fill="currentColor" fill-rule="evenodd" d="M1086 160L1082 164L1058 203L1074 222L1094 250L1114 288L1122 314L1122 333L1119 344L1107 367L1091 387L1067 409L1040 428L1002 448L980 457L933 471L910 475L949 515L981 507L1013 495L1040 482L1069 464L1095 443L1113 424L1132 397L1141 378L1149 353L1153 327L1153 294L1146 257L1137 233L1120 202L1100 175ZM22 325L25 338L35 354L41 359L60 367L74 370L98 372L179 371L217 364L241 352L253 339L259 327L263 313L263 307L265 306L292 335L305 345L325 357L344 365L368 371L408 372L421 370L444 363L472 347L488 334L507 315L541 277L551 271L559 271L564 277L570 318L575 332L584 347L595 358L615 369L629 372L652 372L676 365L691 355L704 341L712 329L728 297L740 278L748 271L760 270L766 273L773 280L808 329L818 340L836 355L862 368L882 372L903 372L920 369L940 360L951 352L962 341L969 331L978 310L982 291L982 269L979 251L973 231L958 199L940 172L918 148L894 187L893 191L916 220L934 252L942 278L942 294L939 304L930 315L920 321L911 324L884 325L871 321L859 314L838 294L810 256L790 235L777 227L761 223L745 224L725 233L709 250L674 309L662 320L653 324L631 324L621 319L611 309L604 297L598 280L591 238L584 228L574 224L557 224L542 228L534 232L516 245L461 300L443 313L429 320L405 326L382 326L370 324L344 315L329 306L300 279L286 260L265 223L247 184L217 104L210 80L208 80L173 113L173 117L186 154L221 236L232 266L236 284L236 295L231 308L218 317L190 323L166 325L90 324L72 320L64 316L57 309L54 301L54 290L56 282L30 281L23 304ZM767 76L761 80L742 100L740 104L740 110L762 133L768 137L771 137L776 134L793 117L799 109L799 104L796 99L777 80L771 76ZM694 76L667 103L667 110L693 136L698 137L722 115L726 108L726 103L703 79L698 76ZM730 13L703 40L702 44L706 51L730 74L735 74L753 58L760 50L763 43L760 37L737 14Z"/></symbol></defs></svg>
 <canvas id="fx"></canvas><div id="cur"></div>
@@ -4423,7 +4429,7 @@ function home70(){
     <a class="h70-t" href="#pro" data-a="pgo" data-v="salah"><i><svg viewBox="0 0 24 24"><use href="#i-compass"/></svg></i><div><b>القبلة</b><span>اتجاه الكعبة</span></div></a>
   </div>
 
-  ${isFri?`<div class="h70-kahf"><img src="a/quran.webp" alt=""><div class="h70-kin"><small>يوم الجمعة</small><h4>سُنّة قراءة سورة الكهف</h4><p>نوّر جمعتك بقراءة السورة كاملة.</p><a href="#quran" data-a="qrd" data-v="18">اقرأ سورة الكهف</a></div></div>`:""}
+  ${isFri?`<div class="h70-kahf"><img src="a/quran.webp" alt=""><div class="h70-kin"><span class="h70-kchip">يوم الجمعة</span><h4>سُنّة قراءة سورة الكهف</h4><p>نوّر جمعتك بقراءة السورة كاملة — ١١٠ آيات.</p><div class="h70-kb"><a href="#quran" data-a="qrd" data-v="18">اقرأ سورة الكهف</a><a class="o" href="#quran" data-a="qplay" data-v="18">اسمعها</a></div></div></div>`:""}
   </div>`;
 }
 const OH70=R.home;
