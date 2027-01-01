@@ -5367,32 +5367,32 @@ html.dk .z87-cnt i{background:rgba(243,230,211,.16)}
 <script id="ph87s">
 (function(){
  var ar=function(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];});};
+ var CK='<svg viewBox="0 0 24 24"><use href="#i-check"/></svg>', MS='<svg viewBox="0 0 24 24"><use href="#i-mosque"/></svg>';
  function tick(){
   var v=document.getElementById("v-dn"); if(!v||v.hidden)return;
+  var st=(window.g?g("dn",{}):{})[dk()]||{p:[0,0,0,0,0]};
+  var p=st.p||[], on=0;
   var tiles=v.querySelectorAll(".card.stat");
-  if(tiles.length&&!v.querySelector(".z87-cnt")){
-   var secs=v.querySelectorAll("h3.sec");
-   for(var i=0;i<secs.length;i++){if(secs[i].textContent.indexOf("صلواتي")>-1){
-     var b=document.createElement("span");b.className="z87-cnt";b.dataset.z87="1";
-     b.innerHTML='<em style="font-style:normal">٠ من ٥</em><i><s style="width:0%"></s></i>';
-     secs[i].appendChild(b);break;}}
-  }
-  var on=0;
   for(var j=0;j<tiles.length;j++){
-   var t=tiles[j],bq=t.querySelector("b"); if(!bq)continue;
-   var txt=bq.textContent||"";
-   var done=txt.indexOf("✅")>-1||txt.indexOf("✔")>-1;
-   if(done)on++;
-   if(bq.dataset.z87!=="1"){
-     bq.dataset.z87="1";
-     bq.innerHTML=done?'<svg viewBox="0 0 24 24"><use href="#i-check"/></svg>':'<svg viewBox="0 0 24 24"><use href="#i-mosque"/></svg>';
+   var t=tiles[j], done=!!p[j]; if(done)on++;
+   if(t.getAttribute("data-on")!==(done?"1":"0"))t.setAttribute("data-on",done?"1":"0");
+   var bq=t.querySelector("b");
+   if(bq&&bq.getAttribute("data-on")!==(done?"1":"0")){
+     bq.setAttribute("data-on",done?"1":"0");
+     bq.innerHTML=done?CK:MS;
    }
-   t.setAttribute("data-on",done?"1":"0");
   }
   var c=v.querySelector(".z87-cnt");
-  if(c){c.querySelector("em").textContent=ar(on)+" من ٥";c.querySelector("s").style.width=Math.round(on/5*100)+"%";}
+  if(!c){var secs=v.querySelectorAll("h3.sec");
+   for(var i=0;i<secs.length;i++){if(secs[i].textContent.indexOf("صلواتي")>-1){
+     c=document.createElement("span");c.className="z87-cnt";c.innerHTML='<em></em><i><s></s></i>';secs[i].appendChild(c);break;}}}
+  if(c){var em=c.querySelector("em"), barc=c.querySelector("s");
+   var txt=ar(on)+" من ٥";
+   if(em&&em.textContent!==txt)em.textContent=txt;
+   var w=Math.round(on/5*100)+"%";
+   if(barc&&barc.style.width!==w)barc.style.width=w;}
  }
- setInterval(tick,350); tick();
+ setInterval(tick,300); tick();
 })();
 </script>
 </body></html>
