@@ -5343,4 +5343,56 @@ html.dk .k7-tbar{background:rgba(243,230,211,.12)}
 html.dk .k7-tbar i{background:linear-gradient(90deg,#E0BE8A,#A97C55)}
 html.dk .k7-tbar b{color:#F4ECDF}
 </style>
+<style id="ph87">
+#v-dn .thint{display:none!important}
+#v-dn .hd{margin-bottom:16px}
+#v-dn .hd h2{font-size:31px;line-height:1.15;letter-spacing:-.6px;margin:0 0 6px}
+#v-dn .hd p{font-size:13px;line-height:1.9;opacity:.7;margin:0}
+#v-dn .grid.sm{grid-template-columns:repeat(5,1fr)!important;gap:7px!important;margin-top:4px}
+#v-dn .card.stat{padding:12px 3px 10px!important;border-radius:18px!important;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;min-height:0;transition:transform .18s,background .18s}
+#v-dn .card.stat b{display:flex;align-items:center;justify-content:center;height:24px;line-height:1}
+#v-dn .card.stat b svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6;opacity:.62}
+#v-dn .card.stat span{font-size:11.5px;font-weight:700;line-height:1;opacity:.8}
+#v-dn .card.stat[data-on="1"]{background:linear-gradient(160deg,rgba(201,160,106,.34),rgba(201,160,106,.16))}
+#v-dn .card.stat[data-on="1"] b svg{opacity:1;stroke-width:2.1}
+#v-dn .card.stat[data-on="1"] span{opacity:1}
+html.dk #v-dn .card.stat[data-on="1"]{background:linear-gradient(160deg,rgba(224,190,138,.26),rgba(224,190,138,.1))}
+.z87-cnt{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(201,160,106,.22);color:#5A3D28;margin-inline-start:8px;vertical-align:middle}
+html.dk .z87-cnt{background:rgba(224,190,138,.18);color:#F4ECDF}
+.z87-cnt i{display:block;height:4px;width:42px;border-radius:99px;background:rgba(90,61,40,.18);overflow:hidden}
+.z87-cnt i s{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#C9A06A,#8A6242);transition:width .3s}
+html.dk .z87-cnt i{background:rgba(243,230,211,.16)}
+</style>
+<script id="ph87s">
+(function(){
+ var ar=function(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];});};
+ function tick(){
+  var v=document.getElementById("v-dn"); if(!v||v.hidden)return;
+  var tiles=v.querySelectorAll(".card.stat");
+  if(tiles.length&&!v.dataset.z87){
+   v.dataset.z87="1";
+   var secs=v.querySelectorAll("h3.sec");
+   for(var i=0;i<secs.length;i++){if(secs[i].textContent.indexOf("صلواتي")>-1&&!secs[i].dataset.z87){
+     var b=document.createElement("span");b.className="z87-cnt";b.dataset.z87="1";
+     b.innerHTML='<em style="font-style:normal">٠ من ٥</em><i><s style="width:0%"></s></i>';
+     secs[i].appendChild(b);break;}}
+  }
+  var on=0;
+  for(var j=0;j<tiles.length;j++){
+   var t=tiles[j],bq=t.querySelector("b"); if(!bq)continue;
+   var txt=bq.textContent||"";
+   var done=txt.indexOf("✅")>-1||txt.indexOf("✔")>-1;
+   if(done)on++;
+   if(bq.dataset.z87!=="1"){
+     bq.dataset.z87="1";
+     bq.innerHTML=done?'<svg viewBox="0 0 24 24"><use href="#i-check"/></svg>':'<svg viewBox="0 0 24 24"><use href="#i-mosque"/></svg>';
+   }
+   t.setAttribute("data-on",done?"1":"0");
+  }
+  var c=v.querySelector(".z87-cnt");
+  if(c){c.querySelector("em").textContent=ar(on)+" من ٥";c.querySelector("s").style.width=Math.round(on/5*100)+"%";}
+ }
+ setInterval(tick,350); tick();
+})();
+</script>
 </body></html>
