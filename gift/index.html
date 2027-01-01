@@ -6191,7 +6191,7 @@ html.dk #v-athkar .az2-hj{background:#241A14;border-color:#3A2A20;color:#D6BE9C}
 #v-athkar .az2-hero{position:relative;border-radius:26px;padding:18px 18px 15px;background:radial-gradient(120% 90% at 50% 0%,#4A3324 0%,#2E1F18 62%,#241812 100%);box-shadow:0 22px 44px -24px rgba(58,39,28,.6);color:#F7EDDF;overflow:hidden}
 #v-athkar .az2-hero:before{content:"";position:absolute;inset:-30% -10% auto -10%;height:70%;background:radial-gradient(58% 100% at 72% 0%,rgba(231,197,140,.22),transparent 70%);pointer-events:none}
 #v-athkar .az2-hr{position:relative;display:flex;align-items:center;gap:14px}
-#v-athkar .az2-num{font-family:Lama,Thm,sans-serif;font-size:40px;font-weight:700;line-height:1;color:#FFF3DE;letter-spacing:-1px}
+#v-athkar .az2-num{font-family:Lama,Thm,sans-serif;font-size:34px;font-weight:700;line-height:1;color:#FFF3DE;letter-spacing:0;white-space:nowrap}
 #v-athkar .az2-num small{font-size:15px;font-weight:600;color:#C9B49A;letter-spacing:0}
 #v-athkar .az2-ht{flex:1;min-width:0}
 #v-athkar .az2-ht b{display:block;font-size:14px;font-weight:800;color:#fff;line-height:1.5}
@@ -6285,7 +6285,7 @@ R.athkar=function(){
   }).join("");
   return '<div class="w azx2">'+
    '<div class="az2-hd"><div><span class="az2-lb">ورد اليوم</span><b>أذكار</b></div><div class="az2-hj">'+dn()+'</div></div>'+
-   '<div class="az2-hero"><div class="az2-hr"><div class="az2-num"><bdi dir="ltr">'+ar(dnc)+'</bdi><small><bdi dir="ltr"> / '+ar(tot)+'</bdi></small></div>'+
+   '<div class="az2-hero"><div class="az2-hr"><div class="az2-num"><bdi dir="ltr">'+ar(dnc)+" / "+ar(tot)+'</bdi></div>'+
      '<div class="az2-ht"><b>'+(pct>=100?"خلصت ورد النهارده ✓":"خلصت "+ar(pct)+"% من أذكار النهارده")+'</b><span>'+(pct>=100?"تقبّل الله منك":"الذكر الخفيف على اللسان، ثقيل في الميزان")+'</span></div></div>'+
      '<div class="az2-bar"><i style="width:'+pct+'%"></i></div>'+
      '<div class="az2-chips">'+chips+'</div></div>'+
