@@ -731,7 +731,7 @@ return `<div class="w"><div class="hd"><h2>إيمان اليوم</h2><p>صلات
 <div class="z89-row"><div class="z89-head"><span class="z89-ic"><svg viewBox="0 0 24 24"><use href="#i-beads"/></svg></span><div class="z89-tt"><b>السبحة</b><small>عدّادك الحر — بيترجع صفر لما تقفل الصفحة</small></div></div>
 <div class="z89-tasb"><b id="dnn">${zr(dnC)}</b><button class="z89-btn" data-a="dnc">سبّح</button><button class="o z89-mini" data-a="dnr">صفّر</button></div></div>
 </div>
-<h3 class="sec">أدعية لمواقف يومك</h3>${dnU.map(d=>`<details class="card"><summary>${d[0]}</summary><p class="q" style="font-size:20px">${d[1]}</p><small class="mut">${d[2]}</small></details>`).join("")}</div>`};
+<h3 class="sec">أدعية لمواقف يومك</h3><div class="z50-list">${dnU.map((d,i)=>{const ic=["i-hands","i-shield","i-sun","i-moon","i-star","i-spark"][i%6];return `<details class="card z50"><summary><span class="z50-ic"><svg viewBox="0 0 24 24"><use href="#${ic}"/></svg></span><b>${d[0]}</b><span class="z50-chev"><svg viewBox="0 0 24 24"><use href="#i-more"/></svg></span></summary><div class="z50-body"><p class="q z50-t">${d[1]}</p><small class="mut z50-s">${d[2]}</small></div></details>`}).join("")}</div></div>`};
 A.dnp=i=>{const o=dnD();o.p[i]=o.p[i]?0:1;dnS(o);if(o.p[i])add(4,"صلاة");rr()};A.dnt=v=>{dnT=+v;rr()};
 A.dnz=v=>{const[k,t]=v.split("."),o=dnD();o.a[k]=Math.min(+t,(o.a[k]||0)+1);dnS(o);if(o.a[k]==+t)add(3,"ذكر");rr()};A.dnf=v=>{const[k,t]=v.split("."),o=dnD();o.a[k]=+t;dnS(o);add(3,"ذكر");rr()};
 A.dnq=()=>{const n=+$("#dnq").value;if(!n||n<0)return;const o=dnD();o.q+=n;dnS(o);add(Math.min(20,n*2),"ورد");rr()};A.dnc=()=>{dnC++;$("#dnn").textContent=dnC};A.dnr=()=>{dnC=0;$("#dnn").textContent=0};
@@ -5493,4 +5493,24 @@ html.dk #v-dn .z89-tasb b{color:#F4ECDF}
  },false);
 })();
 </script>
+<style id="ph50">
+#v-dn .z50-list{display:block}
+#v-dn .z50{padding:0!important;border-radius:20px!important;margin-bottom:9px;overflow:hidden}
+#v-dn .z50 summary{display:flex;align-items:center;gap:11px;padding:14px 15px;cursor:pointer;list-style:none}
+#v-dn .z50 summary::-webkit-details-marker{display:none}
+#v-dn .z50 summary b{font-size:14.5px;font-weight:800;color:#3A271C;flex:1;min-width:0;line-height:1.4}
+html.dk #v-dn .z50 summary b{color:#F4ECDF}
+#v-dn .z50-ic{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:13px;background:rgba(201,160,106,.2);flex:0 0 auto}
+#v-dn .z50-ic svg{width:20px;height:20px;fill:none;stroke:#6B4B32;stroke-width:1.7}
+html.dk #v-dn .z50-ic{background:rgba(224,190,138,.14)}
+html.dk #v-dn .z50-ic svg{stroke:#E8D3B4}
+#v-dn .z50-chev{display:flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 auto;opacity:.5;transition:transform .22s}
+#v-dn .z50-chev svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;transform:rotate(90deg)}
+#v-dn .z50[open] .z50-chev{transform:rotate(-90deg);opacity:.8}
+#v-dn .z50[open] summary{padding-bottom:10px}
+#v-dn .z50-body{padding:0 16px 16px;animation:none}
+#v-dn .z50-t{font-size:19px!important;line-height:2!important;margin:0 0 10px!important}
+#v-dn .z50-s{display:block;font-size:11.5px;opacity:.6}
+#v-dn .z50[open]{background:linear-gradient(160deg,rgba(201,160,106,.16),rgba(201,160,106,.05))!important}
+</style>
 </body></html>
